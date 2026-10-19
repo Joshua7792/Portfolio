@@ -204,7 +204,7 @@ export const site = siteSchema.parse(
       "period": "Aug 2026 to present",
       "role": "Sole designer and operator",
       "stack": "Claude Code; Markdown agents and skills; Bash; PowerShell; Python; TypeScript; GitHub Actions; gitleaks",
-      "links": {"repo":null,"demo":null},
+      "links": {"repo":"https://github.com/Joshua7792/agent-os-showcase","demo":null},
       "demoNote": "",
       "problem": "I run several live projects alone: a field app, a reporting platform and paper-trading labs. Agents without a system produce a pile of prompts, so I needed one place that plans, builds, verifies and remembers. Plans and builds run in separate sessions. Parallel agents each get their own worktree so they never touch the same files. Every finished task is ticked in a todo the moment it is verified. Joshua-OS is that layer, in one git repo.",
       "built": [
@@ -230,7 +230,7 @@ export const site = siteSchema.parse(
         {"value":"27","label":"worktree-lane merges into main"},
         {"value":"66 / 90 / 14","label":"agents, skills and commands operated; many from plugins"}
       ],
-      "next": "Publish a sanitized showcase repo of my rules, scripts and mod, with third-party agents and skills credited or removed. Then add a scored eval suite for the agents themselves."
+      "next": "The sanitized showcase repo is public: rules, scripts and the mod, with third-party agents and skills credited or left out. Next, a scored eval suite for the agents themselves."
     },
     {
       "slug": "jacobs-reporting-platform",
@@ -274,7 +274,7 @@ export const site = siteSchema.parse(
       "period": "Oct 8 to 13, 2026, a five-day sprint",
       "role": "Sole owner; built with Claude Code subagents in parallel worktree lanes",
       "stack": "Python 3.12; pytest; ruff; uv; Alpaca paper API; TypeSafe Jev API; Telegram (send-only); Windows Task Scheduler",
-      "links": {"repo":null,"demo":null},
+      "links": {"repo":"https://github.com/Joshua7792/jev-eval-harness","demo":null},
       "demoNote": "",
       "problem": "The project started from a third-party trading-bot blueprint. Before any strategy used a model, I wanted to measure whether a commercial typed-judgment model (Jev, by TypeSafe) calls BTC direction or regime better than trivial baselines. I fixed the pass bar in advance, sealed a holdout, and built a lab to score it. Paper account only. The answer was no.",
       "built": [
