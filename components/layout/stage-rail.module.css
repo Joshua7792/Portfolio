@@ -68,6 +68,8 @@
   @media (hover: hover) and (pointer: fine) {
     .node:hover .label, .cta:hover .label { opacity: 1; transform: translate(0, -50%); }
   }
+  /* Esc dismissed the tooltip (stage-rail.tsx). */
+  .rail[data-tips="hidden"] .node .label, .rail[data-tips="hidden"] .cta .label { opacity: 0; }
 }
 @media (min-width: 1280px) {
   .rail { padding-inline: var(--s-5); }

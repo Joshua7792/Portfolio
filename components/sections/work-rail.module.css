@@ -1,69 +1,55 @@
 /*
- * Work rail, three modes of one markup (TECH §3 Pan):
- *   phone (< 768)                    native swipe region: window scrolls, panels snap, next panel peeks.
- *   ≥ 768 and ≥ 640 tall, html.motion  pinned pan: window clips, the act runtime translates the track.
- *   ≥ 768, otherwise (reduced motion, no JS, or shorter than 640)  two-column grid, no pin (the pin gate).
- * The track's parent (the window) is the pan window; every panel is a direct child of the track (focus rule).
+ * Portfolio act (flow, PLAN.md §2.5): the section intro, then four category rails stacked. Each rail is a native
+ * horizontal scroller in every mode (phones swipe, desktops use the buttons, trackpad or Tab). The track bleeds to the
+ * right edge of main but starts on the content column, and snaps to the same line (scroll-padding).
  */
-/* The act section. globals.css pins every pan act under html.motion; below the pin gate the rail is flow, so the
-   section drops its pinned height and the stage its sticky box (the same flow the reduced-motion visitor gets). */
-@media (min-width: 768px) and (max-height: 639px) {
-  :global(html.motion) .act { height: auto; }
-  :global(html.motion) .window { position: static; height: auto; overflow: visible; }
-}
+.act { --rail-inset: max(var(--gutter), calc((100% - var(--content-max)) / 2)); }
 
-.window {
-  /* Card width follows the viewport but never outgrows the pinned stage's height (cover 16:10 plus the card body). */
-  --card-w: clamp(17rem, min(30vw, 48svh), 34rem);
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x proximity;
-  scroll-padding-inline: var(--gutter);
+.intro { display: grid; gap: var(--s-5); }
+.intro > * { max-inline-size: 46rem; }
+
+.rails { display: grid; gap: var(--s-9); margin-block-start: var(--s-8); }
+
+.rail { display: grid; gap: var(--s-5); }
+
+.head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s-4) var(--s-5); }
+.headText { display: grid; gap: var(--s-2); max-inline-size: 42rem; }
+.railHeading { margin: 0; }
+.railIntro { margin: 0; color: var(--ink-soft); }
+
+.controls { display: flex; flex: none; gap: var(--s-2); }
+/* Hidden (space kept, out of the tab order) until the script has measured an overflow; never shown without JS. */
+.controls[data-shown="false"], .progress[data-shown="false"] { visibility: hidden; }
+.controls :global(.button) { cursor: pointer; }
+.controls :global(.button)[aria-disabled="true"] { opacity: 0.35; cursor: default; }
+.controls :global(.button)[aria-disabled="true"]:active { transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .controls :global(.button)[aria-disabled="true"]:hover { border-color: var(--line-strong); background: transparent; }
 }
-.window:focus-visible { outline-offset: -3px; }
 
 .track {
   display: flex;
-  inline-size: max-content;
-  align-items: stretch;
   gap: var(--s-5);
-  padding-inline: var(--gutter);
+  margin: 0;
+  /* The block padding gives the cards' focus rings room inside the scroll box. */
+  padding: var(--s-1) var(--rail-inset) var(--s-2);
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--rail-inset);
+  scrollbar-width: none;
 }
+.track::-webkit-scrollbar { display: none; }
 
-.intro, .panel, .more { flex: none; scroll-snap-align: start; }
-.intro { inline-size: min(34rem, 82vw); align-self: center; display: grid; gap: var(--s-5); }
-.panel { inline-size: min(22rem, 82vw); }
-.more { inline-size: min(22rem, 82vw); align-self: center; display: grid; gap: var(--s-5); padding-inline: var(--s-5); border-inline-start: 1px solid var(--line); }
+/* Cards keep their own height: one tall card (four repos) would otherwise stretch a whole rail into empty boxes. */
+.track { align-items: flex-start; }
+.slot { display: flex; flex: none; inline-size: min(21rem, 82vw); scroll-snap-align: start; }
+.slot > * { flex: 1; }
 
-/* Phones: the next panel must peek, so panels are never held hidden waiting for a reveal inside the swipe region. */
-@media (max-width: 767px) {
-  .window .intro[data-visible], .window .panel[data-visible], .window .more[data-visible] { opacity: 1; transform: none; transition: none; }
-  .intro { inline-size: min(34rem, 72vw); }
-}
+.progress { position: relative; height: 2px; overflow: hidden; border-radius: var(--r-pill); background: var(--line); }
+.thumb { position: absolute; inset-block: 0; left: 0; width: 33%; border-radius: inherit; background: var(--accent); }
 
-.list { display: grid; gap: var(--s-5); margin: 0; padding: 0; list-style: none; }
-.list li { display: grid; justify-items: start; gap: var(--s-2); }
-.moreLink { color: var(--ink); font-weight: 600; text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color var(--dur-hover) ease; }
-.moreLine { margin: 0; color: var(--ink-soft); }
-@media (hover: hover) and (pointer: fine) { .moreLink:hover { color: var(--accent-hover); text-decoration-thickness: 2px; } }
-
-/* ≥ 768 without motion: a calm two-column grid inside the content column, nothing pinned or translated. */
-@media (min-width: 768px) {
-  .window { overflow: visible; scroll-snap-type: none; }
-  .track { display: grid; inline-size: auto; max-inline-size: calc(var(--content-max) + 2 * var(--gutter)); margin-inline: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6); }
-  .intro, .more { grid-column: 1 / -1; inline-size: auto; max-inline-size: 44rem; }
-  .more { max-inline-size: none; padding-inline: 0; padding-block-start: var(--s-6); border-inline-start: 0; border-block-start: 1px solid var(--line); }
-  .list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .panel { inline-size: auto; }
-}
-
-/* ≥ 768 wide and ≥ 640 tall with motion: the pinned pan. Shorter viewports clip a pinned stage, so they keep the grid above. The stage is sticky 100svh (globals.css); the rail sits mid-stage, clipped here
-   (overflow: clip also forbids programmatic scrolling, so a focused panel cannot drag the window sideways). */
-@media (min-width: 768px) and (min-height: 640px) {
-  :global(html.motion) .window { display: flex; flex-direction: column; justify-content: center; overflow-x: clip; }
-  :global(html.motion) .track { display: flex; inline-size: max-content; max-inline-size: none; margin-inline: 0; padding-inline: var(--gutter); gap: var(--s-6); }
-  :global(html.motion) .intro { inline-size: min(34rem, 40vw); max-inline-size: none; }
-  :global(html.motion) .panel { inline-size: var(--card-w); }
-  :global(html.motion) .more { inline-size: min(22rem, 30vw); padding-inline: var(--s-6); padding-block-start: 0; border-block-start: 0; border-inline-start: 1px solid var(--line); }
-  :global(html.motion) .list { grid-template-columns: none; }
+@media (min-width: 1024px) {
+  .slot { inline-size: 22rem; }
 }

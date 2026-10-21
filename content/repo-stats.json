@@ -1,0 +1,69 @@
+{
+  "$about": "Bytes per language from the GitHub languages API, one entry per public repo a portfolio card links to. Regenerate with node scripts/fetch-repo-stats.mjs.",
+  "fetchedAt": "2026-10-21",
+  "repos": {
+    "Portfolio": {
+      "JavaScript": 327242,
+      "TypeScript": 284187,
+      "CSS": 108518,
+      "HTML": 2310
+    },
+    "agent-os-showcase": {
+      "HTML": 36063,
+      "Python": 17375,
+      "TypeScript": 13822,
+      "Shell": 9248,
+      "PowerShell": 7020
+    },
+    "blog-poster": {
+      "Python": 29395,
+      "HTML": 26213
+    },
+    "holbertonschool-0x02_forensic_methodologies": {},
+    "holbertonschool-AirBnB_clone": {
+      "Python": 27857,
+      "HTML": 14055,
+      "CSS": 5998
+    },
+    "holbertonschool-AirBnB_clone_v2": {
+      "Python": 59638,
+      "HTML": 46908,
+      "CSS": 24685
+    },
+    "holbertonschool-AirBnB_clone_v3": {
+      "Python": 97145,
+      "HTML": 14505,
+      "CSS": 8976,
+      "Shell": 556
+    },
+    "holbertonschool-cyber_security": {
+      "Ruby": 18319,
+      "Python": 9120,
+      "Shell": 8373
+    },
+    "holbertonschool-mobile_Security": {},
+    "holbertonschool-monty": {
+      "C": 9025
+    },
+    "holbertonschool-printf": {
+      "C": 4645
+    },
+    "holbertonschool-reverse_engineering": {
+      "Shell": 686
+    },
+    "holbertonschool-shell": {
+      "Shell": 2364
+    },
+    "holbertonschool-sorting_algorithms": {
+      "C": 7108
+    },
+    "holbertonschool-web_back_end": {
+      "JavaScript": 15220,
+      "Python": 12582
+    },
+    "jev-eval-harness": {
+      "Python": 774269,
+      "Shell": 680
+    }
+  }
+}

@@ -1,0 +1,106 @@
+/* Tech stack (PLAN.md §2.4). Glass tiles on a token gradient; the animated properties are transform and opacity, plus a
+   short colour change on the icon. Tokens come from app/globals.css. */
+.section {
+  position: relative;
+  padding-block: var(--section-pad);
+  background:
+    radial-gradient(60rem 28rem at 50% 8%, var(--glow), transparent 70%),
+    radial-gradient(40rem 24rem at 12% 90%, rgb(94 107 119 / 0.12), transparent 70%),
+    var(--canvas);
+}
+.inner { display: grid; gap: var(--s-7); justify-items: center; text-align: center; }
+.inner h2 { max-inline-size: 18ch; }
+.boardWrap { inline-size: 100%; }
+
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-2); margin: 0 0 var(--s-7); }
+.chip {
+  min-height: 44px; padding-inline: var(--s-4);
+  border: 1px solid var(--line); border-radius: var(--r-pill);
+  background: var(--surface); color: var(--ink-soft);
+  font-family: var(--font-data); font-size: 0.8125rem; line-height: 1.2; cursor: pointer;
+  transition: background-color var(--dur-hover) ease, border-color var(--dur-hover) ease, color var(--dur-hover) ease, transform var(--dur-press) var(--ease-out);
+}
+.chip[aria-pressed="true"] { border-color: var(--accent); background: var(--glow); color: var(--ink); }
+.chip:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) {
+  .chip:hover { border-color: var(--line-strong); color: var(--ink); }
+  .chip[aria-pressed="true"]:hover { border-color: var(--accent-hover); }
+}
+
+.pyramid {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-3);
+  margin: 0; padding: 0; list-style: none;
+}
+.rowBreak { display: none; }
+
+.tile {
+  --tint: var(--accent);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s-3);
+  inline-size: 6.75rem; block-size: 8rem; padding: var(--s-4) var(--s-1);
+  border: 1px solid var(--line); border-radius: var(--r-panel);
+  background: rgb(24 32 41 / 0.55);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  box-shadow: var(--e1);
+  color: var(--ink-soft);
+  transition: transform var(--dur-ui) var(--ease-out), opacity var(--dur-ui) ease, border-color var(--dur-hover) ease, color var(--dur-hover) ease;
+}
+/* Dimmed: icon and border fade, the name keeps --ink-faint (WCAG 1.4.3 needs 4.5:1 for the label). */
+.tile[data-state="dim"] { border-color: rgb(38 48 57 / 0.45); color: var(--ink-faint); }
+.tile[data-state="dim"] .icon { opacity: 0.3; }
+.tile[data-state="on"] { border-color: var(--line-strong); color: var(--ink); }
+
+.icon {
+  display: block; inline-size: 2.25rem; block-size: 2.25rem; flex: none;
+  background-color: var(--ink-faint);
+  -webkit-mask: var(--mask) center / contain no-repeat; mask: var(--mask) center / contain no-repeat;
+  transition: background-color var(--dur-hover) ease;
+}
+.tile[data-state="on"] .icon { background-color: var(--tint); }
+
+/* Monogram marks: no licensed mark exists, so a neutral lettered square stands in. */
+.monogram {
+  display: grid; place-items: center; background: transparent; -webkit-mask: none; mask: none;
+  border: 1px solid var(--line-strong); border-radius: var(--r-panel);
+  color: var(--ink-faint); font-family: var(--font-data); font-size: 0.875rem; letter-spacing: 0;
+  transition: color var(--dur-hover) ease, border-color var(--dur-hover) ease;
+}
+.tile[data-state="on"] .monogram { background: transparent; color: var(--accent); border-color: var(--accent); }
+
+/* Fixed tile height keeps every row level; a long name (Autodesk Construction Cloud) wraps to three lines at most and
+   the full text stays in the DOM, so screen readers still get it. */
+.name {
+  text-wrap: balance; overflow-wrap: break-word; font-size: 0.75rem; line-height: 1.25; color: inherit;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover { transform: translateY(-6px); border-color: var(--line-strong); color: var(--ink); }
+  .tile:hover .icon:not(.monogram) { background-color: var(--tint); }
+  .tile:hover .monogram { color: var(--accent); border-color: var(--accent); }
+}
+
+/* Inverted pyramid on wide screens: the server-computed row breaks become real line breaks. */
+@media (min-width: 1280px) {
+  .pyramid { margin-inline: auto; }
+  .rowBreak { display: block; flex-basis: 100%; block-size: 0; margin: 0; }
+}
+
+/* Phones: a 3-column grid of smaller tiles. */
+@media (max-width: 600px) {
+  .pyramid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); }
+  .tile { inline-size: auto; block-size: 7.5rem; padding: var(--s-3) var(--s-1); }
+  .icon { inline-size: 1.75rem; block-size: 1.75rem; }
+  .chip { padding-inline: var(--s-3); }
+}
+
+/* No JS: the chips cannot filter, so they are not shown and every tile stays at full colour. */
+@media (scripting: none) {
+  .chips { display: none; }
+}
+
+/* Reduced motion: finished static state, instant changes, no lift. */
+@media (prefers-reduced-motion: reduce) {
+  .tile, .icon, .monogram, .chip { transition: none; }
+  .tile:hover { transform: none; }
+  .chip:active { transform: none; }
+}

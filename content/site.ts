@@ -1,17 +1,17 @@
 import "server-only";
 import { siteSchema } from "./schema";
 
-/* Ported verbatim from artifacts/content/content.md (v2, 2026-10-20). The object stays plain JSON:
+/* Ported verbatim from artifacts/content/content.md (v3 rails, 2026-10-21). The object stays plain JSON:
    artifacts/audit-content.mjs parses it from this file. */
 export const site = siteSchema.parse(
 {
   "meta": {
     "siteTitle": "Joshua Santiago | Technology, AI and automation",
-    "siteDescription": "Technology, AI and automation for a construction office in Puerto Rico. Reporting platform, field app and AI agent workflows, with the numbers.",
+    "siteDescription": "Technology, AI and automation for a construction office in Puerto Rico. Reporting platform, safety approval app and AI agent workflows, with the numbers.",
     "ogTitle": "Joshua Santiago: what I built, with the numbers",
-    "ogDescription": "One reporting cycle mapped from manual to automated, and eight case studies: a reporting platform, a bilingual field app, an agent operating system and a negative LLM evaluation.",
+    "ogDescription": "Work systems, software, schoolwork and labs: a reporting platform, a safety approval app, an agent operating system and a negative LLM evaluation.",
     "name": "Joshua Santiago",
-    "roleLine": "Owns technology, AI and automation for the Jacobs Puerto Rico office. Title: Construction Coordinator.",
+    "roleLine": "HSE & Admin · AI Developer & Automation · IT at Jacobs, Puerto Rico.",
     "location": "Guaynabo, Puerto Rico",
     "links": {
       "github": "https://github.com/Joshua7792",
@@ -30,12 +30,8 @@ export const site = siteSchema.parse(
         "label": "About"
       },
       {
-        "id": "process-map",
-        "label": "Process map"
-      },
-      {
-        "id": "how-i-work",
-        "label": "How I work"
+        "id": "stack",
+        "label": "Stack"
       },
       {
         "id": "work",
@@ -68,331 +64,605 @@ export const site = siteSchema.parse(
     "ctaLabel": "Download Resume"
   },
   "about": {
-    "heading": "I own technology for the office",
-    "bio": "I coordinate construction delivery at Jacobs, Life Sciences Americas, in Puerto Rico, and I own the office's technology, AI and automation work. I gather requirements from project leadership, project controls and HSE, map how their reporting runs, then build the systems that replace the manual steps. The reporting platform is in active use. A bilingual field app is in progress. Earlier I built validated MES apps for a medical device client and storage that met HIPAA requirements for a health plan. I measure what I build and publish the misses.",
+    "heading": "I build the tools my office runs on",
+    "paragraphs": [
+      "I build software that takes repetitive work off people's desks: reporting pipelines, safety approval apps and agent workflows. I write the tests as I build, because people rely on these tools to do their jobs.",
+      "At Jacobs I work across HSE, admin and IT at the same time, so I see where the manual work hides. I gather what project leadership, project controls and HSE need, map how the work runs today, then build the replacement. The reporting platform I built is in active use.",
+      "I write TypeScript and Python and build with Claude Code every day. Holberton trained me in programming first and then in cybersecurity, so access rules go into the first version: the job hazard analysis app I'm building enforces separation of duties at every review step.",
+      "Right now that app is in testing with the team. On this site you can open a demo of the reporting platform running on synthetic data."
+    ],
     "chips": [
       "Bilingual EN / ES",
       "Azure AZ-204 certified",
       "Tulip Advanced certified",
       "Claude Code, every day"
     ],
-    "portraitAlt": "Headshot of Joshua Santiago"
-  },
-  "processMap": {
-    "heading": "One reporting cycle, mapped",
-    "before": [
-      {
-        "label": "Cost report workbook",
-        "tool": "Excel",
-        "absorbedBy": null
-      },
-      {
-        "label": "P6 export",
-        "tool": "Primavera P6, .xlsx",
-        "absorbedBy": null
-      },
-      {
-        "label": "Five separate trackers",
-        "tool": "Excel workbooks",
-        "absorbedBy": null
-      },
-      {
-        "label": "Assembled by hand",
-        "absorbedBy": 2
-      },
-      {
-        "label": "Manual compliance review",
-        "tool": "Spreadsheet review",
-        "absorbedBy": 3
-      }
-    ],
-    "after": [
-      {
-        "label": "Find files",
-        "detail": "The ETL finds each workbook by what it contains and maps columns by header name, not position."
-      },
-      {
-        "label": "Extract data",
-        "detail": "2,409 lines of Python ETL turn cost, schedule, safety and quality workbooks into JSON."
-      },
-      {
-        "label": "One-click refresh",
-        "detail": "One batch file runs six steps and bakes the JSON into the dashboard's data files."
-      },
-      {
-        "label": "26 dashboard views",
-        "detail": "One static page renders 26 views. Every number traces to a source cell."
-      }
-    ],
-    "keptHuman": [],
-    "figure": {
-      "stageIndex": 3,
-      "value": "26"
-    },
-    "captions": {
-      "cycle": "Each reporting cycle ran by hand. Cost, schedule and compliance data sat in separate workbooks, and the report was assembled from them.",
-      "repeat": "Next cycle, the same steps again.",
-      "collapse": "I traced every number to its source workbook, then built a pipeline that does the assembly.",
-      "pipeline": "One click refreshes 26 views. Every number traces to a cell, and missing data shows as unavailable instead of zero."
-    },
-    "caseHref": "/work/jacobs-reporting-platform",
-    "labels": {
-      "caseLink": "Read the reporting platform case study",
-      "nextCycle": "next cycle",
-      "keptHeading": "Still done by people",
-      "beforeHeading": "Before: by hand, every cycle",
-      "afterHeading": "After: the pipeline",
-      "cycleAgain": "Then the cycle starts again."
+    "avatar": {
+      "alt": "A friendly 3D robot waving",
+      "credit": "3D model: RobotExpressive by Tomás Laulhé (Quaternius), CC0; face morphs by Don McCurdy"
     }
-  },
-  "howIWork": {
-    "heading": "How I work",
-    "steps": [
-      {
-        "title": "Map the process",
-        "body": "I gather requirements from project leadership, project controls and HSE, then trace where each number comes from. At Jacobs that meant ten kinds of source workbook, from cost reports to safety logs."
-      },
-      {
-        "title": "Design the system",
-        "body": "I decide what people see first. In the field app, exceptions come first and every number shows its source, as-of date and coverage. Spanish and English ship together."
-      },
-      {
-        "title": "Build it",
-        "body": "The reporting platform needs no install, so it runs on any project machine. The field app enforces row-level security on all 12 tables."
-      },
-      {
-        "title": "Get it used, then check it",
-        "body": "The project team adopted the reporting platform. The field app is pre-pilot, so its adoption is still to come. For my own AI work I fix the pass bar before I test and publish the misses. One model scored a 47.3% hit rate against 50.9% for always guessing up."
-      }
-    ]
-  },
-  "proofGrid": {
-    "heading": "What this kind of role asks, and what I built",
-    "rows": [
-      {
-        "label": "Process mapping",
-        "asks": "Analyze and map business processes.",
-        "built": "I gathered the reporting platform's requirements from project leadership, project controls and HSE, then mapped ten kinds of source workbook into three ETL paths.",
-        "href": "/work/jacobs-reporting-platform"
-      },
-      {
-        "label": "Systems implementation",
-        "asks": "Implement technology and business systems.",
-        "built": "I built and validated Tulip MES apps for a medical device client. At Jacobs I built a reporting platform the project team adopted and a field app on Postgres, now pre-pilot.",
-        "href": "/work/tulip-mes"
-      },
-      {
-        "label": "Automation",
-        "asks": "Automate manual work.",
-        "built": "A 2,409-line Python ETL replaced hand-assembled reporting with a one-click refresh. At Granicus I implemented CI/CD pipelines in Azure DevOps and GitHub Actions.",
-        "href": "/work/jacobs-reporting-platform"
-      },
-      {
-        "label": "AI and generative AI",
-        "asks": "Understand AI and generative AI.",
-        "built": "I operate 66 Claude Code subagents, each with its own tool list, plus MCP servers. A pre-registered test of 17,005 model calls showed the model failed, and I published it.",
-        "href": "/work/joshua-os"
-      },
-      {
-        "label": "Project delivery",
-        "asks": "Plan and deliver technology projects.",
-        "built": "I plan the field app in stages, each closed by a test gate. Stage 1 is done; Stage 2 is 27 architect-reviewed cards. By day I coordinate construction delivery on a large capital program.",
-        "href": "/work/jacobs-field-app"
-      },
-      {
-        "label": "Bilingual communication",
-        "asks": "Communicate clearly with the people who use the systems.",
-        "built": "Native Spanish, fluent English. The field app ships Spanish and English, 173 keys each, with a CI parity check. At Granicus I wrote technical, user and API documentation.",
-        "href": "/work/jacobs-field-app"
-      }
-    ]
   },
   "work": {
     "sectionHeading": "Work, with the numbers",
-    "railIntro": "Eight projects, from a reporting platform in active use to a model I tested and dropped. Every number was counted from code, logs or git history.",
-    "moreLabel": "Four more projects",
-    "projects": [
+    "railIntro": "Systems I built at work, software I build and run, my Holberton schoolwork and a few side labs. Every number was counted from code, logs, git history or the GitHub API.",
+    "rails": [
       {
-        "slug": "joshua-os",
-        "title": "Joshua-OS",
-        "oneLine": "My Claude Code operating system: rules, SOP, agents and parallel worktree lanes.",
-        "status": "In production",
-        "stack": "Claude Code; Markdown agents and skills; Bash; PowerShell; Python; GitHub Actions",
-        "featured": true,
-        "coverAlt": "Table of Claude Code subagents with each role and model tier",
-        "metrics": [
+        "id": "work-systems",
+        "heading": "Work systems",
+        "intro": "Built for my employers. The source stays private; where a demo exists, it runs on synthetic data.",
+        "cards": [
           {
-            "value": "190",
-            "label": "commits since Aug 19, 2026"
+            "slug": "ejha-process",
+            "name": "Job hazard analysis approval app",
+            "summary": "A job hazard analysis form and its review steps, built as a tested standalone web app.",
+            "status": "Prototype, in team testing",
+            "tags": [
+              "React",
+              "TypeScript",
+              "zod",
+              "Vitest",
+              "Playwright"
+            ],
+            "stats": [
+              {
+                "value": "248",
+                "label": "unit tests, as recorded"
+              },
+              {
+                "value": "100%",
+                "label": "line coverage on the core"
+              },
+              {
+                "value": "3",
+                "label": "review roles in the workflow"
+              }
+            ],
+            "actions": [
+              {
+                "kind": "open",
+                "href": "/work/ejha-process"
+              },
+              {
+                "kind": "private",
+                "label": "Code private (employer)"
+              }
+            ]
           },
           {
-            "value": "27",
-            "label": "parallel worktree lanes merged"
+            "slug": "jacobs-reporting-platform",
+            "name": "Jacobs reporting and compliance platform",
+            "summary": "Excel and P6 exports in, one zero-install 26-view dashboard out.",
+            "status": "In production",
+            "tags": [
+              "Python",
+              "openpyxl",
+              "FastAPI",
+              "JavaScript",
+              "SVG charts"
+            ],
+            "stats": [
+              {
+                "value": "26",
+                "label": "hash-routed views"
+              },
+              {
+                "value": "2,409",
+                "label": "lines of Python ETL"
+              },
+              {
+                "value": "0",
+                "label": "installs to open it"
+              }
+            ],
+            "actions": [
+              {
+                "kind": "open",
+                "href": "/work/jacobs-reporting-platform"
+              },
+              {
+                "kind": "demo",
+                "href": "/demo/jacobs-platform"
+              },
+              {
+                "kind": "private",
+                "label": "Source private · demo runs on synthetic data"
+              }
+            ]
           },
           {
-            "value": "66",
-            "label": "subagents assembled and operated, many from plugins"
+            "slug": "tulip-mes",
+            "name": "Tulip MES apps",
+            "summary": "Paper shop-floor records rebuilt as validated, step-driven Tulip apps.",
+            "status": "Shipped",
+            "tags": [
+              "Tulip",
+              "Jira",
+              "UAT",
+              "Audit trails"
+            ],
+            "stats": [
+              {
+                "value": "2",
+                "label": "Tulip developer certifications"
+              },
+              {
+                "value": "UAT",
+                "label": "supported before production release"
+              },
+              {
+                "value": "Audit trail",
+                "label": "capture built into the apps"
+              }
+            ],
+            "actions": [
+              {
+                "kind": "open",
+                "href": "/work/tulip-mes"
+              },
+              {
+                "kind": "private",
+                "label": "Code private (employer)"
+              }
+            ]
           }
         ]
       },
       {
-        "slug": "jacobs-reporting-platform",
-        "title": "Jacobs reporting and compliance platform",
-        "oneLine": "Excel and P6 exports in, one zero-install 26-view dashboard out.",
-        "status": "In production",
-        "stack": "Python 3.11; openpyxl; FastAPI; vanilla JavaScript; hand-written SVG charts; Windows batch",
-        "featured": true,
-        "coverAlt": "Command Center view of the dashboard, rendered on synthetic data",
-        "metrics": [
+        "id": "software",
+        "heading": "Software development",
+        "intro": "Tools I build or run with Claude Code. Language shares come from each public repo on GitHub.",
+        "cards": [
           {
-            "value": "26",
-            "label": "hash-routed views"
+            "slug": "joshua-os",
+            "name": "Joshua-OS",
+            "summary": "My Claude Code operating system: rules, SOP, agents and parallel worktree lanes.",
+            "status": "In production",
+            "tags": [
+              "Claude Code",
+              "Bash",
+              "PowerShell",
+              "Python",
+              "GitHub Actions"
+            ],
+            "stats": [
+              {
+                "value": "190",
+                "label": "commits since Aug 19, 2026"
+              },
+              {
+                "value": "27",
+                "label": "parallel worktree lanes merged"
+              },
+              {
+                "value": "66",
+                "label": "subagents assembled and operated, many from plugins"
+              }
+            ],
+            "actions": [
+              {
+                "kind": "open",
+                "href": "/work/joshua-os"
+              },
+              {
+                "kind": "code",
+                "href": "https://github.com/Joshua7792/agent-os-showcase"
+              }
+            ]
           },
           {
-            "value": "2,409",
-            "label": "lines of Python ETL"
+            "slug": "jev-eval-harness",
+            "name": "LLM evaluation harness",
+            "summary": "A pre-registered test of a commercial judgment model on BTC direction and regime, with a sealed holdout, cached replays and bootstrap confidence intervals. The model did worse than always guessing up.",
+            "status": "Paper / sandbox",
+            "tags": [
+              "Python",
+              "pytest",
+              "LLM evaluation",
+              "Bootstrap CIs"
+            ],
+            "stats": [
+              {
+                "value": "17,005",
+                "label": "scored model calls, 0 errors"
+              },
+              {
+                "value": "0.848",
+                "label": "regime Brier score vs 0.466 for the base rate"
+              },
+              {
+                "value": "1,275",
+                "label": "tests passing, as recorded"
+              }
+            ],
+            "actions": [
+              {
+                "kind": "open",
+                "href": "/work/jevtrade"
+              },
+              {
+                "kind": "code",
+                "href": "https://github.com/Joshua7792/jev-eval-harness"
+              }
+            ]
           },
           {
-            "value": "0",
-            "label": "installs to open it"
+            "slug": "research-pipeline",
+            "name": "Verified research workflow",
+            "summary": "A multi-agent research pack I run in Claude Code: five expert lenses, a contradiction map, then agents that check each citation.",
+            "status": "In use",
+            "tags": [
+              "Claude Code",
+              "Subagents",
+              "Citation checks"
+            ],
+            "stats": [
+              {
+                "value": "4",
+                "label": "briefings produced"
+              },
+              {
+                "value": "87 / 100",
+                "label": "citations checked against primary sources"
+              },
+              {
+                "value": "9 to 11",
+                "label": "agents per run"
+              }
+            ],
+            "actions": [
+              {
+                "kind": "open",
+                "href": "/work/research-pipeline"
+              },
+              {
+                "kind": "private",
+                "label": "No public repo (third-party pack)"
+              }
+            ]
+          },
+          {
+            "slug": "blog-poster",
+            "name": "blog-poster",
+            "summary": "Exa search, Firecrawl scrape, source-grounded draft, one HTML post.",
+            "status": "Shipped",
+            "tags": [
+              "Python",
+              "Exa",
+              "Firecrawl",
+              "HTML"
+            ],
+            "stats": [
+              {
+                "value": "10",
+                "label": "sources searched per topic by default"
+              },
+              {
+                "value": "5",
+                "label": "top sources scraped to full text"
+              },
+              {
+                "value": "1",
+                "label": "shareable HTML post per run"
+              }
+            ],
+            "actions": [
+              {
+                "kind": "open",
+                "href": "/work/blog-poster"
+              },
+              {
+                "kind": "code",
+                "href": "https://github.com/Joshua7792/blog-poster"
+              }
+            ]
+          },
+          {
+            "slug": "portfolio",
+            "name": "This portfolio",
+            "summary": "A static Next.js site where every claim traces to a sourced line. I wrote the specs and directed the Claude Code agents that built it.",
+            "status": "In production",
+            "tags": [
+              "Next.js",
+              "TypeScript",
+              "Zod",
+              "Playwright",
+              "axe"
+            ],
+            "stats": [
+              {
+                "value": "89",
+                "label": "tests passing, Oct 21, 2026"
+              },
+              {
+                "value": "92",
+                "label": "Lighthouse mobile performance, v2"
+              },
+              {
+                "value": "100",
+                "label": "Lighthouse desktop, all four scores, v1 launch"
+              }
+            ],
+            "actions": [
+              {
+                "kind": "code",
+                "href": "https://github.com/Joshua7792/Portfolio"
+              }
+            ]
           }
         ]
       },
       {
-        "slug": "jevtrade",
-        "title": "JevTrade",
-        "oneLine": "A pre-registered test showed the model did worse than a coin flip.",
-        "status": "Paper / sandbox",
-        "stack": "Python 3.12; pytest; ruff; uv; Alpaca paper API; TypeSafe Jev API",
-        "featured": true,
-        "coverAlt": "Scorer output comparing the model's hit rate and confidence interval with two baselines",
-        "metrics": [
+        "id": "schoolwork",
+        "heading": "Schoolwork",
+        "intro": "Holberton School, 2023 to 2025: programming first, then cybersecurity. Pair and team projects are marked.",
+        "cards": [
           {
-            "value": "17,005",
-            "label": "scored model calls"
+            "slug": "printf",
+            "name": "printf in C",
+            "summary": "A custom _printf that copies the format-specifier behavior of the standard printf, with its own man page.",
+            "tags": [
+              "C",
+              "Format specifiers",
+              "Man page"
+            ],
+            "stats": [
+              {
+                "value": "Jul to Nov 2023",
+                "label": "worked on, from GitHub commit dates"
+              }
+            ],
+            "actions": [
+              {
+                "kind": "code",
+                "href": "https://github.com/Joshua7792/holbertonschool-printf"
+              }
+            ]
           },
           {
-            "value": "47.3%",
-            "label": "hit rate vs 50.9% for always up"
+            "slug": "monty",
+            "name": "Monty bytecode interpreter",
+            "summary": "An interpreter for Monty bytecode files, written in C on a stack with opcodes such as push and pall.",
+            "tags": [
+              "C",
+              "Interpreter",
+              "Stack"
+            ],
+            "stats": [
+              {
+                "value": "Sep 2023",
+                "label": "worked on, from GitHub commit dates"
+              }
+            ],
+            "actions": [
+              {
+                "kind": "code",
+                "href": "https://github.com/Joshua7792/holbertonschool-monty"
+              }
+            ]
           },
           {
-            "value": "1,275",
-            "label": "tests passing, as recorded"
+            "slug": "sorting-algorithms",
+            "name": "Sorting algorithms",
+            "summary": "Bubble, insertion, selection and quick sort in C, with the Big O notes for each. A pair project.",
+            "tags": [
+              "C",
+              "Big O",
+              "Linked lists",
+              "Pair project"
+            ],
+            "stats": [
+              {
+                "value": "Sep 2023",
+                "label": "worked on, from GitHub commit dates"
+              }
+            ],
+            "actions": [
+              {
+                "kind": "code",
+                "href": "https://github.com/Joshua7792/holbertonschool-sorting_algorithms"
+              }
+            ]
+          },
+          {
+            "slug": "shell",
+            "name": "Shell scripting",
+            "summary": "Bash scripts for Linux basics, init files and expansions, I/O redirection and filters, and permissions.",
+            "tags": [
+              "Bash",
+              "Linux"
+            ],
+            "stats": [
+              {
+                "value": "Jun 2023",
+                "label": "worked on, from GitHub commit dates"
+              }
+            ],
+            "actions": [
+              {
+                "kind": "code",
+                "href": "https://github.com/Joshua7792/holbertonschool-shell"
+              }
+            ]
+          },
+          {
+            "slug": "airbnb-clone",
+            "name": "AirBnB clone: console, web and API",
+            "summary": "A command console that stores objects as JSON, then Flask routes on MySQL, then a REST API under api/v1. Pair and team projects.",
+            "tags": [
+              "Python",
+              "Flask",
+              "MySQL",
+              "REST API",
+              "Pair project"
+            ],
+            "stats": [
+              {
+                "value": "Oct to Dec 2023",
+                "label": "worked on, from GitHub commit dates"
+              }
+            ],
+            "actions": [
+              {
+                "kind": "code",
+                "href": "https://github.com/Joshua7792/holbertonschool-AirBnB_clone",
+                "label": "Console code"
+              },
+              {
+                "kind": "code",
+                "href": "https://github.com/Joshua7792/holbertonschool-AirBnB_clone_v2",
+                "label": "Flask web code"
+              },
+              {
+                "kind": "code",
+                "href": "https://github.com/Joshua7792/holbertonschool-AirBnB_clone_v3",
+                "label": "REST API code"
+              }
+            ]
+          },
+          {
+            "slug": "web-back-end",
+            "name": "Web back end",
+            "summary": "Back-end exercises in JavaScript (ES6 classes, promises, data handling) and Python (async functions, type annotations, pagination, MongoDB).",
+            "tags": [
+              "JavaScript",
+              "Python",
+              "asyncio",
+              "MongoDB"
+            ],
+            "stats": [
+              {
+                "value": "Jan to Feb 2024",
+                "label": "worked on, from GitHub commit dates"
+              }
+            ],
+            "actions": [
+              {
+                "kind": "code",
+                "href": "https://github.com/Joshua7792/holbertonschool-web_back_end"
+              }
+            ]
+          },
+          {
+            "slug": "cybersecurity",
+            "name": "Cybersecurity track",
+            "summary": "Linux, network, Windows and web application security labs with Nmap, Wireshark, Metasploit and Burp Suite, plus reverse engineering, forensics and mobile security.",
+            "tags": [
+              "Ruby",
+              "Python",
+              "Bash",
+              "Burp Suite",
+              "Metasploit"
+            ],
+            "stats": [
+              {
+                "value": "Dec 2024 to Aug 2025",
+                "label": "worked on, from GitHub commit dates"
+              }
+            ],
+            "actions": [
+              {
+                "kind": "code",
+                "href": "https://github.com/Joshua7792/holbertonschool-cyber_security",
+                "label": "Labs code"
+              },
+              {
+                "kind": "code",
+                "href": "https://github.com/Joshua7792/holbertonschool-reverse_engineering",
+                "label": "Reverse engineering code"
+              },
+              {
+                "kind": "code",
+                "href": "https://github.com/Joshua7792/holbertonschool-0x02_forensic_methodologies",
+                "label": "Forensics code"
+              },
+              {
+                "kind": "code",
+                "href": "https://github.com/Joshua7792/holbertonschool-mobile_Security",
+                "label": "Mobile security code"
+              }
+            ]
           }
         ]
       },
       {
-        "slug": "jacobs-field-app",
-        "title": "Jacobs field app",
-        "oneLine": "Bilingual Expo app moving project data into Postgres with row-level security.",
-        "status": "In progress",
-        "stack": "Expo 57; React Native 0.86; TypeScript; Supabase Postgres; Jest and Playwright; GitHub Actions",
-        "featured": true,
-        "coverAlt": "Design-system gallery of the field app at desktop width, light theme",
-        "metrics": [
+        "id": "labs",
+        "heading": "Personal labs",
+        "intro": "Side projects outside work: paper-money trading experiments and a friend's app I help plan.",
+        "cards": [
           {
-            "value": "12",
-            "label": "tables, row-level security on every one"
+            "slug": "trading-lab",
+            "name": "Trading lab",
+            "summary": "Paper money only: a pre-registered model test, a memecoin desk in shadow mode, a 5-minute BTC bot and a six-agent desk where a risk manager can veto.",
+            "status": "Paper / sandbox",
+            "tags": [
+              "Python",
+              "Node",
+              "Claude CLI",
+              "Paper trading"
+            ],
+            "stats": [
+              {
+                "value": "47.3%",
+                "label": "JevTrade hit rate vs 50.9% for always up"
+              },
+              {
+                "value": "-93.9%",
+                "label": "MegaTeam paper trade #1 at close"
+              },
+              {
+                "value": "0",
+                "label": "BTC bot bets so far, from 186 calls"
+              }
+            ],
+            "actions": [
+              {
+                "kind": "open",
+                "href": "/work/jevtrade",
+                "label": "Open JevTrade"
+              },
+              {
+                "kind": "open",
+                "href": "/work/megateam",
+                "label": "Open MegaTeam"
+              },
+              {
+                "kind": "open",
+                "href": "/work/btc-paper-bot",
+                "label": "Open BTC bot"
+              }
+            ]
           },
           {
-            "value": "25",
-            "label": "security policies"
-          },
-          {
-            "value": "173",
-            "label": "keys each in Spanish and English"
-          }
-        ]
-      },
-      {
-        "slug": "megateam",
-        "title": "MegaTeam",
-        "oneLine": "Code scans new tokens, Jev judges the uncertain ones, code decides. Shadow only.",
-        "status": "Paper / sandbox",
-        "stack": "Python 3.11; FastAPI; pydantic; SQLite; Telegram Bot API; Windows Task Scheduler",
-        "featured": false,
-        "coverAlt": "Funnel diagram from the MegaTeam README, from token scan to pick",
-        "metrics": [
-          {
-            "value": "59",
-            "label": "shadow scan cycles logged"
-          },
-          {
-            "value": "325",
-            "label": "Jev judge calls"
-          },
-          {
-            "value": "-93.9%",
-            "label": "paper trade #1 at close"
-          }
-        ]
-      },
-      {
-        "slug": "btc-paper-bot",
-        "title": "BTC 5-minute paper bot",
-        "oneLine": "Claude calls BTC up or down every 5 minutes; code decides the fake bet.",
-        "status": "Paper / sandbox",
-        "stack": "Node 22; ES modules; node --test; Claude CLI; Binance public API",
-        "featured": false,
-        "coverAlt": "Terminal runner window printing one line per 5-minute cycle",
-        "metrics": [
-          {
-            "value": "186",
-            "label": "Claude calls logged"
-          },
-          {
-            "value": "0",
-            "label": "bets placed so far"
-          },
-          {
-            "value": "218",
-            "label": "tests, 97.75% coverage"
-          }
-        ]
-      },
-      {
-        "slug": "tulip-mes",
-        "title": "Tulip MES apps",
-        "oneLine": "Paper shop-floor records rebuilt as validated, step-driven Tulip apps.",
-        "status": "Shipped",
-        "stack": "Tulip; Jira",
-        "featured": false,
-        "coverAlt": "Typographic cover card for the Tulip MES project; client screens stay private",
-        "metrics": [
-          {
-            "value": "2",
-            "label": "Tulip developer certifications"
-          },
-          {
-            "value": "UAT",
-            "label": "supported before production release"
-          },
-          {
-            "value": "Audit trail",
-            "label": "capture built into the apps"
-          }
-        ]
-      },
-      {
-        "slug": "blog-poster",
-        "title": "blog-poster",
-        "oneLine": "Exa search, Firecrawl scrape, source-grounded draft, one HTML post.",
-        "status": "Shipped",
-        "stack": "Python; Exa; Firecrawl; HTML",
-        "featured": false,
-        "coverAlt": "Rendered sample blog post produced by the pipeline",
-        "metrics": [
-          {
-            "value": "10",
-            "label": "sources searched per topic by default"
-          },
-          {
-            "value": "5",
-            "label": "top sources scraped to full text"
-          },
-          {
-            "value": "1",
-            "label": "shareable HTML post per run"
+            "slug": "boketepr",
+            "name": "BoketePR",
+            "summary": "Collaborator: launch plan and product decisions for a friend's pothole-reporting web app in Puerto Rico. The code is not mine.",
+            "status": "In progress",
+            "tags": [
+              "Launch planning",
+              "Privacy",
+              "Accessibility",
+              "Next.js and Supabase"
+            ],
+            "stats": [
+              {
+                "value": "32",
+                "label": "planned cards in 6 phases"
+              },
+              {
+                "value": "3",
+                "label": "product decisions logged"
+              }
+            ],
+            "actions": [
+              {
+                "kind": "open",
+                "href": "/work/boketepr"
+              },
+              {
+                "kind": "private",
+                "label": "No public repo"
+              }
+            ]
           }
         ]
       }
@@ -400,77 +670,74 @@ export const site = siteSchema.parse(
   },
   "caseStudies": [
     {
-      "slug": "joshua-os",
-      "title": "Joshua-OS",
-      "status": "In production",
-      "period": "Aug 2026 to present",
-      "role": "Designer and operator",
-      "stack": "Claude Code; Markdown agents and skills; Bash; PowerShell; Python; TypeScript; GitHub Actions; gitleaks",
+      "slug": "ejha-process",
+      "title": "Job hazard analysis approval app",
+      "status": "Prototype, in team testing",
+      "oneLine": "A job hazard analysis form and its review steps, built as a tested standalone web app.",
+      "coverAlt": "Typographic cover card for the job hazard analysis app; employer screens stay private",
+      "period": "Oct 2026 to present",
+      "role": "Owner; built with Claude Code and checked by code, TypeScript and security reviewer agents",
+      "stack": "React 19; TypeScript; Vite; zod; Vitest; React Testing Library; Playwright; browser localStorage",
       "links": {
-        "repo": "https://github.com/Joshua7792/agent-os-showcase",
+        "repo": null,
         "demo": null
       },
       "demoNote": "",
-      "problem": "I run several live projects at once: a field app, a reporting platform and paper-trading labs. Agents without a system produce a pile of prompts, so I needed one place that plans, builds, verifies and remembers. Plans and builds run in separate sessions. Parallel agents each get their own worktree so they never touch the same files. Every finished task is ticked in a todo the moment it is verified. Joshua-OS is that layer, in one git repo.",
+      "problem": "Job hazard analyses at the office go through a request and approval process: someone submits the form, then project and safety reviewers act on it before it is archived. I built a standalone web app for that process, so the whole flow runs in one tool and every step can be tested. It saves a draft while you work. It is a working prototype, in testing with the team.",
       "built": [
-        "Wrote the SOP every project follows: coordinate, plan, build, verify, ship, learn. Every plan names the outcome it serves.",
-        "Wrote 9 global rule files: TDD with 80% coverage, pass^k for critical paths, Telegram input treated as untrusted.",
-        "Built worktree.sh: each builder agent gets its own git worktree; merges refuse dirty overlaps and snapshot main to a backup ref first.",
-        "Assembled and operate 66 subagents, 90 skills and 14 commands, many from plugins, each agent with its own model and tool list.",
-        "Built a Claude Code mod: an /app-status pane and status line parsed from a project's todo file, with tests.",
-        "Built research pipelines and knowledge tooling: a multi-agent research skill with source checks, and a command-center snapshot of every project's status."
+        "A pure TypeScript core with no React and no storage, so it can move to a real backend unchanged.",
+        "The approval process is data: steps, actions and conditions live in one definition, and a pure state machine returns the next state plus routing-history and field-change rows.",
+        "A zod form schema with separate draft and submit rules: required fields, at least one hazard row, start before end, and safe file names.",
+        "A request form with hazard-risk checkboxes and a hazard grid, and a request view with actions, routing history, change log, a workflow diagram and a print view.",
+        "Hardening after review: stored data is checked on load and bad records are set aside, plus an error boundary, separation of duties at every review step and safe writes across tabs.",
+        "248 unit tests with 100% line coverage on the core and 5 end-to-end tests, as recorded. Reviewer agents raised 17 findings; each was fixed test-first."
       ],
-      "architecture": "AGENTS.md and 9 rule files load into every session. The SOP runs left to right: coordinate, plan, build, verify, ship, learn. Build fans out into parallel worktree lanes, one builder agent each, merging to main behind a backup ref. Verify routes to reviewer agents. Learn writes to lessons and memory. Each project keeps one todo file.",
+      "architecture": "A pure TypeScript core holds the process definition, the workflow state machine, the zod form rules, request numbering and a list query engine. The React UI reaches it through a repository interface. In this version the repository is browser storage, so nothing runs on a server. Three roles take turns through submit, two reviews and the archive.",
       "evidence": [
         {
           "file": "cover.webp",
-          "caption": "Agent roster table: each subagent's role and model tier."
+          "caption": "Typographic cover card. Employer screens stay private."
+        },
+        {
+          "file": "walkthrough.webm",
+          "caption": "Walkthrough on synthetic data, 25 seconds, no audio. The submitter starts a request, ticks two high-risk activities, adds one hazard row and submits. The project reviewer approves it, and the routing history shows it waiting on the safety review.",
+          "label": "Walkthrough of the job hazard analysis app on synthetic data, 25 seconds, no audio"
         },
         {
           "file": "01.webp",
-          "caption": "The skill library folder list beside the worktree-lanes skill's front matter."
+          "caption": "Request list on synthetic data: one submitted request at the project review step."
         },
         {
           "file": "02.webp",
-          "caption": "Terminal: worktree.sh creating a lane, listing lanes, then merging one back."
+          "caption": "Request form on synthetic data: two high-risk activities ticked and one hazard row added."
         },
         {
           "file": "03.webp",
-          "caption": "git log graph with merge(wt) commits from parallel lanes."
-        },
-        {
-          "file": "04.webp",
-          "caption": "Bar chart of commits per day, August to October 2026."
-        },
-        {
-          "file": "05.webp",
-          "caption": "The /app-status pane and status line, project names removed."
-        },
-        {
-          "file": "walkthrough.gif",
-          "caption": "One worktree lane from creation to merge into main, recorded in the terminal."
+          "caption": "Request view after the project review, synthetic data. The routing history shows the safety review still pending."
         }
       ],
       "results": [
         {
-          "value": "190",
-          "label": "commits since Aug 19, 2026"
+          "value": "248",
+          "label": "unit tests, 100% line coverage on the core, as recorded"
         },
         {
-          "value": "27",
-          "label": "worktree-lane merges into main"
+          "value": "3",
+          "label": "review roles: submitter, project reviewer, safety reviewer"
         },
         {
-          "value": "66 / 90 / 14",
-          "label": "agents, skills and commands operated; many from plugins"
+          "value": "17",
+          "label": "review findings, each fixed test-first"
         }
       ],
-      "next": "The sanitized showcase repo is public: rules, scripts and the mod, with third-party agents and skills credited or left out. Next, a scored eval suite for the agents themselves."
+      "next": "Finish the team test round and sort the feedback, then plan the production backend. The core was written to move there unchanged."
     },
     {
       "slug": "jacobs-reporting-platform",
       "title": "Jacobs reporting and compliance platform",
       "status": "In production",
+      "oneLine": "Excel and P6 exports in, one zero-install 26-view dashboard out.",
+      "coverAlt": "Command Center view of the dashboard, rendered on synthetic data",
       "period": "2026 to present",
       "role": "Self-initiated; designer and developer, with requirements from project leadership, project controls and HSE",
       "stack": "Python 3.11; openpyxl; FastAPI; pydantic; vanilla JavaScript; hand-written SVG charts; Windows batch; Node test scripts",
@@ -533,12 +800,129 @@ export const site = siteSchema.parse(
           "label": "installs to open it: 1 HTML, 6 CSS, 19 JS files, no CDN"
         }
       ],
-      "next": "Move this data out of spreadsheets: the field app puts it in Postgres with row-level security. Add CI to this repo, since deploys today are scripted but not tested in a pipeline."
+      "next": "Add CI to this repo, since deploys today are scripted but not tested in a pipeline."
+    },
+    {
+      "slug": "tulip-mes",
+      "title": "Tulip MES apps",
+      "status": "Shipped",
+      "oneLine": "Paper shop-floor records rebuilt as validated, step-driven Tulip apps.",
+      "coverAlt": "Typographic cover card for the Tulip MES project; client screens stay private",
+      "period": "Dec 2025 to Mar 2026",
+      "role": "Application Developer and Validation Engineer, Validation Resource Group",
+      "stack": "Tulip; Jira",
+      "links": {
+        "repo": null,
+        "demo": null
+      },
+      "demoNote": "",
+      "problem": "A medical device manufacturing client in Cayey, Puerto Rico ran shop-floor processes, inspection logs and electronic batch records on paper. The work was to replace them with digital production flows that enforce the protocol step by step.",
+      "built": [
+        "Designed, developed and validated Tulip apps replacing paper shop-floor processes, inspection logs and electronic batch record workflows.",
+        "Integrated batch tracking, equipment data capture and protocol enforcement into digital production flows.",
+        "Converted manufacturing SOPs and validation protocols into structured, step-driven apps.",
+        "Built input validation, conditional logic and audit trail capture to enforce compliance and reduce documentation errors.",
+        "Supported system testing, UAT and change tracking in Jira ahead of production release."
+      ],
+      "architecture": "An SOP or validation protocol becomes a step-driven app. Operators capture batch and equipment data step by step. Input validation and conditional logic block bad entries. Each action writes to an audit trail. System testing and UAT run before release, with changes tracked in Jira.",
+      "evidence": [
+        {
+          "file": "cover.webp",
+          "caption": "Typographic cover card. Client screens stay private."
+        }
+      ],
+      "results": [
+        {
+          "value": "2",
+          "label": "Tulip developer certifications, Basic and Advanced, Dec 2025"
+        },
+        {
+          "value": "UAT",
+          "label": "supported before production release"
+        },
+        {
+          "value": "Audit trail",
+          "label": "capture built into the apps"
+        }
+      ],
+      "next": "The client and its apps stay private. With approval, I would publish a sanitized walkthrough of one step-driven app."
+    },
+    {
+      "slug": "joshua-os",
+      "title": "Joshua-OS",
+      "status": "In production",
+      "oneLine": "My Claude Code operating system: rules, SOP, agents and parallel worktree lanes.",
+      "coverAlt": "Table of Claude Code subagents with each role and model tier",
+      "period": "Aug 2026 to present",
+      "role": "Designer and operator",
+      "stack": "Claude Code; Markdown agents and skills; Bash; PowerShell; Python; TypeScript; GitHub Actions; gitleaks",
+      "links": {
+        "repo": "https://github.com/Joshua7792/agent-os-showcase",
+        "demo": null
+      },
+      "demoNote": "",
+      "problem": "I run several live projects at once: a job hazard analysis app, a reporting platform and paper-trading labs. Agents without a system produce a pile of prompts, so I needed one place that plans, builds, verifies and remembers. Plans and builds run in separate sessions. Parallel agents each get their own worktree so they never touch the same files. Every finished task is ticked in a todo the moment it is verified. Joshua-OS is that layer, in one git repo.",
+      "built": [
+        "Wrote the SOP every project follows: coordinate, plan, build, verify, ship, learn. Every plan names the outcome it serves.",
+        "Wrote 9 global rule files: TDD with 80% coverage, pass^k for critical paths, Telegram input treated as untrusted.",
+        "Built worktree.sh: each builder agent gets its own git worktree; merges refuse dirty overlaps and snapshot main to a backup ref first.",
+        "Assembled and operate 66 subagents, 90 skills and 14 commands, many from plugins, each agent with its own model and tool list.",
+        "Built a Claude Code mod: an /app-status pane and status line parsed from a project's todo file, with tests.",
+        "Built research pipelines and knowledge tooling: a multi-agent research skill with source checks, and a command-center snapshot of every project's status."
+      ],
+      "architecture": "AGENTS.md and 9 rule files load into every session. The SOP runs left to right: coordinate, plan, build, verify, ship, learn. Build fans out into parallel worktree lanes, one builder agent each, merging to main behind a backup ref. Verify routes to reviewer agents. Learn writes to lessons and memory. Each project keeps one todo file.",
+      "evidence": [
+        {
+          "file": "cover.webp",
+          "caption": "Agent roster table: each subagent's role and model tier."
+        },
+        {
+          "file": "01.webp",
+          "caption": "The skill library folder list beside the worktree-lanes skill's front matter."
+        },
+        {
+          "file": "02.webp",
+          "caption": "Terminal: worktree.sh creating a lane, listing lanes, then merging one back."
+        },
+        {
+          "file": "03.webp",
+          "caption": "git log graph with merge(wt) commits from parallel lanes."
+        },
+        {
+          "file": "04.webp",
+          "caption": "Bar chart of commits per day, August to October 2026."
+        },
+        {
+          "file": "05.webp",
+          "caption": "The /app-status pane and status line, project names removed."
+        },
+        {
+          "file": "walkthrough.gif",
+          "caption": "One worktree lane from creation to merge into main, recorded in the terminal."
+        }
+      ],
+      "results": [
+        {
+          "value": "190",
+          "label": "commits since Aug 19, 2026"
+        },
+        {
+          "value": "27",
+          "label": "worktree-lane merges into main"
+        },
+        {
+          "value": "66 / 90 / 14",
+          "label": "agents, skills and commands operated; many from plugins"
+        }
+      ],
+      "next": "The sanitized showcase repo is public: rules, scripts and the mod, with third-party agents and skills credited or left out. Next, a scored eval suite for the agents themselves."
     },
     {
       "slug": "jevtrade",
       "title": "JevTrade",
       "status": "Paper / sandbox",
+      "oneLine": "A pre-registered test showed the model did worse than a coin flip.",
+      "coverAlt": "Scorer output comparing the model's hit rate and confidence interval with two baselines",
       "period": "Oct 8 to 13, 2026, a five-day sprint",
       "role": "Owner; built with Claude Code subagents in parallel worktree lanes",
       "stack": "Python 3.12; pytest; ruff; uv; Alpaca paper API; TypeSafe Jev API; Telegram (send-only); Windows Task Scheduler",
@@ -596,73 +980,110 @@ export const site = siteSchema.parse(
       "next": "Run the coin-pick test that is pre-registered and frozen but not yet run. Replace the vendor client with a model-agnostic judge interface and publish the harness."
     },
     {
-      "slug": "jacobs-field-app",
-      "title": "Jacobs field app",
-      "status": "In progress",
+      "slug": "research-pipeline",
+      "title": "Verified research workflow",
+      "status": "In use",
+      "oneLine": "A multi-agent research pack I run in Claude Code: five expert lenses, a contradiction map, then agents that check each citation.",
+      "coverAlt": "Typographic cover card for the verified research workflow",
       "period": "Sep 2026 to present",
-      "role": "Product owner and lead engineer; built card by card with Claude Code subagents and independent reviewer agents",
-      "stack": "Expo 57; React Native 0.86; React 19; TypeScript; Supabase Postgres; TanStack Query; zod; i18next; Jest; Playwright with axe; pgTAP; GitHub Actions",
+      "role": "Operator. The method and the skill are a third-party pack; I run them and direct the agents",
+      "stack": "Claude Code; general-purpose subagents; web search and fetch; HTML report template",
       "links": {
         "repo": null,
         "demo": null
       },
       "demoNote": "",
-      "problem": "The reporting platform still runs on spreadsheets. The field app moves the project's data into one Postgres database and shows exceptions first. Every number shows its source, as-of date and coverage. Many field staff work in Spanish, so both languages ship together. Version 1 reads imported data. Later stages replace spreadsheets with forms. Stage 1 is done; the app is pre-pilot.",
+      "problem": "Since September 2026 my deep research runs through a third-party research pack in Claude Code. I did not write the method or the skill; I run it and direct its agents. One question goes to five expert agents in parallel, their disagreements get mapped, and a briefing is done only after separate agents check each citation against its primary source.",
       "built": [
-        "One TypeScript codebase for iOS, Android and web on Expo 57 and React Native 0.86: 9 screens.",
-        "Supabase Postgres with 12 tables, row-level security on every one, 25 policies, and writes only through the service role.",
-        "MFA enforced at the database (aal2), sessions in secure storage, default grants revoked for anon and authenticated roles.",
-        "Spanish and English with 173 keys each; a CI test fails the build if the two drift.",
-        "An importer CLI with a fidelity oracle that recounts app data against the source: 23 of 23 checks matched.",
-        "CI on GitHub Actions: typecheck, lint, Jest, pgTAP, Playwright with axe, and gitleaks, actions pinned to SHAs."
+        "Made it a standing rule in my operating system: deep research runs through this pattern, with Claude as the orchestrator.",
+        "Each research agent gets search keys it never prints, a call budget, a real-sources-only rule and claim tags: Verified, Inferred, Vendor claim, Not found.",
+        "Five agents start in one message (Practitioner, Academic, Skeptic, Economist, Historian), each returning 3 to 5 sourced points.",
+        "A contradiction map follows: direct conflicts, the strongest and weakest evidence, and what every lens agrees on.",
+        "4 to 6 verifier agents, one per citation cluster, mark each citation confirmed, partly confirmed, unverified or false, and the fixes go in before the briefing is final.",
+        "Four briefings so far: three for mobile app planning at work and one on a personal trading topic."
       ],
-      "architecture": "Dashboard exports feed a TypeScript importer CLI with a fidelity oracle. It writes to Supabase Postgres through the service role. The Expo app signs in with MFA, then reads through supabase-js under row-level security, with realtime refresh. CI wraps the repo: typecheck, lint, unit tests, pgTAP, end-to-end tests and a secret scan.",
+      "architecture": "A scoped question fans out to five expert lenses in parallel. A contradiction map is written next, then the findings are ranked by reliability in an HTML template. Last, 4 to 6 verifier agents check the citations against primary sources, and a banner counts what was corrected or demoted. A run uses about 9 to 11 agents.",
       "evidence": [
         {
           "file": "cover.webp",
-          "caption": "Design-system gallery at desktop width, light theme."
-        },
-        {
-          "file": "01.webp",
-          "caption": "The same gallery in dark theme."
-        },
-        {
-          "file": "02.webp",
-          "caption": "Sign-in screen in English and Spanish, side by side."
-        },
-        {
-          "file": "03.webp",
-          "caption": "MFA challenge screen."
-        },
-        {
-          "file": "04.webp",
-          "caption": "Design-system gallery at phone width."
-        },
-        {
-          "file": "walkthrough.gif",
-          "caption": "Sign-in to MFA on the web build against a local database."
+          "caption": "Typographic cover card. The briefings themselves stay internal."
         }
       ],
       "results": [
         {
-          "value": "12",
-          "label": "tables, row-level security on all, 25 policies"
+          "value": "4",
+          "label": "briefings produced with it"
         },
         {
-          "value": "173",
-          "label": "keys per language, parity-tested in CI"
+          "value": "87 / 100",
+          "label": "citations checked against primary sources by verifier agents"
         },
         {
-          "value": "461 / 316 / 21",
-          "label": "Jest, database and end-to-end tests, as recorded in the project todo"
+          "value": "38",
+          "label": "citations corrected after checking; 3 were false, all in one run"
         }
       ],
-      "next": "Stage 2 adds job hazard analysis and quality logs: 27 cards, architect-reviewed, awaiting approval. The finish line is a demo on iPhone and Android."
+      "next": "Every check here is one agent checking another, and the pack itself warns that agreement across its five lenses is a strong hypothesis, not independent proof. A person spot-checking each briefing's citations is the missing step."
+    },
+    {
+      "slug": "blog-poster",
+      "title": "blog-poster",
+      "status": "Shipped",
+      "oneLine": "Exa search, Firecrawl scrape, source-grounded draft, one HTML post.",
+      "coverAlt": "Rendered sample blog post produced by the pipeline",
+      "period": "Jun 2026",
+      "role": "Owner; built with Claude Code",
+      "stack": "Python; Exa; Firecrawl; HTML",
+      "links": {
+        "repo": "https://github.com/Joshua7792/blog-poster",
+        "demo": null
+      },
+      "demoNote": "",
+      "problem": "I wanted blog posts about applied AI grounded in real sources and case studies, not in a model's memory. The pipeline takes a topic, finds sources, scrapes their full text, and drafts from what they say.",
+      "built": [
+        "A Workflows, Agents, Tools structure: Markdown workflows define the steps, small Python tools do the deterministic work.",
+        "search_sources.py queries Exa for applied sources: 10 results by default, plus optional seed URLs.",
+        "scrape_sources.py pulls the full text of the top 5 through Firecrawl.",
+        "render_post.py turns the draft into a shareable HTML page; each run also writes a learning-log entry.",
+        "API keys stay in .env, ignored by git. The public repo ships only .env.example."
+      ],
+      "architecture": "Topic in. Exa searches, Firecrawl scrapes the top sources, and the draft is grounded in the scraped text. Out come an HTML post and a log entry.",
+      "evidence": [
+        {
+          "file": "cover.webp",
+          "caption": "A rendered sample post from the pipeline."
+        },
+        {
+          "file": "01.webp",
+          "caption": "The workflow blueprint page from the repo's docs folder."
+        },
+        {
+          "file": "02.webp",
+          "caption": "The repo's file tree on GitHub."
+        }
+      ],
+      "results": [
+        {
+          "value": "10",
+          "label": "sources searched per topic by default"
+        },
+        {
+          "value": "5",
+          "label": "top sources scraped to full text"
+        },
+        {
+          "value": "1",
+          "label": "shareable HTML post per run"
+        }
+      ],
+      "next": "Add a README and a sample-output page. Then add a check that every claim in a draft maps to a scraped source."
     },
     {
       "slug": "megateam",
       "title": "MegaTeam",
       "status": "Paper / sandbox",
+      "oneLine": "Code scans new tokens, Jev judges the uncertain ones, code decides. Shadow only.",
+      "coverAlt": "Funnel diagram from the MegaTeam README, from token scan to pick",
       "period": "Oct 2026 to present",
       "role": "Owner; built with Claude Code subagents in parallel worktree lanes",
       "stack": "Python 3.11; FastAPI; pydantic; SQLite; TypeSafe Jev API; Telegram Bot API; Windows Task Scheduler",
@@ -719,6 +1140,8 @@ export const site = siteSchema.parse(
       "slug": "btc-paper-bot",
       "title": "BTC 5-minute paper bot",
       "status": "Paper / sandbox",
+      "oneLine": "Claude calls BTC up or down every 5 minutes; code decides the fake bet.",
+      "coverAlt": "Terminal runner window printing one line per 5-minute cycle",
       "period": "Oct 2026 to present",
       "role": "Owner; built with Claude Code",
       "stack": "Node 22; ES modules; node --test; Claude CLI; Binance public API; CSV and JSONL",
@@ -767,98 +1190,49 @@ export const site = siteSchema.parse(
       "next": "Keep it running to 100 settled bets, when the review gives its first verdict. No win rate exists until then."
     },
     {
-      "slug": "tulip-mes",
-      "title": "Tulip MES apps",
-      "status": "Shipped",
-      "period": "Dec 2025 to Mar 2026",
-      "role": "Application Developer and Validation Engineer, Validation Resource Group",
-      "stack": "Tulip; Jira",
+      "slug": "boketepr",
+      "title": "BoketePR launch plan",
+      "status": "In progress",
+      "oneLine": "Collaborator on a friend's pothole-reporting web app in Puerto Rico: the launch plan and product decisions. The code is not mine.",
+      "coverAlt": "Typographic cover card for the BoketePR launch plan",
+      "period": "Oct 2026",
+      "role": "Collaborator: launch plan and product decisions",
+      "stack": "Next.js; React; TypeScript; Supabase Postgres with PostGIS; OpenAI; Google Maps",
       "links": {
         "repo": null,
         "demo": null
       },
       "demoNote": "",
-      "problem": "A medical device manufacturing client in Cayey, Puerto Rico ran shop-floor processes, inspection logs and electronic batch records on paper. The work was to replace them with digital production flows that enforce the protocol step by step.",
+      "problem": "BoketePR is a free web app for reporting potholes in Puerto Rico. A resident uploads a photo and a location, AI scores the severity from 1.0 to 10.0, and everyone sees the reports on a public map. A friend runs it. I joined to get it ready for a public launch.",
       "built": [
-        "Designed, developed and validated Tulip apps replacing paper shop-floor processes, inspection logs and electronic batch record workflows.",
-        "Integrated batch tracking, equipment data capture and protocol enforcement into digital production flows.",
-        "Converted manufacturing SOPs and validation protocols into structured, step-driven apps.",
-        "Built input validation, conditional logic and audit trail capture to enforce compliance and reduce documentation errors.",
-        "Supported system testing, UAT and change tracking in Jira ahead of production release."
+        "Wrote a launch plan in phases: baseline, security and data integrity, privacy and legal pages, accessibility, and monitoring with CI, plus a phase that turns the work into a reusable skill. 32 cards, each with acceptance evidence.",
+        "Wrote the agent guide and the product brief the AI agents work from, and a lessons log.",
+        "Audited the production build: the backend host did not resolve because the database project was paused. I resumed it and confirmed that sign-in and public reads answered HTTP 200.",
+        "Logged three product decisions: accounts are for ages 21 and over, deleting an account deletes its reports and photos, and fixed reports are removed 30 days after the fix.",
+        "Caught that an earlier audit had read a local branch 27 commits behind the remote, and wrote the lesson down."
       ],
-      "architecture": "An SOP or validation protocol becomes a step-driven app. Operators capture batch and equipment data step by step. Input validation and conditional logic block bad entries. Each action writes to an audit trail. System testing and UAT run before release, with changes tracked in Jira.",
+      "architecture": "The product, which is not my code: a Next.js App Router app on Vercel, with sign-in, data and photo storage on Supabase Postgres with PostGIS. Each photo goes to an OpenAI model with a strict JSON schema and is checked again with Zod; a report is saved even when scoring fails. A public map shows severity pins and nearby reports.",
       "evidence": [
         {
           "file": "cover.webp",
-          "caption": "Typographic cover card. Client screens stay private."
+          "caption": "Typographic cover card. The app and its data belong to its operator."
         }
       ],
       "results": [
         {
-          "value": "2",
-          "label": "Tulip developer certifications, Basic and Advanced, Dec 2025"
+          "value": "32",
+          "label": "planned cards across 6 phases"
         },
         {
-          "value": "UAT",
-          "label": "supported before production release"
+          "value": "3",
+          "label": "product decisions logged: 21 and over, account erasure, 30-day removal"
         },
         {
-          "value": "Audit trail",
-          "label": "capture built into the apps"
+          "value": "200",
+          "label": "HTTP status for sign-in and public reads after I resumed the paused backend"
         }
       ],
-      "next": "The client and its apps stay private. With approval, I would publish a sanitized walkthrough of one step-driven app."
-    },
-    {
-      "slug": "blog-poster",
-      "title": "blog-poster",
-      "status": "Shipped",
-      "period": "Jun 2026",
-      "role": "Owner; built with Claude Code",
-      "stack": "Python; Exa; Firecrawl; HTML",
-      "links": {
-        "repo": "https://github.com/Joshua7792/blog-poster",
-        "demo": null
-      },
-      "demoNote": "",
-      "problem": "I wanted blog posts about applied AI grounded in real sources and case studies, not in a model's memory. The pipeline takes a topic, finds sources, scrapes their full text, and drafts from what they say.",
-      "built": [
-        "A Workflows, Agents, Tools structure: Markdown workflows define the steps, small Python tools do the deterministic work.",
-        "search_sources.py queries Exa for applied sources: 10 results by default, plus optional seed URLs.",
-        "scrape_sources.py pulls the full text of the top 5 through Firecrawl.",
-        "render_post.py turns the draft into a shareable HTML page; each run also writes a learning-log entry.",
-        "API keys stay in .env, ignored by git. The public repo ships only .env.example."
-      ],
-      "architecture": "Topic in. Exa searches, Firecrawl scrapes the top sources, and the draft is grounded in the scraped text. Out come an HTML post and a log entry.",
-      "evidence": [
-        {
-          "file": "cover.webp",
-          "caption": "A rendered sample post from the pipeline."
-        },
-        {
-          "file": "01.webp",
-          "caption": "The workflow blueprint page from the repo's docs folder."
-        },
-        {
-          "file": "02.webp",
-          "caption": "The repo's file tree on GitHub."
-        }
-      ],
-      "results": [
-        {
-          "value": "10",
-          "label": "sources searched per topic by default"
-        },
-        {
-          "value": "5",
-          "label": "top sources scraped to full text"
-        },
-        {
-          "value": "1",
-          "label": "shareable HTML post per run"
-        }
-      ],
-      "next": "Add a README and a sample-output page. Then add a check that every claim in a draft maps to a scraped source."
+      "next": "Phase 0 is the only phase approved so far, and no card is done yet. Write flows and row-level security still need checking before a public launch."
     }
   ],
   "experience": {
@@ -866,13 +1240,13 @@ export const site = siteSchema.parse(
     "entries": [
       {
         "company": "Jacobs, Life Sciences Americas",
-        "role": "Construction Coordinator / AI Developer / IT",
+        "role": "HSE & Admin · AI Developer & Automation · IT",
         "period": "Apr 2026 to present",
         "location": "Guaynabo, Puerto Rico",
         "bullets": [
-          "Coordinate construction delivery and HSE compliance for a large capital construction program.",
+          "Handle HSE and admin work for a large capital construction program: certifications, inductions, job hazard analyses and prequalification.",
           "Designed and built the project's reporting and compliance platform, which the team adopted as its working reporting.",
-          "Own the office's technology: I build its dashboards, reports, workflows and field app from requirements gathered with project leadership, project controls and HSE, and handle IT support."
+          "Own the office's technology: I build its dashboards, reports, workflows and apps from requirements gathered with project leadership, project controls and HSE, and handle IT support."
         ]
       },
       {
@@ -931,9 +1305,15 @@ export const site = siteSchema.parse(
       },
       {
         "school": "Holberton Coding School, San Juan, Puerto Rico",
-        "credential": "Software Engineering, 9 Month Certificate Program",
-        "period": "Jun 2023 to Mar 2024",
+        "credential": "Foundations of Programming certificate",
+        "period": "Jun 2023 to Feb 2024",
         "line": "Capstone: HealHub, a health management web app built with Node.js, Python, Django, PostgreSQL and AWS."
+      },
+      {
+        "school": "Holberton Coding School, San Juan, Puerto Rico",
+        "credential": "Cybersecurity certificate",
+        "period": "Dec 2024 to Aug 2025",
+        "line": ""
       }
     ]
   },
@@ -942,69 +1322,7 @@ export const site = siteSchema.parse(
     "items": [
       "Microsoft Certified: Azure Developer Associate (AZ-204), June 2024",
       "Tulip Advanced Developer Certification, Dec 2025",
-      "Tulip Basic Developer Certification, Dec 2025",
-      "Cybersecurity Certification (Holberton), Mar 2024"
-    ]
-  },
-  "skills": {
-    "heading": "The tools I use, grouped by the job they do.",
-    "groups": [
-      {
-        "label": "AI and agents",
-        "items": [
-          "Claude Code",
-          "subagents and skills",
-          "MCP servers (Playwright, Exa, Supabase)",
-          "LLM evaluation with pre-registration, bootstrap CIs and cached replays",
-          "Exa",
-          "Firecrawl"
-        ]
-      },
-      {
-        "label": "Languages and frameworks",
-        "items": [
-          "Python",
-          "TypeScript",
-          "JavaScript",
-          "Node.js",
-          "C# and .NET",
-          "Java",
-          "FastAPI",
-          "React",
-          "React Native and Expo"
-        ]
-      },
-      {
-        "label": "Data",
-        "items": [
-          "PostgreSQL and Supabase with row-level security",
-          "SQL",
-          "SQLite",
-          "ETL with openpyxl"
-        ]
-      },
-      {
-        "label": "Testing and delivery",
-        "items": [
-          "pytest",
-          "Jest",
-          "Playwright with axe",
-          "pgTAP",
-          "GitHub Actions",
-          "Azure DevOps",
-          "gitleaks"
-        ]
-      },
-      {
-        "label": "Regulated work",
-        "items": [
-          "Tulip MES apps",
-          "audit trails",
-          "UAT",
-          "Jira",
-          "HIPAA data storage"
-        ]
-      }
+      "Tulip Basic Developer Certification, Dec 2025"
     ]
   },
   "cta": {
@@ -1026,31 +1344,6 @@ export const site = siteSchema.parse(
       {
         "label": "Resume",
         "href": "/resume/joshua-santiago-resume.pdf"
-      }
-    ]
-  },
-  "alsoBuilt": {
-    "heading": "Also built",
-    "items": [
-      {
-        "title": "Trading Desk",
-        "description": "six read-only Claude Code subagents run a paper trading desk; a risk manager holds a veto and a human decides.",
-        "href": null
-      },
-      {
-        "title": "Research pipeline",
-        "description": "I operate a multi-agent research skill. Five expert agents run in parallel, then a contradiction map and source verification. Third-party skill, run by me.",
-        "href": null
-      },
-      {
-        "title": "Command center",
-        "description": "a stdlib Python snapshot that reads every project's status block and lessons into one dashboard.",
-        "href": null
-      },
-      {
-        "title": "Holberton coursework in C, Python and JavaScript, 2023 to 2025.",
-        "description": "",
-        "href": "https://github.com/Joshua7792"
       }
     ]
   }

@@ -1,48 +1,70 @@
-import Image from "next/image";
 import Link from "next/link";
-import { Icon } from "@/components/ui/icon";
-import { ImageFrame } from "@/components/ui/image-frame";
+import { Icon, type IconName } from "@/components/ui/icon";
+import { NewTabHint } from "@/components/ui/new-tab-hint";
 import { StatusBadge } from "@/components/ui/status-badge";
-import { stackItems, type Project } from "@/content/schema";
-import { requireAsset } from "@/lib/assets";
+import type { Card, CardAction } from "@/content/schema";
+import repoStats from "@/content/repo-stats.json";
+import { assetExists } from "@/lib/assets";
+import { cardRepos, languageShares, visibleActions } from "@/lib/rails";
 import styles from "./project-card.module.css";
 
-/** `rail` is the one variant: a panel on the work rail (and on its reduced-motion grid), sized by the rail's --card-w. */
-type CardVariant = "rail";
+/** Interface labels per action kind (exempt from sourcing, build-log R-6 ruling 5). */
+const LABEL: Record<Exclude<CardAction["kind"], "private">, string> = { open: "Open project", demo: "Run demo", code: "View code" };
+const ICON: Record<Exclude<CardAction["kind"], "private">, IconName> = { open: "arrow-right", demo: "arrow-up-right", code: "external" };
 
-/* Rendered widths: the rail's --card-w (30vw, capped), a half-width grid cell from 768 (reduced motion), 82vw on phones. */
-const RAIL_SIZES = "(min-width: 1920px) 34rem, (min-width: 1024px) 30vw, (min-width: 768px) 45vw, 82vw";
-
-/** The card's stack line is comma-separated, 4 items max (the case-study meta row lists them all). */
-const CARD_STACK_ITEMS = 4;
-
-type ProjectCardProps = { project: Project; variant: CardVariant };
-
-/** One project panel. The title link's overlay makes the whole card one link target. */
-export function ProjectCard({ project, variant }: ProjectCardProps) {
-  const coverPath = `work/${project.slug}/cover.webp`;
+function Action({ action, cardName }: { action: CardAction; cardName: string }) {
+  if (action.kind === "private") return <li className={`t-label ${styles.note}`}>{action.label}</li>;
+  const label = "label" in action && action.label ? action.label : LABEL[action.kind];
+  // The card name rides along in the accessible name, so a list of links reads "View code: printf in C", not "View code" x 20.
+  const content = <>
+    <span>{label}<span className="sr-only">: {cardName}</span></span>
+    <Icon className={styles.actionIcon} name={ICON[action.kind]} />
+  </>;
   return (
-    <article className={styles.card} data-variant={variant}>
-      {/* Eager so the clipped rail has the covers before a panel scrolls in, but low priority so they never compete with the hero.
-          ImageFrame has no priority-low prop (not this lane's file), so the available case renders the same frame here. */}
-      {requireAsset(`/${coverPath}`) ? (
-        <div className={`image-frame ${styles.cover}`}>
-          <Image alt={project.coverAlt} fetchPriority="low" fill loading="eager" sizes={RAIL_SIZES} src={`/${coverPath}`} />
+    <li>
+      {action.kind === "code"
+        ? <a className={styles.action} href={action.href} rel="noopener noreferrer" target="_blank">{content}<NewTabHint /></a>
+        : <Link className={styles.action} href={action.href} prefetch={false}>{content}</Link>}
+    </li>
+  );
+}
+
+/**
+ * One portfolio card (PLAN.md §2.5): status, name, summary, tags, then the numbers (GitHub language shares for public
+ * code, sourced stats otherwise) and an action list pinned to the bottom. A demo action renders only when its build
+ * output exists. Server component: the language data never reaches the browser bundle.
+ */
+export function ProjectCard({ card }: { card: Card }) {
+  const headingId = `card-${card.slug}`;
+  const languages = languageShares(repoStats.repos, cardRepos(card.actions));
+  const actions = visibleActions(card.actions, assetExists);
+  return (
+    <article aria-labelledby={headingId} className={styles.card}>
+      {card.status && <div className={styles.status}><StatusBadge status={card.status} /></div>}
+      <h4 className={styles.name} id={headingId}>{card.name}</h4>
+      <p className={`t-small ${styles.summary}`}>{card.summary}</p>
+      <ul aria-label="Tags" className={styles.tags}>
+        {card.tags.map((tag) => <li className="chip t-label" key={tag}>{tag}</li>)}
+      </ul>
+      {languages.length > 0 && <div className={styles.languages}>
+        <div aria-hidden="true" className={styles.bar}>
+          {languages.map((entry) => <span key={entry.language} style={{ width: `${entry.percent}%` }} />)}
         </div>
-      ) : (
-        <ImageFrame alt={project.coverAlt} className={styles.cover} placeholderLabel={coverPath} sizes={RAIL_SIZES} src={`/${coverPath}`} />
-      )}
-      <div className={styles.body}>
-        <div className={styles.meta}>
-          <StatusBadge status={project.status} />
-          <Icon className={styles.icon} name="arrow-up-right" />
-        </div>
-        <h3 className={`t-h3 ${styles.title}`}>
-          <Link className={styles.link} href={`/work/${project.slug}`}>{project.title}</Link>
-        </h3>
-        <p className={`t-body ${styles.oneLine}`}>{project.oneLine}</p>
-        <p className={`t-label ${styles.stack}`}>{stackItems(project.stack).slice(0, CARD_STACK_ITEMS).join(", ")}</p>
-      </div>
+        <ul aria-label="Languages on GitHub" className={styles.legend}>
+          {languages.map((entry) => <li className="t-label" key={entry.language}><span aria-hidden="true" className={styles.dot} />{entry.language} {entry.percent}%</li>)}
+        </ul>
+      </div>}
+      {card.stats.length > 0 && <dl className={styles.stats}>
+        {card.stats.map((stat) => (
+          <div className={styles.stat} key={stat.label}>
+            <dt className="t-label">{stat.label}</dt>
+            <dd className={styles.value}>{stat.value}</dd>
+          </div>
+        ))}
+      </dl>}
+      <ul className={styles.actions}>
+        {actions.map((action) => <Action action={action} cardName={card.name} key={`${action.kind}-${"href" in action ? action.href : action.label}`} />)}
+      </ul>
     </article>
   );
 }

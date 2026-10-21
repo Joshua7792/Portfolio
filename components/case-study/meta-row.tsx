@@ -2,11 +2,16 @@ import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
 import { NewTabHint } from "@/components/ui/new-tab-hint";
 import { stackItems, type CaseStudy } from "@/content/schema";
+import { demoAvailable } from "@/lib/demos";
 import styles from "./meta-row.module.css";
 
-/** Spec §7.3 meta band: Role, Stack, Period, Links. With no links, Stack takes the fourth column so no cell sits empty. */
+/**
+ * Spec §7.3 meta band: Role, Stack, Period, Links. With no links, Stack takes the fourth column so no cell sits empty.
+ * The demo link shows only when the demo's build output exists (lib/demos.ts).
+ */
 export function MetaRow({ study }: { study: CaseStudy }) {
-  const { repo, demo } = study.links;
+  const { repo } = study.links;
+  const demo = demoAvailable(study.links.demo) ? study.links.demo : null;
   const hasLinks = Boolean(repo || demo);
   return (
     <section aria-label="Project details" className={styles.band}>

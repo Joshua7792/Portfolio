@@ -1,22 +1,71 @@
-/* About: no transition, no animation, nothing that moves (authored silence, BRIEF.md). */
+/* About (PLAN.md §2.3). The copy never moves; the avatar stage is the act's one moving part. */
 .about { padding-block: var(--section-pad); }
 
 .grid { display: grid; gap: var(--s-7); }
-.bio { max-inline-size: 36rem; margin-top: var(--s-5); color: var(--ink); font-size: clamp(1.0625rem, 0.99rem + 0.3vw, 1.3rem); line-height: 1.6; }
 
-.chips { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: var(--s-6) 0 0; padding: 0; list-style: none; }
+/* Phones and tablets: the poster sits above the copy (visual order only; the heading stays first in the DOM). */
+.side { order: -1; inline-size: min(100%, 15rem); }
+
+.heading { max-inline-size: 18ch; }
+
+/* Beat 1 is the lead: what he builds, one size up from body. */
+.lead {
+  max-inline-size: 34ch;
+  margin-top: var(--s-6);
+  color: var(--ink);
+  font-size: clamp(1.25rem, 1.0739rem + 0.7512vw, 1.75rem);
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+  text-wrap: pretty;
+}
+
+/* Beats 2 to 4 hang on a signal path: a spine with one node per beat; the last node, "right now", is lit. */
+.beats { margin-top: var(--s-7); }
+.beat {
+  position: relative;
+  max-inline-size: 36rem;
+  padding-left: var(--s-6);
+  color: var(--ink-soft);
+  font-size: clamp(1rem, 0.9648rem + 0.1502vw, 1.1rem);
+  line-height: 1.65;
+}
+.beat + .beat { margin-top: var(--s-5); }
+.beat::before {
+  position: absolute;
+  top: 0.6em;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  box-sizing: border-box;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--canvas);
+  content: "";
+}
+.beat:not(:last-child)::after {
+  position: absolute;
+  top: calc(0.6em + 7px);
+  bottom: calc(-1 * var(--s-5) - 0.6em);
+  left: 3px;
+  width: 1px;
+  background: var(--line);
+  content: "";
+}
+.beat:last-child { color: var(--ink); }
+.beat:last-child::before { border-color: var(--accent); background: var(--accent); }
+
+.chips { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: var(--s-7) 0 0; padding: 0; list-style: none; }
 .chips :global(.chip) { height: auto; padding-block: var(--s-1); }
 
-/* The portrait ships on a white ground: ease the glare, then let its dark shirt fade into the canvas from the bottom. */
-.photo { inline-size: min(100%, 18rem); }
-.frame {
-  aspect-ratio: 4 / 5;
-  -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
-}
-.frame :global(img) { filter: brightness(0.86) contrast(1.04); }
-
 @media (min-width: 1024px) {
-  .grid { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); column-gap: var(--s-9); align-items: start; }
-  .photo { inline-size: 100%; max-inline-size: 24rem; justify-self: end; }
+  .grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--s-9); align-items: start; }
+  /* Sticky, not pinned: the stage stays in view while the copy is read, and the act adds no scroll length. */
+  .side {
+    position: sticky;
+    top: calc(var(--chrome-top) + var(--s-8));
+    order: 0;
+    inline-size: 100%;
+    max-inline-size: 28rem;
+    justify-self: end;
+  }
 }

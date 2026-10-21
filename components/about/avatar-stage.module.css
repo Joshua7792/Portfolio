@@ -1,0 +1,79 @@
+/* The avatar stage: a schematic plate (crop marks, one ground line, one low light field), the poster, the canvas. */
+.figure { margin: 0; }
+
+.stage {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  isolation: isolate;
+  /* Crop marks: four 14px corners in --line-strong, drawn with gradients so nothing extra sits in the DOM. */
+  background:
+    linear-gradient(var(--line-strong), var(--line-strong)) top left / 14px 1px,
+    linear-gradient(var(--line-strong), var(--line-strong)) top left / 1px 14px,
+    linear-gradient(var(--line-strong), var(--line-strong)) top right / 14px 1px,
+    linear-gradient(var(--line-strong), var(--line-strong)) top right / 1px 14px,
+    linear-gradient(var(--line-strong), var(--line-strong)) bottom left / 14px 1px,
+    linear-gradient(var(--line-strong), var(--line-strong)) bottom left / 1px 14px,
+    linear-gradient(var(--line-strong), var(--line-strong)) bottom right / 14px 1px,
+    linear-gradient(var(--line-strong), var(--line-strong)) bottom right / 1px 14px;
+  background-repeat: no-repeat;
+}
+
+/* The light field: static, accent at low alpha, pooled where the figure stands (TOKENS.md: glow means light, not halos). */
+.stage::before {
+  position: absolute;
+  z-index: -1;
+  inset: 18% 6% 4%;
+  background: radial-gradient(closest-side, rgb(255 107 26 / 0.12), transparent);
+  content: "";
+}
+
+/* The ground line the feet stand on (y = 0 in the scene sits at about 84% of the frame), with a port node at its start. */
+.ground {
+  position: absolute;
+  z-index: -1;
+  right: 8%;
+  left: 8%;
+  top: 84.5%;
+  height: 1px;
+  background: linear-gradient(to right, var(--line-strong), var(--line) 70%, transparent);
+}
+.ground::before {
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  content: "";
+}
+
+.poster,
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.poster { object-fit: contain; }
+
+/* Desktop only: the canvas exists for the 3D runtime. It cross-fades in over the poster after its first frame. It bleeds
+   20% to the left, into the column gap, because the wave swings the hand past the stage edge (the runtime offsets the
+   camera to match, so the figure does not move). */
+.canvas { display: none; opacity: 0; pointer-events: none; }
+/* max-width: none undoes Tailwind preflight's canvas { max-width: 100% }, which would cap the bleed. */
+.stage > .canvas { left: -20%; width: 120%; max-width: none; }
+@media (min-width: 1024px) {
+  .canvas { display: block; transition: opacity 480ms var(--ease-out); }
+  .poster { transition: opacity 480ms var(--ease-out); }
+  .stage[data-live="true"] .canvas { opacity: 1; }
+  .stage[data-live="true"] .poster { opacity: 0; }
+}
+
+.credit {
+  display: block;
+  margin-top: var(--s-3);
+  color: var(--ink-faint);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}

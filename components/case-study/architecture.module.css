@@ -12,8 +12,8 @@
 
 .canvas { position: relative; min-height: 0; }
 
-/* The vendored diagrams are drawn on a light ground. Inverting luminance (hue kept) puts them on the dark surface. */
-.image { object-fit: contain; filter: invert(0.92) hue-rotate(180deg); }
+/* The diagrams are drawn natively on the dark tokens (transparent ground, ink strokes), so no filter is applied. */
+.image { object-fit: contain; }
 
 .caption {
   display: grid;

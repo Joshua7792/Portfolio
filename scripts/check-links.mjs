@@ -1,15 +1,17 @@
 // Link and asset checker for the portfolio's production build.
 // Usage: npm run check:links (or: node scripts/check-links.mjs http://localhost:3001)
-// Crawls /, derives the case-study routes from its /work/<slug> links (exactly 8 expected), then crawls those and the
-// demo: every href, src, srcset, poster, iframe src, og/twitter image and icon link, following internal static HTML
+// Crawls /, derives the case-study routes from its /work/<slug> links (they must equal the /work/ entries of
+// /sitemap.xml), then crawls those and every demo the sitemap lists: every href, src, srcset, poster, iframe src, og/twitter image and icon link, following internal static HTML
 // pages one level (the demo), and requests each URL once.
 // Internal URLs must answer 200 with no redirect (any 3xx fails) and every in-page fragment must exist; every route
 // must answer 200. External URLs must return 200 (redirects followed), or 403/999 (bot walls on LinkedIn and similar),
 // which are reported with their code. Exit 1 on any failure.
+import { compareCases, readSitemap } from "./lib/sitemap.mjs";
 
 const BASE = (process.argv[2] ?? "http://localhost:3001").replace(/\/$/, "");
 const ORIGIN = new URL(BASE).origin;
-const CASE_STUDIES = 8;
+// Removed routes that must answer a permanent redirect (code/next.config.ts).
+const REDIRECTS = [{ from: "/work/jacobs-field-app", to: "/#work" }, { from: "/demo/ejha-process", to: "/work/ejha-process" }];
 const BOT_WALL = new Set([403, 999]);
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36";
 
@@ -78,15 +80,22 @@ async function crawl(path, depth) {
 }
 
 await crawl("/", 0);
-const slugs = [...new Set([...(pages.get("/").body ?? "").matchAll(/href="\/work\/([a-z0-9-]+)"/g)].map((m) => m[1]))];
-const ROUTES = ["/", ...slugs.map((slug) => `/work/${slug}`), "/demo/jacobs-platform"];
+const cases = compareCases(pages.get("/").body ?? "", await readSitemap(BASE));
+const { linked: slugs, mapped, demos } = cases;
+const ROUTES = ["/", ...slugs.map((slug) => `/work/${slug}`), ...demos];
 for (const route of ROUTES.slice(1)) await crawl(route, 0);
 
 const rows = [];
 let failures = 0;
-if (slugs.length !== CASE_STUDIES) {
+if (!cases.ok) {
   failures += 1;
-  rows.push({ ok: false, status: slugs.length, kind: "routes", url: "/work/<slug> links on /", type: "", refs: 0, note: `expected ${CASE_STUDIES}` });
+  rows.push({ ok: false, status: slugs.length, kind: "routes", url: "/work/<slug> links on /", type: "", refs: 0, note: `sitemap lists ${mapped.length}: ${mapped.join(", ")}` });
+}
+for (const { from, to } of REDIRECTS) {
+  const res = await get(BASE + from, false);
+  const ok = res.status === 308 && res.location.replace(ORIGIN, "") === to;
+  if (!ok) failures += 1;
+  rows.push({ ok, status: res.status, kind: "redirect", url: from, type: "", refs: 0, note: `to ${res.location || "nothing"}, expected 308 to ${to}` });
 }
 for (const route of ROUTES) {
   const status = pages.get(route)?.status ?? 0;
@@ -117,5 +126,5 @@ for (const f of fragments) {
 const unique = rows.filter((r, i) => r.kind !== "fragment" || rows.findIndex((x) => x.url === r.url) === i);
 for (const r of unique) process.stdout.write(`${r.ok ? "OK  " : "FAIL"} ${String(r.status).padEnd(8)} ${r.kind.padEnd(8)} ${r.url}${r.type ? `  [${r.type}]` : ""}${r.note ? `  (${r.note})` : ""}\n`);
 const counts = (kind) => unique.filter((r) => r.kind === kind).length;
-process.stdout.write(`\nroutes ${ROUTES.length} (case studies ${slugs.length}), internal ${counts("internal")}, external ${counts("external")}, fragments ${counts("fragment")}, failures ${failures}\n`);
+process.stdout.write(`\nroutes ${ROUTES.length} (case studies ${slugs.length}, demos ${demos.length}), redirects ${REDIRECTS.length}, internal ${counts("internal")}, external ${counts("external")}, fragments ${counts("fragment")}, failures ${failures}\n`);
 process.exitCode = failures ? 1 : 0;

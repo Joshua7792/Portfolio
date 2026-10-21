@@ -12,3 +12,22 @@
   font-family: var(--font-body);
   cursor: pointer;
 }
+
+/* Recorded walkthrough video: fills its 16:9 media box; the box's 1px inner rule stays on top. */
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: var(--surface);
+}
+
+/* The video's play pill sits in the middle of the poster, clear of the native control bar at the bottom. Centred with
+   inset + auto margins, not a transform, so .button:active can still scale it. */
+.center {
+  inset: 0;
+  width: fit-content;
+  height: fit-content;
+  margin: auto;
+}

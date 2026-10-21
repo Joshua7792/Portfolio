@@ -1,99 +1,22 @@
-// Schema tests (lane L0 acceptance A5): processMap rejects every bad case in SCORE.md §2.6 item 2 and accepts the real
-// content; the hero lead must spell out its rotating words. The real content is read from content/site.ts the same
-// way artifacts/audit-content.mjs reads it (site.ts itself is server-only).
+// Schema tests (lane L0 acceptance A5): the real content parses, the hero lead must spell out its rotating words, the
+// stages follow STAGE_IDS and site paths stay same-site. The real content is read from content/site.ts by
+// scripts/lib/site-data.mjs (site.ts itself is server-only).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { heroSchema, joinLeadWords, PROCESS_MAP_LIMITS, processMapSchema, siteSchema, STAGE_IDS } from "../content/schema.ts";
+import { heroSchema, joinLeadWords, RAIL_IDS, siteSchema, STAGE_IDS } from "../content/schema.ts";
+import { extractSiteJson, readSiteData } from "../scripts/lib/site-data.mjs";
 
-const source = readFileSync(new URL("../content/site.ts", import.meta.url), "utf8");
-const site = JSON.parse(source.slice(source.indexOf("\n{") + 1, source.lastIndexOf("\n}") + 2));
+const site = readSiteData();
 const clone = (value) => structuredClone(value);
-const map = () => clone(site.processMap);
 
-function rejects(candidate, why) {
-  const result = processMapSchema.safeParse(candidate);
-  assert.equal(result.success, false, `should reject: ${why}`);
-  return result.error.issues;
-}
-
-test("the real content parses, and processMap is the content.md map", () => {
+test("the real content parses, with no removed section left in it (D25, P8-L3)", () => {
   assert.doesNotThrow(() => siteSchema.parse(site));
-  const parsed = processMapSchema.parse(site.processMap);
-  assert.equal(parsed.before.length, 5);
-  assert.equal(parsed.after.length, 4);
-  assert.deepEqual(parsed.before.map((step) => step.absorbedBy), [null, null, null, 2, 3]);
-  assert.equal(parsed.before[3].tool, undefined, "row 4 tool omitted (unconfirmed)");
-  assert.deepEqual(parsed.keptHuman, []);
-  assert.deepEqual(parsed.figure, { stageIndex: 3, value: "26" });
-});
-
-test("before outside 5..9 is rejected", () => {
-  const four = map();
-  four.before = four.before.slice(0, PROCESS_MAP_LIMITS.beforeMin - 1);
-  rejects(four, "4 before steps");
-  const ten = map();
-  while (ten.before.length < PROCESS_MAP_LIMITS.beforeMax + 1) ten.before.push({ label: `Step ${ten.before.length + 1}`, absorbedBy: null });
-  rejects(ten, "10 before steps");
-  const nine = map();
-  while (nine.before.length < PROCESS_MAP_LIMITS.beforeMax) nine.before.push({ label: `Step ${nine.before.length + 1}`, absorbedBy: null });
-  assert.equal(processMapSchema.safeParse(nine).success, true, "9 is allowed");
-});
-
-test("after outside 3..4 is rejected", () => {
-  const two = map();
-  two.after = two.after.slice(0, 2);
-  two.before = two.before.map((step) => ({ ...step, absorbedBy: step.absorbedBy === null ? null : 0 }));
-  two.figure = { stageIndex: 1, value: "26" };
-  rejects(two, "2 after stages");
-  const five = map();
-  five.after.push({ label: "Fifth", detail: "Extra stage." });
-  rejects(five, "5 after stages");
-  const three = map();
-  three.after = three.after.slice(0, 3);
-  three.before = three.before.map((step) => ({ ...step, absorbedBy: step.absorbedBy === null ? null : 2 }));
-  three.figure = { stageIndex: 2, value: "26" };
-  assert.equal(processMapSchema.safeParse(three).success, true, "3 is allowed");
-});
-
-test("absorbedBy out of range, negative or fractional is rejected", () => {
-  const tooHigh = map();
-  tooHigh.before[4].absorbedBy = tooHigh.after.length; // 4 with 4 stages: index out of range
-  const issues = rejects(tooHigh, "absorbedBy = after.length");
-  assert.deepEqual(issues[0].path, ["before", 4, "absorbedBy"]);
-  const negative = map();
-  negative.before[0].absorbedBy = -1;
-  rejects(negative, "absorbedBy -1");
-  const fraction = map();
-  fraction.before[0].absorbedBy = 1.5;
-  rejects(fraction, "absorbedBy 1.5");
-});
-
-test("labels over the character caps are rejected", () => {
-  const longBefore = map();
-  longBefore.before[0].label = "x".repeat(PROCESS_MAP_LIMITS.beforeLabelMax + 1);
-  rejects(longBefore, "before label 29 chars");
-  const atCap = map();
-  atCap.before[0].label = "x".repeat(PROCESS_MAP_LIMITS.beforeLabelMax);
-  assert.equal(processMapSchema.safeParse(atCap).success, true, "28 is allowed");
-  const longAfter = map();
-  longAfter.after[0].label = "x".repeat(PROCESS_MAP_LIMITS.afterLabelMax + 1);
-  rejects(longAfter, "after label 21 chars");
-});
-
-test("figure: stage index in range and an integer string; keptHuman at most 3", () => {
-  const badIndex = map();
-  badIndex.figure = { stageIndex: 4, value: "26" };
-  rejects(badIndex, "figure.stageIndex out of range");
-  const badValue = map();
-  badValue.figure = { stageIndex: 3, value: "26.5" };
-  rejects(badValue, "figure value not an integer string");
-  const noFigure = map();
-  delete noFigure.figure;
-  assert.equal(processMapSchema.safeParse(noFigure).success, true, "no figure, no counter");
-  const kept = map();
-  kept.keptHuman = ["a", "b", "c", "d"];
-  rejects(kept, "4 keptHuman lines");
+  for (const key of ["processMap", "howIWork", "proofGrid", "alsoBuilt", "skills"]) assert.equal(key in site, false, `${key} was removed`);
+  assert.equal("portraitAlt" in site.about, false, "about.portraitAlt was removed (B8-V F3)");
+  assert.equal("projects" in site.work, false, "work.projects became work.rails");
+  const withRemoved = clone(site);
+  withRemoved.howIWork = { heading: "How I work", steps: [] };
+  assert.equal(siteSchema.safeParse(withRemoved).success, false, "the strict schema rejects a removed key");
 });
 
 test("hero: lead.full must equal before + 'technology, AI and automation' + after", () => {
@@ -108,14 +31,12 @@ test("hero: lead.full must equal before + 'technology, AI and automation' + afte
   assert.equal(heroSchema.safeParse(words).success, false, "exactly three words");
 });
 
-test("stages: exactly the seven stage ids, in order", () => {
+test("stages: exactly the six stage ids, in order", () => {
+  assert.deepEqual([...STAGE_IDS], ["intro", "about", "stack", "work", "record", "resume"]);
   assert.deepEqual(site.stages.items.map((stage) => stage.id), [...STAGE_IDS]);
   const swapped = clone(site);
   [swapped.stages.items[1], swapped.stages.items[2]] = [swapped.stages.items[2], swapped.stages.items[1]];
   assert.equal(siteSchema.safeParse(swapped).success, false);
-  const badCase = clone(site);
-  badCase.processMap.caseHref = "/work/not-a-case";
-  assert.equal(siteSchema.safeParse(badCase).success, false, "caseHref must target a case study");
 });
 
 test("site paths: one leading slash, never //host, /\\host or a backslash (F1.5)", () => {
@@ -134,8 +55,50 @@ test("site paths: one leading slash, never //host, /\\host or a backslash (F1.5)
   assert.equal(siteSchema.safeParse(badDemo).success, false, "demo links use the same rule");
 });
 
-test("figure value: an integer string without leading zeros, at most 9 digits (F1.5)", () => {
-  const withValue = (value) => { const next = map(); next.figure = { stageIndex: 3, value }; return processMapSchema.safeParse(next).success; };
-  for (const good of ["0", "26", "999999999"]) assert.equal(withValue(good), true, `should accept ${good}`);
-  for (const bad of ["007", "00", "1000000000", "-1", "", " 26"]) assert.equal(withValue(bad), false, `should reject ${JSON.stringify(bad)}`);
+test("rails: four in order, unique card slugs, and every case study opened from a card in rail order", () => {
+  assert.deepEqual(site.work.rails.map((rail) => rail.id), [...RAIL_IDS]);
+  const swapped = clone(site);
+  [swapped.work.rails[0], swapped.work.rails[1]] = [swapped.work.rails[1], swapped.work.rails[0]];
+  assert.equal(siteSchema.safeParse(swapped).success, false, "rail order is fixed");
+  const duplicate = clone(site);
+  duplicate.work.rails[1].cards.push(clone(duplicate.work.rails[0].cards[0]));
+  assert.equal(siteSchema.safeParse(duplicate).success, false, "card slugs are unique");
+  const orphan = clone(site);
+  orphan.work.rails[0].cards[0].actions[0] = { kind: "open", href: "/work/no-such-case" };
+  assert.equal(siteSchema.safeParse(orphan).success, false, "an Open action needs a case study");
+  const unopened = clone(site);
+  unopened.caseStudies.push({ ...clone(site.caseStudies[0]), slug: "never-opened" });
+  assert.equal(siteSchema.safeParse(unopened).success, false, "a case study no card opens fails");
+  const reordered = clone(site);
+  reordered.caseStudies.reverse();
+  assert.equal(siteSchema.safeParse(reordered).success, false, "case studies follow rail order");
+});
+
+test("card actions: kinds and URL shapes are enforced", () => {
+  // The portfolio card opens no case study, so swapping its actions tests the action rules alone.
+  const withAction = (action) => {
+    const next = clone(site);
+    next.work.rails.flatMap((rail) => rail.cards).find((card) => card.slug === "portfolio").actions = [action];
+    return siteSchema.safeParse(next).success;
+  };
+  assert.equal(withAction({ kind: "code", href: "https://github.com/Joshua7792/blog-poster" }), true);
+  assert.equal(withAction({ kind: "code", href: "https://github.com/someone-else/repo" }), false, "only the owner's repos");
+  assert.equal(withAction({ kind: "code", href: "http://github.com/Joshua7792/blog-poster" }), false, "https only");
+  for (const repo of ["holbertonschool-AirBnB_clone_v2", "a.b", "x"]) {
+    assert.equal(withAction({ kind: "code", href: `https://github.com/Joshua7792/${repo}` }), true, repo);
+  }
+  for (const repo of [".", "..", "Portfolio.git", "a/b", ""]) {
+    assert.equal(withAction({ kind: "code", href: `https://github.com/Joshua7792/${repo}` }), false, `rejects ${JSON.stringify(repo)}`);
+  }
+  assert.equal(withAction({ kind: "demo", href: "https://evil.com" }), false, "demos are same-site /demo/<slug>");
+  assert.equal(withAction({ kind: "private", label: "Code private (employer)" }), false, "a note alone is not enough");
+  assert.equal(withAction({ kind: "open", href: "//evil.com" }), false);
+});
+
+test("site-data reads the content object through reformatting, braces in strings and trailing code", () => {
+  const file = (body, tail = "") => `import "server-only";\nexport const site = siteSchema.parse(\n  ${body}\n);\n${tail}`;
+  assert.deepEqual(JSON.parse(extractSiteJson(file('{ "a": { "b": "x } { y" } }', "export const other = {};\n"))), { a: { b: "x } { y" } });
+  assert.deepEqual(JSON.parse(extractSiteJson(file(String.raw`{"q": "say \"}\" ok"}`))), { q: 'say "}" ok' });
+  assert.throws(() => extractSiteJson("export const site = {};"), /not found/);
+  assert.throws(() => extractSiteJson(file('{ "a": 1')), /never closes/);
 });

@@ -1,9 +1,11 @@
 import type { CaseStudy } from "@/content/schema";
 import { assetExists, readPublicText, requireAsset } from "@/lib/assets";
 
-/* Asset paths follow spec §11 (relative to /public): /work/<slug>/cover.webp, NN.webp, walkthrough.gif, architecture.svg. */
+/* Asset paths follow spec §11 (relative to /public): /work/<slug>/cover.webp, NN.webp, walkthrough.gif, architecture.svg,
+   plus a recorded walkthrough video: walkthrough.webm (required), walkthrough.mp4 (optional), walkthrough-poster.webp. */
 const MAX_EVIDENCE_IMAGES = 6;
 const WALKTHROUGH = "walkthrough.gif";
+const VIDEO = { webm: "walkthrough.webm", mp4: "walkthrough.mp4", poster: "walkthrough-poster.webp" } as const;
 
 export type EvidenceItem = {
   src: string;
@@ -46,13 +48,37 @@ export function evidenceItems(study: CaseStudy): EvidenceItem[] {
   if (listsWalkthrough && assetExists(workAsset(study.slug, WALKTHROUGH))) found.push(WALKTHROUGH);
 
   const draft = found.length === 0;
-  const files = draft ? study.evidence.map((entry) => entry.file).filter((file) => file !== "cover.webp") : found;
+  const files = draft ? study.evidence.map((entry) => entry.file).filter((file) => file !== "cover.webp" && file !== VIDEO.webm) : found;
   const firstStill = workAsset(study.slug, "01.webp");
   const poster = assetExists(firstStill) ? firstStill : workAsset(study.slug, "cover.webp");
   return files.map((file) => {
     const src = workAsset(study.slug, file);
     return { src, caption: captionFor(study, file), available: assetExists(src), poster: file === WALKTHROUGH ? poster : null };
   });
+}
+
+export type WalkthroughClip = {
+  webm: string;
+  /** H.264 fallback for browsers without WebM; null when only the WebM was produced. */
+  mp4: string | null;
+  poster: string;
+  caption: string;
+  /** The video's accessible name. */
+  label: string;
+};
+
+/**
+ * The recorded walkthrough video when the content lists walkthrough.webm. Listing it makes the WebM and its poster
+ * required: a production build fails without them instead of shipping an empty player.
+ */
+export function walkthroughClip(study: CaseStudy): WalkthroughClip | null {
+  const entry = study.evidence.find((item) => item.file === VIDEO.webm);
+  if (!entry) return null;
+  const webm = workAsset(study.slug, VIDEO.webm);
+  const poster = workAsset(study.slug, VIDEO.poster);
+  if (!requireAsset(webm) || !requireAsset(poster)) return null;
+  const mp4 = workAsset(study.slug, VIDEO.mp4);
+  return { webm, mp4: assetExists(mp4) ? mp4 : null, poster, caption: entry.caption, label: entry.label ?? entry.caption };
 }
 
 export type Diagram = { src: string; title: string; description: string };

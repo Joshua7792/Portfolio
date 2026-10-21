@@ -1,3 +1,4 @@
+import { dotClearance } from "@/lib/graph/clearance";
 import { ambientAllowed, clockStep, shouldRest } from "@/lib/graph/idle";
 import { buildGraph } from "@/lib/graph/layout";
 import { hubParents, litRoute, pointAlong, routeTo } from "@/lib/graph/routes";
@@ -34,6 +35,9 @@ const PHONE_FRAME_MS = 1000 / 30 - 1;
 const FADE_IN_MS = 420;
 const GLOW_RATE = 0.2;
 const EXIT_DIM = 0.6;
+const DOT_RADIUS = 2.5;
+const BOX_REMEASURE_MS = 1000;
+const MAX_BOXES = 64;
 
 export function startGraph(canvas: HTMLCanvasElement, { phone }: { phone: boolean }): () => void {
   const ctx = canvas.getContext("2d");
@@ -65,6 +69,8 @@ export function startGraph(canvas: HTMLCanvasElement, { phone }: { phone: boolea
   const head = new Float32Array(2);
   const route = new Int16Array(n);
   const samples = new Float32Array(300);
+  const boxes = new Float32Array(4 * MAX_BOXES);
+  let boxCount = 0, boxesAt = -Infinity;
 
   let fit: Fit = { s: 1, ox: 0, oy: 0 };
   let width = 0, height = 0, dpr = 1;
@@ -82,6 +88,7 @@ export function startGraph(canvas: HTMLCanvasElement, { phone }: { phone: boolea
     routeLen = nodes.length;
     nodes.forEach((node, k) => { route[k] = node; });
     pulseStart = now;
+    measureBoxes(now);
     pulseArrived = -1;
     pulseStrength = strength;
     nextAmbient = now + ambientMs;
@@ -147,6 +154,7 @@ export function startGraph(canvas: HTMLCanvasElement, { phone }: { phone: boolea
 
     let headVisible = false;
     if (routeLen > 0) {
+      if (now - boxesAt > BOX_REMEASURE_MS) measureBoxes(now);
       for (let k = 0; k < routeLen; k += 1) {
         routePts[2 * k] = pos[2 * route[k]];
         routePts[2 * k + 1] = pos[2 * route[k] + 1];
@@ -190,11 +198,17 @@ export function startGraph(canvas: HTMLCanvasElement, { phone }: { phone: boolea
     ctx!.beginPath();
     const hub = graph.hub;
     ctx!.arc(pos[2 * hub], pos[2 * hub + 1], radius[hub] * s, 0, Math.PI * 2);
-    if (headVisible) {
-      ctx!.moveTo(head[0] + 2.5, head[1]);
-      ctx!.arc(head[0], head[1], 2.5, 0, Math.PI * 2);
-    }
     ctx!.fill();
+    if (headVisible) {
+      // Never over copy: the dot fades out within CLEARANCE_PAD of any text box (lib/graph/clearance.ts).
+      const clear = dotClearance(boxes, boxCount, head[0], head[1], DOT_RADIUS);
+      if (clear > 0) {
+        ctx!.globalAlpha = clear;
+        ctx!.beginPath();
+        ctx!.arc(head[0], head[1], DOT_RADIUS, 0, Math.PI * 2);
+        ctx!.fill();
+      }
+    }
     return moving;
   }
 
@@ -248,10 +262,37 @@ export function startGraph(canvas: HTMLCanvasElement, { phone }: { phone: boolea
     fieldTop = rect.top + window.scrollY;
   }
 
+  /** Text boxes of the hero copy in field coordinates (Range rects per text node, button rects). A layout read: only on
+   *  resize, at pulse start and once a second while a pulse is in flight, never per frame. */
+  function measureBoxes(now: number) {
+    boxesAt = now;
+    boxCount = 0;
+    const copy = section!.querySelector<HTMLElement>(":scope > :not([data-graph-layer])");
+    if (!copy) return;
+    const origin = field!.getBoundingClientRect();
+    const range = document.createRange();
+    const add = (r: DOMRect) => {
+      if (r.width < 1 || r.height < 1 || boxCount >= MAX_BOXES) return;
+      boxes[4 * boxCount] = r.left - origin.left;
+      boxes[4 * boxCount + 1] = r.top - origin.top;
+      boxes[4 * boxCount + 2] = r.right - origin.left;
+      boxes[4 * boxCount + 3] = r.bottom - origin.top;
+      boxCount += 1;
+    };
+    const walker = document.createTreeWalker(copy, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (!node.nodeValue?.trim()) continue;
+      range.selectNodeContents(node);
+      for (const r of range.getClientRects()) add(r);
+    }
+    copy.querySelectorAll("a, button").forEach((el) => add(el.getBoundingClientRect()));
+  }
+
   function resize(w: number, h: number) {
     width = w;
     height = h;
     measureField();
+    measureBoxes(performance.now());
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);

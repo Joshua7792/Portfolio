@@ -6,7 +6,7 @@ export const motion = {
   easing: {
     /** Every entrance and UI response. */
     out: "cubic-bezier(0.23, 1, 0.32, 1)",
-    /** Node travel in the process collapse, rotating-word swap out. */
+    /** Rotating-word swap out. */
     inOut: "cubic-bezier(0.77, 0, 0.175, 1)",
   },
   duration: {

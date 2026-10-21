@@ -85,7 +85,7 @@ test("the act owning the viewport middle wins; the later act wins at a seam", ()
 function pageWithActs(options) {
   const env = makeFakeWindow(options);
   const intro = env.addAct({ id: "intro", kind: "flow", top: 0, height: 800 });
-  const map = env.addAct({ id: "process-map", kind: "pin", top: 800, height: 3680, cues: ["0 0.36 0", "0.30 0.44"] });
+  const map = env.addAct({ id: "pinned", kind: "pin", top: 800, height: 3680, cues: ["0 0.36 0", "0.30 0.44"] });
   const work = env.addAct({ id: "work", kind: "pan", top: 800 + 3680, height: 2560, rail: { scrollWidth: 2600, windowWidth: 1440, extra: 0.06 } });
   return { env, intro, map, work };
 }
@@ -102,7 +102,7 @@ test("runtime writes --sc-p per act and publishes the current act on <html>", ()
   env.dispatch("scroll");
   env.flush();
   assert.equal(map.el.style.getPropertyValue("--sc-p"), "0.5000");
-  assert.equal(env.htmlAttrs.get("data-sc-current"), "process-map");
+  assert.equal(env.htmlAttrs.get("data-sc-current"), "pinned");
   assert.equal(runtime.getProgress(map.el), 0.5);
   runtime.destroy();
 });
@@ -277,7 +277,7 @@ test("a throwing subscriber does not stall other subscribers or other acts (F1.3
   assert.deepEqual(mapSeen, [0, 0.5], "the second subscriber on the same act still updates");
   assert.equal(workSeen.length, 1, "the next act still gets its first delivery");
   assert.equal(work.el.style.getPropertyValue("--sc-p"), "0.0000", "and the tick finished writing --sc-p");
-  assert.equal(env.htmlAttrs.get("data-sc-current"), "process-map", "and published the current stage");
+  assert.equal(env.htmlAttrs.get("data-sc-current"), "pinned", "and published the current stage");
   assert.equal(errors.mock.callCount(), 2, "each throw is reported once in dev");
   offThrow(); offMap(); offWork();
   runtime.destroy();

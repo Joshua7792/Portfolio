@@ -5,7 +5,7 @@ import { CaseHeader } from "@/components/case-study/case-header";
 import { CaseMedia } from "@/components/case-study/case-media";
 import { CasePagination } from "@/components/case-study/case-pagination";
 import { CaseSection } from "@/components/case-study/case-section";
-import { coverAsset, evidenceItems } from "@/components/case-study/case-assets";
+import { coverAsset, evidenceItems, walkthroughClip } from "@/components/case-study/case-assets";
 import { EvidenceGallery } from "@/components/case-study/evidence-gallery";
 import { MetaRow } from "@/components/case-study/meta-row";
 import { Results } from "@/components/case-study/results";
@@ -16,7 +16,7 @@ import styles from "./page.module.css";
 
 type WorkPageProps = { params: Promise<{ slug: string }> };
 
-/* cacheComponents: all 8 slugs are prerendered from generateStaticParams, so awaiting params is build-time data.
+/* cacheComponents: every case slug is prerendered from generateStaticParams, so awaiting params is build-time data.
    The route opts out of dev-only instant-navigation validation, which flags the generic [slug] shell's `await params`. */
 export const instant = false;
 
@@ -31,17 +31,17 @@ export async function generateMetadata({ params }: WorkPageProps): Promise<Metad
   const { slug } = await params;
   const found = getCase(slug);
   if (!found) return {};
-  const { study, project } = found;
+  const { study } = found;
   const title = `${study.title} | ${site.meta.name}`;
   const cover = coverAsset(slug);
   // Next merges metadata per top-level key, so this openGraph block restates siteName and always carries an image.
-  const image = cover.available ? { url: cover.src, alt: project.coverAlt } : { ...SITE_OG_IMAGE, alt: site.meta.name };
+  const image = cover.available ? { url: cover.src, alt: study.coverAlt } : { ...SITE_OG_IMAGE, alt: site.meta.name };
   return {
     title,
     description: study.problem,
     alternates: { canonical: `/work/${slug}` },
-    openGraph: { title, description: project.oneLine, type: "article", siteName: site.meta.name, url: `/work/${slug}`, images: [image] },
-    twitter: { card: "summary_large_image", title, description: project.oneLine, images: [image.url] },
+    openGraph: { title, description: study.oneLine, type: "article", siteName: site.meta.name, url: `/work/${slug}`, images: [image] },
+    twitter: { card: "summary_large_image", title, description: study.oneLine, images: [image.url] },
   };
 }
 
@@ -50,14 +50,14 @@ export default async function WorkPage({ params }: WorkPageProps) {
   const { slug } = await params;
   const found = getCase(slug);
   if (!found) notFound();
-  const { study, project, previous, next } = found;
+  const { study, previous, next } = found;
   const cover = coverAsset(slug);
 
   return <>
-    <CaseHeader lead={project.oneLine} study={study} />
+    <CaseHeader lead={study.oneLine} study={study} />
     <MetaRow study={study} />
     <div className={`container ${styles.cover}`}>
-      <CaseMedia alt={project.coverAlt} available={cover.available} preload
+      <CaseMedia alt={study.coverAlt} available={cover.available} preload
         sizes="(min-width: 1440px) 1312px, (min-width: 1024px) calc(100vw - 128px), calc(100vw - 40px)" src={cover.src} />
     </div>
     <CaseSection heading="Problem" id="problem" intro={<p className="t-body">{study.problem}</p>} />
@@ -67,7 +67,7 @@ export default async function WorkPage({ params }: WorkPageProps) {
       </ul>
     } />
     <Architecture study={study} />
-    <EvidenceGallery items={evidenceItems(study)} />
+    <EvidenceGallery clip={walkthroughClip(study)} items={evidenceItems(study)} />
     <Results study={study} />
     <CaseSection heading="What I'd do next" id="next" intro={<p className="t-body">{study.next}</p>} />
     <CasePagination next={next} previous={previous} />

@@ -1,20 +1,18 @@
 // Accessibility gate for the portfolio's production build (axe-core, WCAG 2.0/2.1/2.2 A and AA plus best practice).
 // Usage: npm run check:a11y (or: node scripts/check-a11y.mjs http://localhost:3001)
-// Derives the case-study routes from the links on / (8 expected), then scans the 10 routes at 1440 and 375 in Chrome.
+// Takes the case-study and demo routes from /sitemap.xml (the links on / must match), then scans every route at 1440 and 375.
 // Every scroll reveal is forced visible first, so axe sees the real colors. The site DOM is the gate (exit 1 on any
 // violation); the embedded demo iframe is a vendored synthetic prototype, scanned and reported separately.
 import AxeBuilder from "@axe-core/playwright";
 import { chromium } from "playwright";
+import { compareCases, readSitemap } from "./lib/sitemap.mjs";
 
 const BASE = (process.argv[2] ?? "http://localhost:3001").replace(/\/$/, "");
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
 const WIDTHS = [{ width: 1440, height: 900 }, { width: 375, height: 812 }];
-const CASE_STUDIES = 8;
-
-const home = await (await fetch(`${BASE}/`)).text();
-const slugs = [...new Set([...home.matchAll(/href="\/work\/([a-z0-9-]+)"/g)].map((m) => m[1]))];
-if (slugs.length !== CASE_STUDIES) throw new Error(`Expected ${CASE_STUDIES} case studies on /, found ${slugs.length}`);
-const routes = ["/", ...slugs.map((slug) => `/work/${slug}`), "/demo/jacobs-platform"];
+const { ok, linked: slugs, mapped, demos } = compareCases(await (await fetch(`${BASE}/`)).text(), await readSitemap(BASE));
+if (!ok) throw new Error(`Case links on / (${slugs.length}) differ from the sitemap (${mapped.length})`);
+const routes = ["/", ...slugs.map((slug) => `/work/${slug}`), ...demos];
 
 const browser = await chromium.launch({ channel: "chrome" });
 let siteViolations = 0;
@@ -25,9 +23,13 @@ try {
     const page = await context.newPage();
     for (const route of routes) {
       await page.goto(`${BASE}${route}`, { waitUntil: "networkidle" });
-      // Reveal everything that waits for scroll, then wait until no reveal is hidden.
+      // Reveal everything that waits for scroll, then wait until no reveal is hidden. 30 ms per reveal can be too short
+      // for the observer under load (the Work intro stayed hidden at 1440), so a second pass gives each reveal still
+      // hidden 300 ms in view. A harness timing fix; the reveal thresholds are unchanged (B8-V F3).
       await page.evaluate(async () => {
-        for (const node of document.querySelectorAll(".reveal")) { node.scrollIntoView({ block: "center", behavior: "instant" }); await new Promise((r) => setTimeout(r, 30)); }
+        const settle = (ms) => new Promise((r) => setTimeout(r, ms));
+        for (const node of document.querySelectorAll(".reveal")) { node.scrollIntoView({ block: "center", behavior: "instant" }); await settle(30); }
+        for (const node of document.querySelectorAll('.reveal[data-visible="false"]')) { node.scrollIntoView({ block: "center", behavior: "instant" }); await settle(300); }
         window.scrollTo({ top: 0, behavior: "instant" });
       });
       await page.waitForFunction(() => document.querySelectorAll('.reveal[data-visible="false"]').length === 0, null, { timeout: 10000 });

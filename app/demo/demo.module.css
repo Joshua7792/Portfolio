@@ -1,0 +1,83 @@
+/*
+ * Synthetic-data notice (D4). It stays in flow on phones, tablets and short windows, where it wraps to two or three lines
+ * and a sticky copy could cover a focused control (WCAG 2.4.11). From 1024px wide and 601px tall it is one 48px line,
+ * sticky under the strip, and the page's scroll padding reserves its height so focus never lands behind it.
+ */
+.banner {
+  position: static;
+  z-index: 40;
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  padding-block: var(--s-3);
+  border-block: 1px solid var(--line);
+  background: var(--raised);
+  color: var(--ink);
+}
+
+.bannerInner { display: flex; align-items: center; gap: var(--s-3); }
+.bannerDot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+
+.header {
+  padding-block: var(--s-7);
+  background: radial-gradient(60% 90% at 100% 0%, var(--glow), transparent 70%);
+}
+
+.back {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: var(--s-2);
+  color: var(--ink-soft);
+  text-decoration: none;
+  transition: color var(--dur-hover) ease;
+}
+
+.backIcon { flex: none; transition: transform var(--dur-hover) var(--ease-out); }
+
+.title { margin-top: var(--s-6); color: var(--ink); max-width: 20ch; }
+.lead { margin-top: var(--s-4); max-width: 34ch; color: var(--ink-soft); }
+.fullScreen { width: 100%; margin-top: var(--s-6); }
+
+.frameBand { padding-block: var(--s-4) var(--s-9); color: var(--ink); }
+.mobileNote { margin-bottom: var(--s-4); color: var(--ink-soft); }
+
+.frame {
+  height: 560px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-panel);
+  background: var(--surface);
+}
+
+.iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+.caption { margin-top: var(--s-4); color: var(--ink-soft); }
+
+@media (hover: hover) and (pointer: fine) {
+  .back:hover { color: var(--ink); }
+  .back:hover .backIcon { transform: translateX(-4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back:hover .backIcon { transform: none; }
+}
+
+/* The pill sizes to its label from 768; full width is the phone layout only. */
+@media (min-width: 768px) {
+  .fullScreen { width: auto; }
+}
+
+@media (min-width: 1024px) and (min-height: 601px) {
+  .banner { position: sticky; top: var(--chrome-top); }
+  :root:has(.banner) { scroll-padding-top: calc(var(--chrome-top) + 48px); }
+}
+
+@media (min-width: 1024px) {
+  .banner { padding-block: 0; }
+  .header { padding-block: var(--s-8); }
+  .frameBand { padding-block: var(--s-8) var(--s-10); }
+  .mobileNote { display: none; }
+  /* min(820px, viewport minus the 56px strip): a short window still sees the whole frame under the strip. */
+  .frame { height: min(820px, calc(100svh - var(--strip-h))); }
+}

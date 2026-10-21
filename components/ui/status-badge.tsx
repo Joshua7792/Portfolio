@@ -1,10 +1,16 @@
 import type { Status } from "@/content/schema";
 
-/** One mono badge per project status; the glyph shape carries the state without colour (filled, half, dashed). A new status is a type error here. */
+/**
+ * The one status badge (work cards and case pages): a mono label whose glyph carries the state without colour, filled =
+ * live, half = in progress, dashed = paper / sandbox. A new status in content/schema.ts is a type error here until it
+ * gets a glyph.
+ */
 const variantFor: Record<Status, "production" | "progress" | "sandbox"> = {
   "In production": "production",
   Shipped: "production",
+  "In use": "production",
   "In progress": "progress",
+  "Prototype, in team testing": "progress",
   "Paper / sandbox": "sandbox",
 };
 

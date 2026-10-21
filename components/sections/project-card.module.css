@@ -1,37 +1,83 @@
+/* One portfolio card (PLAN.md §2.5). Text-first: no cover image, so the rails stay light; the numbers carry the eye. */
 .card {
-  position: relative;
   display: flex;
   flex-direction: column;
-  height: 100%;
   gap: var(--s-4);
-  padding: var(--s-3) var(--s-3) var(--s-5);
+  height: 100%;
+  padding: var(--s-5) var(--s-5) var(--s-2);
   border: 1px solid var(--line);
   border-radius: var(--r-panel);
   background: var(--surface);
-  box-shadow: var(--e1);
-  transition: background-color var(--dur-hover) ease, border-color var(--dur-hover) ease;
+  transition: border-color var(--dur-hover) ease, background-color var(--dur-hover) ease;
 }
 
-.cover { aspect-ratio: 16 / 10; width: 100%; flex: none; }
-.cover :global(img) { transition: transform var(--dur-ui) var(--ease-out); }
-.cover :global(.placeholder) { min-height: 0; padding: var(--s-4); text-align: center; word-break: break-all; }
+.status { display: flex; }
 
-.body { display: flex; flex: 1; flex-direction: column; gap: var(--s-3); padding-inline: var(--s-2); }
-.meta { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); }
-.icon { width: 20px; height: 20px; flex: none; color: var(--ink-soft); transition: color var(--dur-hover) ease, transform var(--dur-hover) var(--ease-out); }
+.name {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.3125rem;
+  font-weight: 650;
+  font-stretch: 90%;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
 
-.title { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-.link { color: inherit; text-decoration: none; }
-/* The title link's overlay makes the whole card one target; the ring is drawn around the card. */
-.link::after { position: absolute; inset: 0; border-radius: var(--r-panel); content: ""; }
-.link:focus-visible { outline: none; }
-.link:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 3px; }
+.summary { color: var(--ink-soft); }
 
-.oneLine { display: -webkit-box; overflow: hidden; color: var(--ink-soft); -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
-.stack { margin-top: auto; padding-top: var(--s-2); color: var(--ink-faint); }
+.tags { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+.tags :global(.chip) { min-height: 28px; font-size: 0.75rem; }
+
+/* Language shares: a segmented bar (decorative) and a legend that carries the same numbers as text. */
+.languages { display: grid; gap: var(--s-2); }
+.bar { display: flex; height: 6px; gap: 2px; overflow: hidden; border-radius: var(--r-pill); }
+.bar > span { flex: none; min-width: 2px; }
+.legend { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); margin: 0; padding: 0; list-style: none; color: var(--ink-soft); }
+.legend > li { display: inline-flex; align-items: center; gap: 6px; }
+.dot { width: 8px; height: 8px; flex: none; border-radius: 50%; }
+.bar > span:nth-child(1), .legend > li:nth-child(1) .dot { background: var(--accent); }
+.bar > span:nth-child(2), .legend > li:nth-child(2) .dot { background: var(--ink-soft); }
+.bar > span:nth-child(3), .legend > li:nth-child(3) .dot { background: var(--line-strong); }
+.bar > span:nth-child(4), .legend > li:nth-child(4) .dot { background: var(--ink-faint); }
+
+/* Stats: value above its label visually; the label (dt) still reads first. */
+.stats { display: grid; gap: var(--s-3); margin: 0; }
+.stat { display: flex; flex-direction: column-reverse; gap: 2px; padding-top: var(--s-3); border-top: 1px solid var(--line); }
+.stat dt { color: var(--ink-soft); }
+.value {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-data);
+  font-size: 1.375rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Actions: full-width 44px rows pinned to the bottom, one hairline apart. */
+.actions { display: grid; margin: auto 0 0; padding: var(--s-2) 0 0; list-style: none; }
+.actions > li + li { border-top: 1px solid var(--line); }
+.action {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--dur-hover) ease;
+}
+.actionIcon { width: 18px; height: 18px; flex: none; color: var(--ink-soft); transition: color var(--dur-hover) ease, transform var(--dur-hover) var(--ease-out); }
+.note { display: flex; min-height: 44px; align-items: center; color: var(--ink-faint); }
 
 @media (hover: hover) and (pointer: fine) {
   .card:hover { border-color: var(--line-strong); background: var(--raised); }
-  .card:hover .cover :global(img) { transform: scale(1.03); }
-  .card:hover .icon { color: var(--accent); transform: translate(2px, -2px); }
+  .action:hover { color: var(--accent-hover); }
+  .action:hover .actionIcon { color: var(--accent); transform: translateX(2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .action:hover .actionIcon { transform: none; }
 }
