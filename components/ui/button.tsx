@@ -5,16 +5,21 @@ import { NewTabHint } from "./new-tab-hint";
 type ButtonProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   href: string;
   children: ReactNode;
-  variant?: "primary" | "secondary" | "inverse";
-  size?: "sm" | "md" | "lg" | "lg-mobile";
+  /** primary: accent fill (one per view). secondary: hairline outline on the canvas. */
+  variant?: "primary" | "secondary";
+  /** The two pill sizes (TOKENS §3): md 44px, lg 56px. */
+  size?: "md" | "lg";
+  /** Square pill holding only an icon. The accessible name must come from aria-label. */
+  iconOnly?: boolean;
 };
 
 /**
- * Spec §6.2 pill link. Same-site page links ("/#work", "/work/x") render next/link for client navigation; files
- * (download), new tabs and external URLs stay plain anchors. A new tab always gets rel="noopener" and the hidden cue.
+ * v2 pill link (frozen after lane L0; styles in app/globals.css). Same-site page links ("/#work", "/work/x") render
+ * next/link for client navigation; files (download), new tabs and external URLs stay plain anchors. A new tab always
+ * gets rel="noopener" and the hidden cue. Press feedback is scale(0.97) at 120ms; hover only on fine pointers.
  */
-export function Button({ children, className = "", variant = "primary", size = "md", href, rel, target, download, ...props }: ButtonProps) {
-  const classes = `button button-${variant} button-${size} ${className}`.trim();
+export function Button({ children, className = "", variant = "primary", size = "md", iconOnly = false, href, rel, target, download, ...props }: ButtonProps) {
+  const classes = ["button", `button-${variant}`, `button-${size}`, iconOnly ? "button-icon-only" : "", className].filter(Boolean).join(" ");
   const newTab = target === "_blank";
   if (href.startsWith("/") && !href.startsWith("//") && !download && !newTab) {
     return <Link className={classes} href={href} rel={rel} {...props}>{children}</Link>;

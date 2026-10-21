@@ -24,7 +24,7 @@ export function Architecture({ study }: { study: CaseStudy }) {
               sizes="(min-width: 1440px) 1213px, (min-width: 1024px) calc(100vw - 227px), calc(100vw - 75px)" src={diagram.src} unoptimized />
           </div>
         </div>
-        <figcaption className={`t-mono-label ${styles.caption}`}>
+        <figcaption className={`t-label ${styles.caption}`}>
           <span>{diagram.title}</span>
           <a className={`text-link ${styles.open}`} href={diagram.src} rel="noopener" target="_blank">Open diagram<NewTabHint /></a>
         </figcaption>

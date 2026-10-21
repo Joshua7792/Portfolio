@@ -36,7 +36,7 @@ export function EvidenceGallery({ items }: { items: EvidenceItem[] }) {
             <Reveal className={`${styles.cell} ${full ? styles.full : ""}`.trim()} index={index} key={item.src}>
               <figure className={styles.figure}>
                 <Media item={item} sizes={full ? FULL : HALF} />
-                <figcaption className={`t-mono-label ${styles.caption}`}>{item.caption}</figcaption>
+                <figcaption className={`t-label ${styles.caption}`}>{item.caption}</figcaption>
               </figure>
             </Reveal>
           );

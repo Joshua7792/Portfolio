@@ -254,6 +254,9 @@
   function toggleTheme() { applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); }
 
   /* ---- router -------------------------------------------------------------*/
+  // The first route runs on load: focusing the view then would pull focus into this frame and scroll the parent
+  // page down to the iframe. Later routes (hash changes) move focus to the new page without scrolling anything.
+  let routed = false;
   function route() {
     const id = (location.hash.replace(/^#\/?/, '') || 'overview').split('/')[0];
     const page = window.Pages[id] ? id : 'overview';
@@ -261,7 +264,8 @@
     openActiveNavSection();
     const view = document.getElementById('view');
     view.innerHTML = '<div class="page">' + window.Pages[page]() + '</div>';
-    view.focus();
+    if (routed) view.focus({ preventScroll: true });
+    routed = true;
     document.getElementById('sidebar').classList.remove('open');
     document.getElementById('scrim').classList.remove('on');
     window.scrollTo(0, 0);

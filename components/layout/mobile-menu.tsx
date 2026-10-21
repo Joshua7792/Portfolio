@@ -7,39 +7,41 @@ import { DownloadIcon, Icon } from "@/components/ui/icon";
 import { Brand } from "@/components/layout/brand";
 import { cssVars } from "@/lib/css-vars";
 import { motion } from "@/lib/motion";
+import styles from "./mobile-menu.module.css";
 
-/* Plain props from the server Nav: this client file must never import content/site.ts (it is server-only, and
+/* Plain props from the TopStrip: this client file must never import content/site.ts (it is server-only, and
    importing it would ship the whole content object and Zod to every browser). */
 type MobileMenuProps = {
   name: string;
   items: ReadonlyArray<{ label: string; href: string }>;
   ctaLabel: string;
   resumeHref: string;
+  /** Id of the stage the viewport is in (home only); that row gets aria-current="step". */
+  currentId?: string;
 };
 
-// Spec §8 rows 15-16, passed to the CSS in app/globals.css as custom properties.
+// TOKENS §4 menu motion, passed to the CSS as custom properties.
 const panelMotion = cssVars({
-  "--menu-open": motion.duration.menuOpen,
-  "--menu-item": motion.duration.menuItem,
-  "--menu-close": motion.duration.menuClose,
+  "--menu-open": motion.duration.ui,
+  "--menu-item": motion.duration.ui,
+  "--menu-close": motion.duration.hover,
 });
-const DESKTOP = "(min-width: 1024px)"; // spec §4: the lg switch hides the trigger
+const DESKTOP = "(min-width: 1024px)"; // the trigger is hidden at lg and up
 const FOCUSABLE = "a[href], button:not([disabled])";
 
 function itemDelay(index: number) {
-  return cssVars({ "--menu-item-delay": `${motion.delay.menuItem + index * motion.delay.menuItemStep}ms` });
+  return cssVars({ "--menu-item-delay": `${(index + 1) * motion.delay.staggerStep}ms` });
 }
 
-/** Everything a pointer or keyboard could reach behind the dialog: main, footer, skip link, the rest of the header. */
+/** Everything a pointer or keyboard could reach behind the dialog: main, footer, skip link, the rest of the strip. */
 function backgroundOf(panel: HTMLElement): HTMLElement[] {
-  const header = panel.closest("header");
-  const headerParts = header ? [...header.querySelectorAll<HTMLElement>(".site-nav-inner > *")].filter((node) => node !== panel) : [];
+  const stripParts = [...(panel.parentElement?.children ?? [])].filter((node): node is HTMLElement => node instanceof HTMLElement && node !== panel);
   const page = [...document.querySelectorAll<HTMLElement>("body > .skip-link, body > main, body > footer")];
-  return [...page, ...headerParts];
+  return [...page, ...stripParts];
 }
 
-/** Spec §6.1 mobile menu: modal dialog, background inert, focus trapped, Esc / Close return focus to the trigger. */
-export function MobileMenu({ name, items, ctaLabel, resumeHref }: MobileMenuProps) {
+/** Mobile menu: modal dialog, background inert, focus trapped, Esc / Close return focus to the trigger. */
+export function MobileMenu({ name, items, ctaLabel, resumeHref, currentId }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -56,7 +58,7 @@ export function MobileMenu({ name, items, ctaLabel, resumeHref }: MobileMenuProp
       closeTimer.current = undefined;
       setClosing(false);
       setOpen(false);
-    }, motion.ms.menuClose);
+    }, motion.ms.hover);
   }, []);
 
   useEffect(() => {
@@ -69,7 +71,7 @@ export function MobileMenu({ name, items, ctaLabel, resumeHref }: MobileMenuProp
     const triggerButton = trigger.current;
     const background = backgroundOf(dialog);
     background.forEach((node) => { node.inert = true; });
-    dialog.querySelector<HTMLElement>(".mobile-menu-close")?.focus();
+    dialog.querySelector<HTMLElement>("[data-menu-close]")?.focus();
 
     // On the document, not the panel: Escape and the trap still work after a click on the panel's dead space.
     function onKeyDown(event: KeyboardEvent) {
@@ -104,19 +106,26 @@ export function MobileMenu({ name, items, ctaLabel, resumeHref }: MobileMenuProp
   useEffect(() => () => window.clearTimeout(closeTimer.current), []);
 
   return <>
-    <button aria-expanded={open} aria-label="Open menu" className="mobile-menu-trigger" onClick={() => setOpen(true)} ref={trigger} type="button">
-      <span aria-hidden="true" className="menu-bars"><span /><span /></span>
+    <button aria-controls="mobile-menu" aria-expanded={open} aria-haspopup="dialog" aria-label="Open menu" className={styles.trigger} onClick={() => setOpen(true)} ref={trigger} type="button">
+      <span aria-hidden="true" className={styles.bars}><span /><span /></span>
     </button>
-    {open && <div aria-label="Menu" aria-modal="true" className={`mobile-menu-panel ${closing ? "menu-exit" : "menu-enter"}`} data-surface="light"
-      id="mobile-menu" ref={panel} role="dialog" style={panelMotion} tabIndex={-1}>
-      <div className="container mobile-menu-head">
+    {open && <div aria-label="Menu" aria-modal="true" className={`${styles.panel} ${closing ? styles.closing : ""}`}
+      data-lenis-prevent="" id="mobile-menu" ref={panel} role="dialog" style={panelMotion} tabIndex={-1}>
+      <div className={`container ${styles.head}`}>
         <Brand name={name} onClick={() => close(false)} size={24} />
-        <button aria-label="Close menu" className="mobile-menu-close" onClick={() => close(true)} type="button"><Icon name="close" /></button>
+        <button aria-label="Close menu" className={styles.close} data-menu-close onClick={() => close(true)} type="button"><Icon name="close" /></button>
       </div>
-      <nav aria-label="Main" className="container mobile-menu-links">
+      <nav aria-label="Main" className={`container ${styles.links}`}>
         {/* Link clicks navigate to the section; focus follows the fragment target, not the trigger. */}
-        {items.map((item, index) => <Link className="t-menu menu-item" href={`/${item.href}`} key={item.href} onClick={() => close(false)} style={itemDelay(index)}>{item.label}</Link>)}
-        <Button className="mobile-menu-cta menu-item" download href={resumeHref} size="lg-mobile" style={itemDelay(items.length)}>{ctaLabel}<DownloadIcon /></Button>
+        {items.map((item, index) => (
+          <Link aria-current={item.href === `#${currentId}` ? "step" : undefined} className={styles.item} href={`/${item.href}`} key={item.href}
+            onClick={() => close(false)} style={itemDelay(index)}>
+            {item.label}
+          </Link>
+        ))}
+        <div className={styles.ctaRow} style={itemDelay(items.length)}>
+          <Button className={styles.cta} download href={resumeHref} size="lg">{ctaLabel}<DownloadIcon /></Button>
+        </div>
       </nav>
     </div>}
   </>;

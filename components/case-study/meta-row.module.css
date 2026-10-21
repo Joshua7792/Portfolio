@@ -1,20 +1,19 @@
-/* Spec §7.4 (375): 2x2 grid, column gap 16, row gap 24, pad 32/32. */
 .band {
-  border-bottom: 1px solid var(--line-cream);
-  background: var(--cream);
+  border-block: 1px solid var(--line);
+  background: var(--surface);
   color: var(--ink);
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px 16px;
+  gap: var(--s-5) var(--s-4);
   margin-block: 0;
-  padding-block: 32px;
+  padding-block: var(--s-6);
 }
 
-.cell { display: grid; align-content: start; gap: 8px; min-width: 0; }
-.cell dt { color: var(--muted); }
+.cell { display: grid; align-content: start; gap: var(--s-2); min-width: 0; }
+.cell dt { color: var(--ink-soft); }
 .cell dd { margin: 0; overflow-wrap: anywhere; }
 
 /* Below 1024 the long stack list gets a full row: Role and Period share row 1, then Stack, then Links. */
@@ -22,20 +21,17 @@
 .stack { order: 2; grid-column: 1 / -1; }
 .linksCell { order: 3; grid-column: 1 / -1; }
 
-.links { display: grid; gap: 4px; }
+.links { display: grid; gap: var(--s-1); }
 
 .link {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
-  gap: 8px;
-  color: var(--signal);
+  gap: var(--s-2);
+  color: var(--accent);
 }
 
-.linkIcon {
-  flex: none;
-  transition: transform 200ms var(--ease-out-strong);
-}
+.linkIcon { flex: none; transition: transform var(--dur-hover) var(--ease-out); }
 
 @media (hover: hover) and (pointer: fine) {
   .link:hover .linkIcon { transform: translateX(4px); }
@@ -46,11 +42,10 @@
 }
 
 @media (min-width: 1024px) {
-  /* Spec §7.3 (1440): pad 48/48, 4 columns of 304 (3 grid columns each, gap 32). */
   .grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 32px;
-    padding-block: 48px;
+    gap: var(--s-6);
+    padding-block: var(--s-7);
   }
   .period, .stack, .linksCell { order: 0; grid-column: auto; }
   .wide { grid-column: span 2; }

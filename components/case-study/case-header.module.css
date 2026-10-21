@@ -1,24 +1,9 @@
-/* Spec §7.4 (375): pad 48/56, back link, 32, badge, 16, h1, 16, lead. */
 .header {
   position: relative;
   overflow: hidden;
-  padding-block: 48px 56px;
+  padding-block: var(--s-7) var(--s-8);
+  background: radial-gradient(60% 90% at 100% 0%, var(--glow), transparent 70%);
 }
-
-.sparkles {
-  position: absolute;
-  inset: 0;
-  width: min(100%, 1440px); /* spec §4: container max width */
-  margin-inline: auto;
-  pointer-events: none;
-  color: var(--amber);
-}
-
-.sparkles > * { position: absolute; }
-
-/* Spec §7.4: one 40px sparkle centered at (335, 48 local) at 375, i.e. 20px from the right edge. */
-.sparkleMobile { top: 28px; right: 20px; }
-.sparkleLarge, .sparkleSmall { display: none; }
 
 .inner { position: relative; }
 
@@ -26,21 +11,20 @@
   display: inline-flex;
   min-height: 44px;
   align-items: center;
-  gap: 8px;
-  color: var(--cream);
+  gap: var(--s-2);
+  color: var(--ink-soft);
   text-decoration: none;
+  transition: color var(--dur-hover) ease;
 }
 
-.backIcon {
-  flex: none;
-  transition: transform 200ms var(--ease-out-strong);
-}
+.backIcon { flex: none; transition: transform var(--dur-hover) var(--ease-out); }
 
-.badge { margin-top: 32px; }
-.title { margin-top: 16px; color: var(--cream); }
-.lead { margin-top: 16px; max-width: 864px; color: var(--cream-muted); } /* spec §7.3: one-line cols 1-8 = 8x80 + 7x32 */
+.badge { margin-top: var(--s-6); }
+.title { margin-top: var(--s-4); color: var(--ink); max-width: 20ch; }
+.lead { margin-top: var(--s-4); max-width: 34ch; color: var(--ink-soft); }
 
 @media (hover: hover) and (pointer: fine) {
+  .back:hover { color: var(--ink); }
   .back:hover .backIcon { transform: translateX(-4px); }
 }
 
@@ -49,14 +33,8 @@
 }
 
 @media (min-width: 1024px) {
-  /* Spec §7.3 (1440): pad 96/96, 48 gap to badge, 24 gaps, h1 cols 1-10 (1088), lead cols 1-8 (864). */
-  .header { padding-block: 96px; }
-  .badge { margin-top: 48px; }
-  .title { margin-top: 24px; max-width: 1088px; }
-  .lead { margin-top: 24px; }
-  .sparkleMobile { display: none; }
-  .sparkleLarge, .sparkleSmall { display: block; }
-  /* Sparkle 80 centered at (1312, 160 local); sparkle 32 centered at (1248, 232 local), measured in a 1440 frame. */
-  .sparkleLarge { top: 120px; right: 88px; } /* 160 - 40 = 120; 1440 - 1312 - 40 = 88 */
-  .sparkleSmall { top: 216px; right: 176px; } /* 232 - 16 = 216; 1440 - 1248 - 16 = 176 */
+  .header { padding-block: var(--s-9); }
+  .badge { margin-top: var(--s-7); }
+  .title { margin-top: var(--s-5); max-width: 16ch; }
+  .lead { margin-top: var(--s-5); }
 }

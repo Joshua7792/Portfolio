@@ -1,0 +1,81 @@
+/* SCORE.md §7. One column, opaque (port connectors run under it). Row height is fixed at 44px so the spine fill can
+   be computed from the current index alone: fill = (index + 0.5) rows of n. */
+.rail {
+  --row: 44px;
+  --dot: 9px;
+  position: fixed; z-index: var(--z-chrome); inset-block: 0; left: 0;
+  display: flex; width: var(--rail-w); flex-direction: column; gap: var(--s-6);
+  border-right: 1px solid var(--line); background: var(--canvas); padding: var(--s-5) var(--s-4);
+}
+/* Short desktop heights: the column scrolls so the CTA stays reachable. Only where labels sit inline (>= 1280) or the
+   viewport is so short the stack cannot fit; a scroll container would clip the collapsed rail's tooltips otherwise. */
+@media (min-width: 1280px), (max-height: 480px) { .rail { overflow-y: auto; overscroll-behavior: contain; } }
+.list, .cta { flex: none; }
+.head { display: grid; gap: var(--s-1); flex: none; }
+.monogram {
+  display: inline-flex; min-height: var(--row); align-items: center; width: fit-content;
+  color: var(--ink); font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; font-stretch: 80%;
+  font-variation-settings: "opsz" 96; letter-spacing: -0.02em; text-decoration: none;
+}
+
+.list { position: relative; display: grid; margin: 0; padding: 0; list-style: none; }
+/* The spine passes through the dot centres; the accent fill grows from the top to the current node. */
+.spine { position: absolute; z-index: 0; top: 0; bottom: 0; left: calc(var(--dot) / 2); width: 1px; background: var(--line); pointer-events: none; }
+.fill {
+  position: absolute; inset: 0; background: var(--accent); transform-origin: top; opacity: 0;
+  transform: scaleY(calc((var(--i) * 44 + 22) / (var(--n) * 44)));
+  transition: transform var(--dur-ui) var(--ease-out), opacity var(--dur-hover) ease;
+}
+.fill[data-active="true"] { opacity: 1; }
+
+.node {
+  position: relative; display: flex; height: var(--row); align-items: center; gap: var(--s-3);
+  color: var(--ink-soft); text-decoration: none; transition: color var(--dur-hover) ease;
+}
+.dot {
+  position: relative; z-index: 1; width: var(--dot); height: var(--dot); flex: none; box-sizing: border-box;
+  border: 1px solid var(--line-strong); border-radius: 50%; background: var(--canvas);
+  transition: background-color var(--dur-hover) ease, border-color var(--dur-hover) ease, transform var(--dur-ui) var(--ease-out), box-shadow var(--dur-ui) var(--ease-out);
+}
+.node[data-state="passed"] .dot { border-color: var(--ink-soft); background: var(--ink-soft); }
+.node[data-state="current"] { color: var(--ink); }
+.node[data-state="current"] .dot { transform: scale(1.5); border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 3px rgb(255 107 26 / 0.22); }
+@media (hover: hover) and (pointer: fine) {
+  .node:hover { color: var(--ink); }
+  .node:hover .dot { border-color: var(--ink-soft); }
+}
+
+.cta { margin-top: auto; width: 100%; flex-direction: row; gap: var(--s-2); padding-inline: var(--s-3); }
+.ctaLabel { color: inherit; font-family: var(--font-body); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0; line-height: 1.15; text-align: center; white-space: normal; }
+
+/* Collapsed rail, 1024 to 1279: labels become tooltips on hover and on keyboard focus. */
+@media (max-width: 1279px) {
+  .rail { padding-inline: 0; align-items: center; }
+  .head { justify-items: center; }
+  .list { width: 100%; }
+  .spine { left: calc(50% - 0.5px); }
+  .node { justify-content: center; }
+  .cta { width: var(--row); padding: 0; }
+  .label {
+    position: absolute; z-index: 2; top: 50%; left: calc(100% + var(--s-2)); margin: 0; border: 1px solid var(--line-strong);
+    border-radius: var(--r-panel); background: var(--raised); box-shadow: var(--e2); padding: var(--s-1) var(--s-3);
+    color: var(--ink); white-space: nowrap; pointer-events: none;
+    opacity: 0; transform: translate(-4px, -50%);
+    transition: opacity 125ms var(--ease-out), transform 125ms var(--ease-out);
+  }
+  .ctaLabel { font-family: var(--font-data); font-size: 0.75rem; font-weight: 400; letter-spacing: 0.03em; line-height: 1.3; }
+  .node:focus-visible .label, .cta:focus-visible .label { opacity: 1; transform: translate(0, -50%); }
+  @media (hover: hover) and (pointer: fine) {
+    .node:hover .label, .cta:hover .label { opacity: 1; transform: translate(0, -50%); }
+  }
+}
+@media (min-width: 1280px) {
+  .rail { padding-inline: var(--s-5); }
+  .cta { height: auto; min-height: var(--row); padding-block: var(--s-2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fill, .dot { transition: none; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 1279px) {
+  .label { transition: opacity 125ms ease; transform: translate(0, -50%); }
+}

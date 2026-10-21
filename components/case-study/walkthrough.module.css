@@ -9,6 +9,6 @@
   left: 16px;
   min-height: 44px;
   padding-inline: 20px;
-  font-family: inherit;
+  font-family: var(--font-body);
   cursor: pointer;
 }

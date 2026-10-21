@@ -14,10 +14,10 @@ type CaseSectionProps = {
 export function CaseSection({ id, heading, intro, children }: CaseSectionProps) {
   const headingId = `${id}-heading`;
   return (
-    <section aria-labelledby={headingId} className={styles.section} data-surface="light" id={id}>
+    <section aria-labelledby={headingId} className={styles.section} id={id}>
       <div className={`container ${styles.inner}`}>
         <div className={styles.row}>
-          <h2 className={`t-h2c ${styles.heading}`} id={headingId}>{heading}</h2>
+          <h2 className={`t-h3 ${styles.heading}`} id={headingId}>{heading}</h2>
           {intro && <div className={styles.prose}>{intro}</div>}
         </div>
         {children && <div className={styles.body}>{children}</div>}

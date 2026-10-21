@@ -1,6 +1,5 @@
 import { Reveal } from "@/components/ui/reveal";
-import { Sparkle } from "@/components/ui/sparkle";
-import { site } from "@/content/site";
+import type { CertificationsContent, EducationContent } from "@/content/schema";
 import styles from "./education.module.css";
 
 /** Content stores each certification as "Name, Date"; the date is the last comma-separated part. */
@@ -9,43 +8,45 @@ function splitCertification(item: string): { name: string; date: string } {
   return cut === -1 ? { name: item, date: "" } : { name: item.slice(0, cut), date: item.slice(cut + 2) };
 }
 
-/** Spec §7.1 / §7.2 education and certifications on cream. */
-export function Education() {
-  const { education, certifications } = site;
+/** Education and certifications: the compressed admin block of the record act (feel.md §5), two columns from 1024. */
+export function Education({ education, certifications }: { education: EducationContent; certifications: CertificationsContent }) {
   return (
-    <section aria-labelledby="education-heading" className={`band-cream ${styles.section}`} data-surface="light" id="education">
-      <div className="container">
-        <h2 className={`t-h2 ${styles.heading}`} id="education-heading">{education.heading}</h2>
-        <div className={styles.columns}>
-          <ul className={`${styles.list} ${styles.educationList}`}>
-            {education.entries.map((entry, index) => (
-              <li key={`${entry.school}-${entry.credential}`}>
-                <Reveal className={styles.eduRow} index={index}>
-                  <p className={`t-mono-label ${styles.date}`}>{entry.period}</p>
-                  <h3 className={`t-h4 ${styles.degree}`}>{entry.credential}</h3>
-                  <p className={`t-small ${styles.muted}`}>{entry.school}</p>
-                  {entry.line ? <p className={`t-small ${styles.muted}`}>{entry.line}</p> : null}
+    <div className={styles.columns}>
+      <div>
+        <Reveal>
+          <h3 className="t-h3" id="education-heading">{education.heading}</h3>
+        </Reveal>
+        <ul className={styles.list}>
+          {education.entries.map((entry, index) => (
+            <li key={`${entry.school}-${entry.credential}`}>
+              <Reveal className={styles.row} index={Math.min(index, 2)}>
+                <p className={`t-label text-faint ${styles.date}`}>{entry.period}</p>
+                <p className={`t-body ${styles.credential}`}>{entry.credential}</p>
+                <p className={`t-small ${styles.muted}`}>{entry.school}</p>
+                {entry.line ? <p className={`t-small ${styles.muted}`}>{entry.line}</p> : null}
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <Reveal index={1}>
+          <h3 className="t-h3" id="certifications-heading">{certifications.heading}</h3>
+        </Reveal>
+        <ul className={styles.list}>
+          {certifications.items.map((item, index) => {
+            const { name, date } = splitCertification(item);
+            return (
+              <li key={item}>
+                <Reveal className={styles.row} index={Math.min(index + 1, 3)}>
+                  {date ? <p className={`t-label text-faint ${styles.date}`}>{date}</p> : null}
+                  <p className={`t-body ${styles.credential}`}>{name}</p>
                 </Reveal>
               </li>
-            ))}
-          </ul>
-          <h3 className={`t-h3 ${styles.certHeading}`}>{certifications.heading}</h3>
-          <ul className={`${styles.list} ${styles.certList}`}>
-            {certifications.items.map((item, index) => {
-              const { name, date } = splitCertification(item);
-              return (
-                <li key={item}>
-                  <Reveal className={styles.certRow} index={index}>
-                    <Sparkle className={styles.spark} size={16} />
-                    <p className={`t-body ${styles.certName}`}>{name}</p>
-                    {date ? <p className={`t-mono-label ${styles.date} ${styles.certDate}`}>{date}</p> : null}
-                  </Reveal>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+            );
+          })}
+        </ul>
       </div>
-    </section>
+    </div>
   );
 }

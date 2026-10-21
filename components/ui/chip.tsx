@@ -1,3 +1,3 @@
 export function Chip({ children }: { children: string }) {
-  return <span className="chip t-small">{children}</span>;
+  return <span className="chip t-label">{children}</span>;
 }

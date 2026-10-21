@@ -20,7 +20,7 @@ export function CaseMedia({ src, alt, available, sizes, ratio = "cover", preload
     <div className={`${styles.box} ${ratio === "wide" ? styles.wide : styles.cover} ${className}`.trim()}>
       {available
         ? <Image alt={alt} className={styles.image} fetchPriority={preload ? "high" : undefined} fill preload={preload} sizes={sizes} src={src} unoptimized={unoptimized} />
-        : <div aria-label={`Placeholder for ${label}`} className={styles.placeholder} role="img"><span className="t-mono-ph">{label}</span></div>}
+        : <div aria-label={`Placeholder for ${label}`} className={styles.placeholder} role="img"><span className="t-label">{label}</span></div>}
     </div>
   );
 }

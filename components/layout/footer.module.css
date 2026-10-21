@@ -1,0 +1,9 @@
+.footer { padding-inline-start: var(--rail-w); border-top: 1px solid var(--line); background: var(--canvas); }
+.inner { display: grid; gap: var(--s-6); padding-block: var(--s-7) var(--s-6); }
+.top, .bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-4) var(--s-6); }
+.stages, .profiles { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); }
+.bottom { border-top: 1px solid var(--line); padding-top: var(--s-5); }
+/* 44px hit area on a 12px mono label. */
+.link, .profile { display: inline-flex; min-height: 44px; align-items: center; color: var(--ink-soft); text-decoration: none; transition: color var(--dur-hover) ease; }
+.profile { text-decoration-line: underline; }
+@media (hover: hover) and (pointer: fine) { .link:hover { color: var(--ink); } }

@@ -1,23 +1,25 @@
-/* Spec §7.4 (375): diagram 335x188 (16:9), pad 16, caption, then an "Open diagram" link. */
 .figure { margin: 0; }
 
 .slot {
   display: grid;
   width: 100%;
   aspect-ratio: 16 / 9;
-  padding: 16px;
-  border: 1.5px solid var(--ink);
-  background: var(--cream-deep);
+  padding: var(--s-4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-panel);
+  background: var(--surface);
 }
 
 .canvas { position: relative; min-height: 0; }
-.image { object-fit: contain; }
+
+/* The vendored diagrams are drawn on a light ground. Inverting luminance (hue kept) puts them on the dark surface. */
+.image { object-fit: contain; filter: invert(0.92) hue-rotate(180deg); }
 
 .caption {
   display: grid;
-  gap: 4px;
-  margin-top: 16px;
-  color: var(--muted);
+  gap: var(--s-1);
+  margin-top: var(--s-4);
+  color: var(--ink-soft);
 }
 
 .open {
@@ -25,11 +27,10 @@
   min-height: 44px;
   align-items: center;
   justify-self: start;
-  color: var(--signal);
+  color: var(--accent);
 }
 
 @media (min-width: 1024px) {
-  /* Spec §7.3 (1440): slot 1312x738, cream-deep, 1.5px ink, pad 48. The open link is a 375 affordance only. */
-  .slot { padding: 48px; }
+  .slot { padding: var(--s-7); }
   .open { display: none; }
 }

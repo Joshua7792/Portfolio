@@ -1,46 +1,31 @@
 import Link from "next/link";
-import { site } from "@/content/site";
+import type { FooterContent, MetaContent, StagesContent } from "@/content/schema";
 import { Brand } from "@/components/layout/brand";
-import { Button } from "@/components/ui/button";
-import { DownloadIcon } from "@/components/ui/icon";
 import { NewTabHint } from "@/components/ui/new-tab-hint";
-
-/** Spec §6.15 giant word: the name on two lines, given names then surname (derived, so a three-part name still splits right). */
-function nameLines(name: string): [string, string] {
-  const cut = name.lastIndexOf(" ");
-  return cut === -1 ? [name, ""] : [name.slice(0, cut), name.slice(cut + 1)];
-}
+import styles from "./footer.module.css";
 
 /**
- * Spec §7.1 / §7.2 footer. Section links match the nav: absolute "/#id" links that work from every route.
- * The Download Resume pill shows at lg only (Phase 3 ruling S3: below 1024 the resume band and the menu carry it).
- * The social row lists the external profile links; the resume entry is the pill, not a social link.
+ * Site footer. On "/" it clears the fixed rail (main does the same through --rail-w). Stage links are absolute
+ * ("/#id") so they work from the case and demo routes; the three profile links come straight from footer.links
+ * (https links open a new tab, the resume path downloads).
  */
-export function Footer() {
-  const { meta, nav, footer } = site;
-  const [givenNames, surname] = nameLines(meta.name);
-  const socialLinks = footer.links.filter((link) => link.href.startsWith("https://"));
-  return <footer className="site-footer" data-surface="dark">
-    <div className="container footer-top">
-      <Brand name={meta.name} size={28} />
-      <nav aria-label="Footer navigation" className="footer-nav">
-        <div className="nav-links">
-          {nav.items.map((item) => <Link className="nav-link t-nav" href={`/${item.href}`} key={item.href}>{item.label}</Link>)}
-        </div>
-        <Button download href={meta.links.resumePdf} size="sm">{nav.ctaDesktop}<DownloadIcon /></Button>
-      </nav>
-    </div>
-    <nav aria-label="Footer navigation" className="container footer-mobile-links">
-      {nav.items.map((item) => <Link className="t-body" href={`/${item.href}`} key={item.href}>{item.label}</Link>)}
-    </nav>
-    <div aria-hidden="true" className="container footer-word">
-      <p className="t-footer">{givenNames}</p>{surname ? <p className="t-footer">{surname}</p> : null}
-    </div>
-    <div className="container footer-bottom">
-      <p className="t-mono-label text-cream-muted">{footer.line}</p>
-      <nav aria-label="Social links" className="footer-links">
-        {socialLinks.map((link) => <a className="t-mono-label text-link" href={link.href} key={link.label} rel="noreferrer" target="_blank">{link.label}<NewTabHint /></a>)}
-      </nav>
+export function Footer({ content: footer, meta, stages }: { content: FooterContent; meta: MetaContent; stages: StagesContent }) {
+  return <footer className={styles.footer}>
+    <div className={`container ${styles.inner}`}>
+      <div className={styles.top}>
+        <Brand name={meta.name} size={28} />
+        <nav aria-label="Footer stages" className={styles.stages}>
+          {stages.items.map((stage) => <Link className={`t-rail ${styles.link}`} href={`/#${stage.id}`} key={stage.id}>{stage.label}</Link>)}
+        </nav>
+      </div>
+      <div className={styles.bottom}>
+        <p className="t-rail text-faint">{footer.line}</p>
+        <nav aria-label="Profile links" className={styles.profiles}>
+          {footer.links.map((link) => link.href.startsWith("https://")
+            ? <a className={`t-rail text-link ${styles.profile}`} href={link.href} key={link.label} rel="noopener noreferrer" target="_blank">{link.label}<NewTabHint /></a>
+            : <a className={`t-rail text-link ${styles.profile}`} download href={link.href} key={link.label}>{link.label}</a>)}
+        </nav>
+      </div>
     </div>
   </footer>;
 }

@@ -1,20 +1,17 @@
-/* Previous / next pagination and the "All work" back button: spec §7.3 BACK row (pad 64 top, secondary md),
-   pagination itself has no wireframe and uses only spec tokens (§4 spacing, §9 44px targets, §8 row 4 icon nudge). */
-.band { background: var(--cream); color: var(--ink); }
+.band { color: var(--ink); }
 
-/* Pager: two rows under a 1px line-cream rule, stacked below 1024. */
 .pager {
   display: grid;
-  gap: 24px;
-  border-top: 1px solid var(--line-cream);
-  padding-top: 48px;
+  gap: var(--s-5);
+  border-top: 1px solid var(--line);
+  padding-top: var(--s-7);
 }
 
 .link {
   display: grid;
   min-height: 44px;
   align-content: start;
-  gap: 8px;
+  gap: var(--s-2);
   color: var(--ink);
   text-decoration: none;
 }
@@ -22,8 +19,8 @@
 .label {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  color: var(--muted);
+  gap: var(--s-2);
+  color: var(--ink-soft);
 }
 
 .title {
@@ -31,20 +28,20 @@
   text-decoration-color: transparent;
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
+  transition: text-decoration-color var(--dur-hover) ease;
 }
 
 .next { justify-items: start; }
 
 .iconPrevious, .iconNext, .iconBack {
   flex: none;
-  transition: transform 200ms var(--ease-out-strong);
+  transition: transform var(--dur-hover) var(--ease-out);
 }
 
-/* Spec §7.4 back row: pad 48 top / 96 bottom. */
-.back { padding-block: 48px 96px; }
+.back { padding-block: var(--s-7) var(--s-9); }
 
 @media (hover: hover) and (pointer: fine) {
-  .link:hover .title { text-decoration-color: currentColor; }
+  .link:hover .title { text-decoration-color: var(--accent); }
   .previous:hover .iconPrevious, .backButton:hover .iconBack { transform: translateX(-4px); }
   .next:hover .iconNext { transform: translateX(4px); }
 }
@@ -56,10 +53,9 @@
 @media (min-width: 1024px) {
   .pager {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px;
-    padding-top: 64px;
+    gap: var(--s-6);
+    padding-top: var(--s-8);
   }
   .next { justify-items: end; text-align: right; }
-  /* Spec §7.3 back row: pad 64 top / 160 bottom. */
-  .back { padding-block: 64px 160px; }
+  .back { padding-block: var(--s-8) var(--s-10); }
 }

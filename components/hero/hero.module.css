@@ -1,0 +1,114 @@
+/* Act 1 hero (SCORE.md §5). Layers: light field, graph field (poster + canvas), copy. Tokens from app/globals.css. */
+
+.hero {
+  position: relative;
+  display: flex;
+  min-height: calc(100svh - var(--chrome-top));
+  flex-direction: column;
+  justify-content: flex-end;
+  isolation: isolate;
+  overflow: clip;
+}
+
+/* ---------------------------------------------------------------- graph layers (aria-hidden) */
+.graph { position: absolute; z-index: 0; inset: 0; pointer-events: none; }
+
+/* §5.1 atmosphere: a static radial light field in the accent, peak 16%, top-right, never under the copy column.
+   The canvas renderer moves it at 0.2× the pointer offset (transform only). */
+.glow {
+  position: absolute;
+  top: -30%;
+  right: -18%;
+  width: 72%;
+  height: 120%;
+  background: radial-gradient(closest-side, var(--glow), transparent);
+}
+
+/* Graph density under the copy (bottom-left) drops to 30%, so text never sits on a bright node. */
+.field {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: radial-gradient(ellipse 78% 74% at 0% 100%, rgb(0 0 0 / 0.3) 58%, #000 96%);
+  mask-image: radial-gradient(ellipse 78% 74% at 0% 100%, rgb(0 0 0 / 0.3) 58%, #000 96%);
+}
+.posters, .poster, .canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.posters[data-hidden="true"] { visibility: hidden; }
+.posterPhone { display: none; }
+
+/* The canvas fades in over the identical poster (400ms), then the poster hides: no jump, no double image. */
+.canvas { opacity: 0; transition: opacity 400ms var(--ease-out); }
+.canvas[data-live="true"] { opacity: 1; }
+
+/* Poster strokes. Node paths carry stroke-width (2r) and edge paths stroke-opacity as attributes, so these rules must
+   not set them (a CSS declaration would override the attribute). */
+.edgeFar, .edgeNear, .route { fill: none; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.edgeFar, .edgeNear { stroke: var(--line-strong); }
+.route { stroke: var(--accent); stroke-width: 1.5; stroke-linejoin: round; }
+.nodeFar, .nodeNear, .hub { fill: none; stroke-linecap: round; }
+.nodeFar { stroke: var(--ink-faint); stroke-opacity: 0.55; }
+.nodeNear { stroke: var(--ink-soft); }
+.hub { stroke: var(--accent); }
+
+/* ---------------------------------------------------------------- copy: four text elements, lead anchor bottom-left */
+.copy { position: relative; z-index: 1; padding-block: var(--s-9) clamp(3rem, 1.6rem + 5vw, 6rem); }
+
+.name { margin-bottom: var(--s-5); }
+.word { display: inline-block; white-space: nowrap; }
+.char { display: inline-block; }
+
+/* Kinetic name (TOKENS §4): chars rise 0.6em + fade, 700ms, 22ms stagger, ease-out, once, from server HTML. */
+:global(html.motion) .char {
+  animation: hero-rise var(--dur-name) var(--ease-out) both;
+  animation-delay: calc(var(--i) * var(--stagger-name));
+}
+/* Reduced motion: the name fades in over 200ms. Without JS (no html.js) it is simply there. */
+:global(html.js:not(.motion)) .name { animation: hero-fade var(--dur-fade-rm) ease both; }
+@keyframes hero-rise { from { opacity: 0; transform: translateY(0.6em); } }
+@keyframes hero-fade { from { opacity: 0; } }
+
+/* Lead (components/hero/rotating-lead.tsx). The full sentence and the live line share one grid cell, so the paragraph
+   is as tall as the taller one under any text spacing and nothing below it can be overlapped. Without motion the full
+   sentence shows; under html.motion the live line shows from first paint, and data-rest (set once the one pass ends)
+   brings the full sentence back for good. The measure is tuned so both wrap to the same line count, which keeps the
+   gap under the live line at 0 to 4px: 32ch from 768 up, 24ch on phones (artifacts/lanes/p7-l1-report.md). */
+.lead { max-inline-size: 32ch; }
+.leadStack { display: grid; }
+.leadFull, .leadLive { grid-area: 1 / 1; align-self: start; }
+.leadLive { visibility: hidden; }
+/* Under motion both layers stay rendered and trade opacity, so the closing crossfade (WAAPI) can play. */
+:global(html.motion) .leadLive { visibility: visible; }
+:global(html.motion) .leadStack:not([data-rest]) .leadFull,
+:global(html.motion) .leadStack[data-rest] .leadLive { opacity: 0; user-select: none; }
+
+/* The rotating slot: the three words share one grid cell, so the slot is exactly as wide as the widest word.
+   The hairline under it marks the slot as a field (the gap after a short word reads as an open channel). */
+.slot {
+  display: inline-grid;
+  justify-items: start;
+  background: linear-gradient(var(--line-strong), var(--line-strong)) left bottom / 100% 1px no-repeat;
+}
+.slotWord { grid-area: 1 / 1; opacity: 0; white-space: nowrap; }
+.slotWord[data-on] { opacity: 1; }
+
+.sub { margin-top: var(--s-4); max-inline-size: 44ch; }
+.cta { margin-top: var(--s-6); }
+
+/* ---------------------------------------------------------------- phones: graph above, copy below */
+@media (max-width: 767px) {
+  .posterDesktop { display: none; }
+  .posterPhone { display: block; }
+  .glow { top: -20%; right: -40%; width: 120%; height: 70%; }
+  .field {
+    -webkit-mask-image: linear-gradient(to bottom, #000 30%, rgb(0 0 0 / 0.3) 48%);
+    mask-image: linear-gradient(to bottom, #000 30%, rgb(0 0 0 / 0.3) 48%);
+  }
+  .copy { padding-block: var(--s-10) var(--s-7); }
+  .name { margin-bottom: var(--s-4); }
+  .lead { max-inline-size: 24ch; }
+  .cta { margin-top: var(--s-5); }
+}
+/* At ≤ 323px the full sentence wraps to 4 lines and the live line to 3 (a 26px gap during the pass); 14ch gives the
+   live line the same 4 (measured, p7-f3 report). A font mismatch can only leave a gap here, never an overlap. */
+@media (max-width: 323px) {
+  .leadLive { max-inline-size: 14ch; }
+}

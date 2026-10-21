@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CtaBand } from "@/components/sections/cta-band";
+import { CaseCta } from "@/components/case-study/case-cta";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
-import { Sparkle } from "@/components/ui/sparkle";
 import { site } from "@/content/site";
 import { assetExists } from "@/lib/assets";
 import { getCase } from "@/lib/cases";
@@ -33,25 +32,25 @@ export function generateMetadata(): Metadata {
   };
 }
 
-/** Spec §7.5 demo shell: sticky synthetic-data banner, forest header, framed iframe (or the §6.16 placeholder). */
+/** Demo shell: sticky synthetic-data banner, header, framed iframe (or the §6.16 placeholder). */
 export default function JacobsPlatformDemoPage() {
   const { study, project } = demoContent();
   const available = assetExists(DEMO_SRC);
 
   return <>
-    <aside aria-label="Data notice" className={styles.banner} data-surface="light">
+    <aside aria-label="Data notice" className={styles.banner}>
       <div className={`container ${styles.bannerInner}`}>
-        <Sparkle className={styles.bannerSparkle} size={16} />
-        <p className="t-mono-label">Synthetic data. Structure identical to production.</p>
+        <span aria-hidden="true" className={styles.bannerDot} />
+        <p className="t-label">Synthetic data. Structure identical to production.</p>
       </div>
     </aside>
-    <section aria-labelledby="demo-title" className={`band-forest ${styles.header}`} data-surface="dark">
+    <section aria-labelledby="demo-title" className={styles.header}>
       <div className="container">
-        <Link className={`t-mono-label ${styles.back}`} href={`/work/${SLUG}`} prefetch={false}>
+        <Link className={`t-label ${styles.back}`} href={`/work/${SLUG}`} prefetch={false}>
           <Icon className={styles.backIcon} name="arrow-left" />
           <span>Case study</span>
         </Link>
-        <h1 className={`t-h1 ${styles.title}`} id="demo-title">{study.title}</h1>
+        <h1 className={`t-h2 ${styles.title}`} id="demo-title">{study.title}</h1>
         <p className={`t-lead ${styles.lead}`}>{project.oneLine}</p>
         {available && <Button className={styles.fullScreen} href={DEMO_SRC} size="md" target="_blank" variant="secondary">
           <Icon className="button-icon" name="external" />
@@ -59,20 +58,20 @@ export default function JacobsPlatformDemoPage() {
         </Button>}
       </div>
     </section>
-    <section aria-label="Interactive demo" className={styles.frameBand} data-surface="light">
+    <section aria-label="Interactive demo" className={styles.frameBand}>
       <div className="container">
-        <p className={`t-mono-label ${styles.mobileNote}`}>Best viewed on desktop.</p>
+        <p className={`t-label ${styles.mobileNote}`}>Best viewed on desktop.</p>
         {available
           ? <div className={styles.frame}>
               <iframe className={styles.iframe} loading="lazy" sandbox="allow-scripts" src={DEMO_SRC}
                 title={`${study.title}, synthetic data`} />
             </div>
           : <div aria-label={`Placeholder for ${DEMO_SRC.slice(1)}`} className={`${styles.frame} ${styles.placeholder}`} role="img">
-              <span className="t-mono-ph">{DEMO_SRC.slice(1)}</span>
+              <span className="t-label">{DEMO_SRC.slice(1)}</span>
             </div>}
-        <p className={`t-mono-label ${styles.caption}`}>{study.demoNote}</p>
+        <p className={`t-label ${styles.caption}`}>{study.demoNote}</p>
       </div>
     </section>
-    <CtaBand />
+    <CaseCta />
   </>;
 }

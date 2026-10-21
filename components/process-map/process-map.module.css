@@ -1,0 +1,240 @@
+/*
+ * Act 3, the process map (SCORE.md §2). Two faces of one DOM:
+ *   static plate  server HTML: no JS, reduced motion, before hydration (§2.4). Two columns ≥ 768, stacked below.
+ *   live stage    [data-stage="live"] on the sticky stage, set by the ProcessCollapse island (§2.2, §2.3). The same
+ *                 <li> nodes become absolutely placed boxes the driver moves with transform and opacity only.
+ */
+
+/* Pinned span per breakpoint (globals.css turns --span into the act's height, under html.motion only). */
+.act { --span: 4.6; }
+@media (max-width: 1023px) { .act { --span: 4.4; } }
+@media (max-width: 767px) { .act { --span: 4; } }
+
+/* ---------------------------------------------------------------- static plate */
+
+.stage { padding-block: var(--section-pad) 0; }
+.copy { display: grid; gap: var(--s-5); margin-block-end: var(--s-8); }
+.heading { max-inline-size: 16ch; }
+/* "Captions show as one paragraph above the plate, in order." Four <p>s, read as one. */
+.captions { max-inline-size: var(--measure); }
+.stage:not([data-stage="live"]) .caption {
+  display: inline;
+  font-size: clamp(1.0625rem, 0.9874rem + 0.3204vw, 1.25rem);
+  line-height: 1.6;
+}
+.stage:not([data-stage="live"]) .caption + .caption::before { content: " "; }
+/* The plate can show while the stage is still sticky (the driver blocked a map too small to draw, or the island has not
+   loaded), and then the act runtime writes cue opacity and rise inline. The plate reads the four captions as one
+   paragraph, so it overrides them (inline styles need !important). */
+.stage:not([data-stage="live"]) .caption { opacity: 1 !important; transform: none !important; pointer-events: auto !important; }
+
+.map { display: grid; gap: var(--s-6); margin: 0; }
+.colHeading { margin-block-end: var(--s-4); }
+.steps { display: grid; gap: var(--s-2); margin: 0; padding: 0; list-style: none; counter-reset: pm-step; }
+.steps > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  align-items: baseline;
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-panel);
+  background: var(--surface);
+  counter-increment: pm-step;
+}
+/* The sequence is information here, so the plate keeps its numbers (taste.md). */
+.steps > li::before {
+  grid-row: 1 / span 2;
+  color: var(--ink-faint);
+  content: counter(pm-step, decimal-leading-zero);
+  font-family: var(--font-data);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.label, .stageLabel, .tool, .detail { grid-column: 2; }
+.tool { display: block; color: var(--ink-soft); }
+.again { margin-block-start: var(--s-3); color: var(--ink-soft); }
+.stageNode::before { color: var(--accent); }
+.stageLabel { font-weight: 600; }
+.detail { display: block; margin-block-start: var(--s-1); color: var(--ink-soft); }
+.count { font-variant-numeric: tabular-nums; color: var(--accent); }
+.count > [data-pm-count] { display: inline-block; text-align: end; }
+.arrow { justify-self: center; width: 48px; height: 24px; color: var(--accent); fill: none; stroke: currentColor; stroke-width: 2; transform: rotate(90deg); }
+.kept { padding-block-start: var(--s-5); border-block-start: 1px solid var(--line); }
+.keptHeading { margin-block-end: var(--s-4); }
+.keptList { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+.keptItem { padding: var(--s-2) var(--s-4); border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--surface); }
+.caseLink { padding-block: var(--s-6) 0; }
+
+@media (min-width: 768px) {
+  .map {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-areas: "before arrow after" "kept kept kept";
+    column-gap: var(--s-6);
+    align-items: start;
+  }
+  .before { grid-area: before; }
+  .after { grid-area: after; }
+  .arrow { grid-area: arrow; align-self: center; transform: none; }
+  .kept { grid-area: kept; }
+}
+
+/* Decoration that exists only on the live stage. */
+.glow, .wires { display: none; }
+
+/* ---------------------------------------------------------------- live stage
+   [data-stage="live"] is the pin gate for this module: the driver sets it only while the stage is position: sticky
+   (globals.css decides when that is) and the map fits, and removes it otherwise, so below the gate the plate shows. */
+
+.stage[data-stage="live"] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  row-gap: var(--s-4);
+  box-sizing: border-box;
+  padding-block: clamp(var(--s-3), 4svh, var(--s-8));
+}
+.stage[data-stage="live"] .copy { gap: var(--s-3); margin: 0; }
+.stage[data-stage="live"] .captions { display: grid; }
+/* The four captions share one cell and crossfade (the act runtime drives their opacity from data-sc-cue). */
+.stage[data-stage="live"] .caption { grid-area: 1 / 1; }
+
+.stage[data-stage="live"] .map { position: relative; display: block; min-height: 0; height: 100%; }
+.stage[data-stage="live"] .before,
+.stage[data-stage="live"] .after,
+.stage[data-stage="live"] .kept { padding: 0; border: 0; }
+.stage[data-stage="live"] .steps,
+.stage[data-stage="live"] .keptList { display: block; }
+.stage[data-stage="live"] .arrow { display: none; }
+
+/* Plate-only text stays for screen readers (same DOM, same reading order in both modes). */
+.stage[data-stage="live"] .colHeading,
+.stage[data-stage="live"] .again,
+.stage[data-stage="live"] .detail,
+.stage[data-stage="live"] [data-pm-dup] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Every moving box: placed at the map origin, positioned by transform from its top-left corner. */
+.stage[data-stage="live"] .node,
+.stage[data-stage="live"] .stageNode,
+.stage[data-stage="live"] .keptHeading {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  margin: 0;
+  transform-origin: 0 0;
+}
+/* Promote the moving boxes only while the act is in its pinned travel (the driver sets data-pm-inside). */
+.map[data-pm-inside] .node,
+.map[data-pm-inside] .stageNode,
+.map[data-pm-inside] .keptHeading { will-change: transform, opacity; }
+.stage[data-stage="live"] .steps > li::before { content: none; }
+
+.stage[data-stage="live"] .node {
+  --pm-fill: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: var(--s-2) var(--s-3);
+  border: 0;
+  background: none;
+}
+/* The node's body: its opacity carries the dim / lit / repeat states, so the text keeps full contrast. */
+.stage[data-stage="live"] .node::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-panel);
+  background: var(--surface);
+  box-shadow: var(--e1);
+  content: "";
+  opacity: var(--pm-fill);
+}
+.stage[data-stage="live"] .node .label { line-height: 1.3; }
+.stage[data-stage="live"] .node .tool { line-height: 1.3; }
+.stage[data-stage="live"] .node .label,
+.stage[data-stage="live"] .node .tool { transition: color var(--dur-hover) ease; }
+.stage[data-stage="live"] .node[data-lit="false"] .label,
+.stage[data-stage="live"] .node[data-lit="false"] .tool { color: var(--ink-faint); }
+
+.stage[data-stage="live"] .stageNode {
+  display: flex;
+  align-items: center;
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-panel);
+  background: var(--surface);
+  box-shadow: var(--e2);
+  transition: border-color var(--dur-hover) ease;
+}
+.stage[data-stage="live"] .stageLabel { line-height: 1.3; }
+/* The signal has reached this stage. */
+.stage[data-stage="live"] .stageNode[data-hit="true"] { border-color: var(--accent); }
+
+.stage[data-stage="live"] .keptHeading {
+  color: var(--ink-soft);
+  font-family: var(--font-data);
+  font-size: clamp(0.7813rem, 0.7592rem + 0.0939vw, 0.8438rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.stage[data-stage="live"] .glow {
+  position: absolute;
+  inset-inline: -12%;
+  display: block;
+  background: radial-gradient(closest-side, var(--glow), transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+.stage[data-stage="live"] .wires {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.arcs path { fill: none; stroke: var(--line-strong); stroke-dasharray: 5 5; stroke-width: 1.5; }
+.arrowHead { fill: var(--line-strong); }
+.cycleLabel { fill: var(--ink-faint); font-family: var(--font-data); font-size: 12.5px; letter-spacing: 0.03em; }
+.line { fill: none; stroke: var(--accent); stroke-dasharray: 1 1; stroke-dashoffset: 1; stroke-width: 2; }
+.marker { fill: var(--ink); opacity: 0; }
+.pulse { fill: var(--accent); opacity: 0; }
+
+/* Desktop: copy column left (32%), map right (68%). */
+@media (min-width: 1024px) {
+  .stage[data-stage="live"] {
+    grid-template-columns: minmax(0, 32fr) minmax(0, 68fr);
+    grid-template-rows: minmax(0, 1fr);
+    column-gap: var(--s-7);
+    align-items: center;
+  }
+  .stage[data-stage="live"] .map { align-self: stretch; }
+}
+
+/* Phone column: compact copy (top), rows full width (bottom). */
+@media (max-width: 767px) {
+  .stage[data-stage="live"] .heading { font-size: clamp(1.75rem, 1rem + 4vw, 2.125rem); max-inline-size: none; }
+  .stage[data-stage="live"] .caption { font-size: clamp(0.875rem, 0.5rem + 1.6vw, 1rem); line-height: 1.5; }
+  .stage[data-stage="live"] .node { min-height: 44px; padding: 6px var(--s-3); gap: 0; }
+  .stage[data-stage="live"] .stageNode { padding: 6px var(--s-3); }
+  .map[data-pm-dense] .node .tool { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage[data-stage="live"] .node .label,
+  .stage[data-stage="live"] .node .tool,
+  .stage[data-stage="live"] .stageNode { transition: none; }
+}

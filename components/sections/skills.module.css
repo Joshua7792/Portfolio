@@ -1,0 +1,9 @@
+.heading { max-inline-size: 28ch; }
+
+.groups { margin: var(--s-6) 0 0; border-bottom: 1px solid var(--line); }
+.group { display: grid; gap: var(--s-3); padding-block: var(--s-4); border-top: 1px solid var(--line); }
+@media (min-width: 768px) { .group { grid-template-columns: 13rem minmax(0, 1fr); column-gap: var(--s-6); align-items: baseline; } }
+
+.items { margin: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+.chips :global(.chip) { height: auto; padding-block: var(--s-1); }

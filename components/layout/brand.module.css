@@ -1,0 +1,6 @@
+.brand { display: inline-flex; min-height: 44px; align-items: center; gap: var(--s-2); color: var(--ink); text-decoration: none; }
+.node { width: 9px; height: 9px; flex: none; border-radius: 50%; background: var(--accent); }
+.wire { width: 14px; height: 1px; flex: none; background: var(--line-strong); }
+.name { font-family: var(--font-heading); font-size: 1.375rem; font-weight: 650; font-stretch: 90%; font-variation-settings: "opsz" 48; letter-spacing: -0.01em; line-height: 1; white-space: nowrap; }
+.small .name { font-size: 1.125rem; }
+.small .wire { width: 10px; }

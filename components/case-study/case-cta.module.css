@@ -1,0 +1,16 @@
+.section {
+  border-top: 1px solid var(--line);
+  background: radial-gradient(70% 120% at 0% 100%, var(--glow), transparent 70%);
+  padding-block: var(--s-9);
+}
+
+.inner { display: grid; gap: var(--s-6); align-items: center; }
+.copy { display: grid; gap: var(--s-4); max-width: var(--measure); }
+.heading { color: var(--ink); }
+.body { color: var(--ink-soft); }
+.button { justify-self: start; }
+
+@media (min-width: 1024px) {
+  .section { padding-block: var(--s-10); }
+  .inner { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-8); }
+}

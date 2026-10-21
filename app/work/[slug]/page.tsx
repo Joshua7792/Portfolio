@@ -9,7 +9,7 @@ import { coverAsset, evidenceItems } from "@/components/case-study/case-assets";
 import { EvidenceGallery } from "@/components/case-study/evidence-gallery";
 import { MetaRow } from "@/components/case-study/meta-row";
 import { Results } from "@/components/case-study/results";
-import { CtaBand } from "@/components/sections/cta-band";
+import { CaseCta } from "@/components/case-study/case-cta";
 import { site } from "@/content/site";
 import { getCase } from "@/lib/cases";
 import styles from "./page.module.css";
@@ -71,6 +71,6 @@ export default async function WorkPage({ params }: WorkPageProps) {
     <Results study={study} />
     <CaseSection heading="What I'd do next" id="next" intro={<p className="t-body">{study.next}</p>} />
     <CasePagination next={next} previous={previous} />
-    <CtaBand />
+    <CaseCta />
   </>;
 }

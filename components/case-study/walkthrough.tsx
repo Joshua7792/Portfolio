@@ -17,7 +17,7 @@ export function Walkthrough({ gif, poster, sizes, className = "" }: WalkthroughP
   return (
     <div className={`${styles.wrap} ${className}`.trim()}>
       <CaseMedia alt="" available sizes={sizes} src={playing ? gif : poster} unoptimized />
-      <button className={`button button-primary t-btn-sm ${styles.toggle}`} onClick={() => setPlaying((value) => !value)} type="button">
+      <button className={`button button-primary ${styles.toggle}`} onClick={() => setPlaying((value) => !value)} type="button">
         {playing ? "Pause walkthrough" : "Play walkthrough"}
       </button>
     </div>

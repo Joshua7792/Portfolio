@@ -1,0 +1,46 @@
+.trigger, .close {
+  display: grid; width: 44px; height: 44px; flex: none; place-items: center; margin-inline-end: calc(var(--s-3) * -1);
+  border: 0; border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer;
+  transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-hover) ease;
+}
+.close { margin-inline-end: calc(var(--s-3) * -0.8); }
+.trigger:active, .close:active { transform: scale(0.95); }
+@media (hover: hover) and (pointer: fine) { .trigger:hover, .close:hover { background: var(--raised); } }
+.bars { display: grid; gap: 6px; }
+.bars span { width: 20px; height: 2px; background: currentColor; }
+@media (min-width: 1024px) { .trigger { display: none; } }
+
+/* Full-height sheet. Entry is a transition from @starting-style so a close during the open retargets from where it
+   is (a keyframe would restart). Exit is faster than entry: slow where the system is showing, quick where it responds. */
+.panel {
+  position: fixed; z-index: var(--z-menu); inset: 0; overflow-y: auto; overscroll-behavior: contain;
+  display: flex; flex-direction: column; background: var(--canvas); color: var(--ink);
+  padding-bottom: calc(var(--s-6) + env(safe-area-inset-bottom));
+  opacity: 1; transform: none;
+  transition: opacity var(--menu-open, 240ms) var(--ease-out), transform var(--menu-open, 240ms) var(--ease-out);
+}
+@starting-style { .panel { opacity: 0; transform: translateY(-8px); } }
+.panel.closing { opacity: 0; transform: translateY(-8px); transition-duration: var(--menu-close, 160ms); }
+
+.head { display: flex; height: var(--strip-h); flex: none; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+.links { display: flex; flex-direction: column; padding-top: var(--s-4); }
+.item {
+  display: flex; min-height: 64px; align-items: baseline; gap: var(--s-4); border-bottom: 1px solid var(--line); padding-block: var(--s-4);
+  color: var(--ink-soft); text-decoration: none;
+  font-family: var(--font-heading); font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem); font-weight: 650; font-stretch: 90%;
+  font-variation-settings: "opsz" 48; line-height: 1.05; letter-spacing: -0.015em;
+  opacity: 1; transform: none;
+  transition: opacity var(--menu-item, 240ms) var(--ease-out) var(--menu-item-delay, 0ms), transform var(--menu-item, 240ms) var(--ease-out) var(--menu-item-delay, 0ms), color var(--dur-hover) ease;
+}
+.item[aria-current="step"] { color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .item:hover { color: var(--ink); } }
+.ctaRow { margin-top: var(--s-6); transition: opacity var(--menu-item, 240ms) var(--ease-out) var(--menu-item-delay, 0ms), transform var(--menu-item, 240ms) var(--ease-out) var(--menu-item-delay, 0ms); }
+.cta { width: 100%; }
+@starting-style { .item, .ctaRow { opacity: 0; transform: translateY(8px); } }
+.closing .item, .closing .ctaRow { opacity: 0; transition-delay: 0ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .panel, .panel.closing { transform: none; }
+  .item, .ctaRow { transform: none; transition-delay: 0ms; }
+  @starting-style { .item, .ctaRow { transform: none; } }
+}
