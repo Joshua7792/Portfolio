@@ -67,7 +67,7 @@ export function TechStackBoard({ groups, tiles, rows, allLabel, groupsLabel }: B
                 ) : (
                   <span aria-hidden="true" className={`${styles.icon} ${styles.monogram}`}>{tile.icon.monogram}</span>
                 )}
-                <span className={`t-label ${styles.name}`}>{tile.name}</span>
+                <span className={styles.name}>{tile.name}</span>
               </li>
               {lastOfRow.has(index) && index < tiles.length - 1 ? <li aria-hidden="true" className={styles.rowBreak} /> : null}
             </Fragment>

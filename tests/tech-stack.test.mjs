@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { pyramidRows, toRows } from "../components/sections/tech-stack-rows.ts";
+import { pyramidRows, shallowRows, toRows } from "../components/sections/tech-stack-rows.ts";
 import { techStack, techStackSchema } from "../content/tech-stack.ts";
 
 const sum = (rows) => rows.reduce((a, b) => a + b, 0);
@@ -29,6 +29,17 @@ test("pyramid rows: maxPerRow adds rows until the widest row fits; bad input thr
   assert.deepEqual(pyramidRows(3, 1), [1, 1, 1]);
   assert.throws(() => pyramidRows(-1));
   assert.throws(() => pyramidRows(2.5));
+});
+
+test("shallow rows: sum equals the count, each row at least two shorter, never a lone last tile", () => {
+  assert.deepEqual(shallowRows(32, 4), [11, 9, 7, 5]);
+  assert.deepEqual(shallowRows(31, 4), [11, 9, 7, 4]);
+  for (let n = 24; n <= 32; n += 1) {
+    const rows = shallowRows(n, 4);
+    assert.equal(sum(rows), n, `n=${n}`);
+    assert.ok(rows.every((size, i) => i === 0 || rows[i - 1] - size >= 2) && rows.at(-1) > 1, `n=${n} ${rows}`);
+  }
+  assert.deepEqual(shallowRows(7, 4), pyramidRows(7), "too few tiles: the default pyramid");
 });
 
 test("toRows keeps item order and matches the row sizes", () => {

@@ -1,27 +1,18 @@
-.tile {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-4);
-  color: var(--ink);
-}
+/* A number and what it counts, on one hairline. No box: the figure itself is the mark. */
+.tile { display: grid; align-content: start; gap: var(--s-3); padding-top: var(--s-4); border-top: 1px solid var(--line-strong); color: var(--ink); }
 
 .value {
   margin: 0;
-  font-family: var(--font-data);
-  font-size: clamp(2rem, 1.6rem + 1.4vw, 3rem);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  font-family: var(--font-heading);
+  font-size: clamp(3rem, 2.2rem + 2.8vw, 5rem);
+  font-weight: 650;
+  font-stretch: 85%;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
 
-.long { font-size: clamp(1.5rem, 1.25rem + 1vw, 2.25rem); }
+.long { font-size: clamp(2.25rem, 1.7rem + 1.9vw, 3.5rem); line-height: 1.1; }
 
-.label {
-  margin: 0;
-  color: var(--ink-soft);
-}
-
-@media (min-width: 1024px) {
-  .tile { min-height: 208px; padding: var(--s-6); }
-}
+.label { max-inline-size: 34ch; margin: 0; color: var(--ink-soft); }

@@ -1,6 +1,7 @@
 import { Port } from "@/components/ui/port";
 import { Reveal } from "@/components/ui/reveal";
 import type { StageId, WorkContent } from "@/content/schema";
+import { cardMedia } from "@/lib/card-media";
 import { ProjectCard } from "./project-card";
 import styles from "./work-rail.module.css";
 import { RailScroller } from "./work-rail.region";
@@ -23,16 +24,19 @@ export function WorkRail({ content }: WorkRailProps) {
         <p className="t-body text-soft">{content.railIntro}</p>
       </Reveal>
       <div className={styles.rails}>
-        {content.rails.map((rail) => {
+        {content.rails.map((rail, index) => {
+          // The first rail (professional systems) leads at the largest size, and so does a pair, which then fills the row.
+          // Any other rail with pictures is wide; a text rail is compact.
+          const size = index === 0 || rail.cards.length === 2 ? "lead" : rail.cards.some((card) => cardMedia(card.slug)) ? "wide" : "compact";
           const headingId = `${rail.id}-heading`;
           return (
-            <RailScroller headingId={headingId} key={rail.id} label={rail.heading} trackId={`${rail.id}-track`}
+            <RailScroller size={size} headingId={headingId} key={rail.id} label={rail.heading} trackId={`${rail.id}-track`}
               header={<>
                 <h3 className={`t-h3 ${styles.railHeading}`} id={headingId}>{rail.heading}</h3>
                 <p className={`t-small ${styles.railIntro}`}>{rail.intro}</p>
               </>}>
               {rail.cards.map((card) => (
-                <li className={styles.slot} key={card.slug}>
+                <li className={styles.slot} data-links={card.actions.length > 2 ? "many" : undefined} key={card.slug}>
                   <ProjectCard card={card} />
                 </li>
               ))}

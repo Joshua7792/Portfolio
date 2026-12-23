@@ -59,11 +59,13 @@ export function Hero({ content, resumeHref }: HeroProps) {
             </Fragment>
           ))}
         </h1>
-        <RotatingLead after={content.lead.after} before={content.lead.before} className={`t-lead measure ${styles.lead}`}
-          full={content.lead.full} words={content.lead.words} />
-        <p className={`t-body text-soft ${styles.sub}`}>{content.sub}</p>
-        <div className={styles.cta}>
-          <Button download href={resumeHref} size="lg">{content.ctaLabel}<DownloadIcon /></Button>
+        <div className={styles.deck}>
+          <RotatingLead after={content.lead.after} before={content.lead.before} className={`t-lead measure ${styles.lead}`}
+            full={content.lead.full} words={content.lead.words} />
+          <p className={`t-body text-soft ${styles.sub}`}>{content.sub}</p>
+          <div className={styles.cta}>
+            <Button download href={resumeHref} size="lg">{content.ctaLabel}<DownloadIcon /></Button>
+          </div>
         </div>
       </div>
     </section>

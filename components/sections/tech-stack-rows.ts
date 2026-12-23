@@ -27,6 +27,18 @@ function distribute(count: number, rows: number): number[] {
   return sizes.sort((a, b) => b - a);
 }
 
+/**
+ * A shallow inverted pyramid with a fixed row count: each row is two tiles shorter than the one above, so every row
+ * stays centred on the same column rhythm and the last row is never a lone tile (32 tiles in 4 rows: 11, 9, 7, 5).
+ * Tiles that do not divide evenly go to the widest rows. Too few tiles for that shape: the default pyramid.
+ */
+export function shallowRows(count: number, rows: number): number[] {
+  const rest = count - rows * (rows - 1);
+  if (rest < rows) return pyramidRows(count);
+  const last = Math.floor(rest / rows);
+  return Array.from({ length: rows }, (_, index) => last + 2 * (rows - 1 - index) + (index < rest % rows ? 1 : 0));
+}
+
 /** Splits `items` into the rows `pyramidRows` computes. */
 export function toRows<T>(items: readonly T[], maxPerRow = Number.POSITIVE_INFINITY): T[][] {
   let start = 0;

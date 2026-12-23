@@ -24,12 +24,12 @@
   background: radial-gradient(closest-side, var(--glow), transparent);
 }
 
-/* Graph density under the copy (bottom-left) drops to 30%, so text never sits on a bright node. */
+/* The copy spans the lower half, so the graph fades to 12% from the name down and text never sits on a bright node. */
 .field {
   position: absolute;
   inset: 0;
-  -webkit-mask-image: radial-gradient(ellipse 78% 74% at 0% 100%, rgb(0 0 0 / 0.3) 58%, #000 96%);
-  mask-image: radial-gradient(ellipse 78% 74% at 0% 100%, rgb(0 0 0 / 0.3) 58%, #000 96%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 46%, rgb(0 0 0 / 0.12) 74%);
+  mask-image: linear-gradient(to bottom, #000 46%, rgb(0 0 0 / 0.12) 74%);
 }
 .posters, .poster, .canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .posters[data-hidden="true"] { visibility: hidden; }
@@ -50,9 +50,11 @@
 .hub { stroke: var(--accent); }
 
 /* ---------------------------------------------------------------- copy: four text elements, lead anchor bottom-left */
-.copy { position: relative; z-index: 1; padding-block: var(--s-9) clamp(3rem, 1.6rem + 5vw, 6rem); }
+.copy { position: relative; z-index: 1; padding-block: var(--s-9) clamp(2.5rem, 1.6rem + 2.6vw, 4rem); container-type: inline-size; }
 
-.name { margin-bottom: var(--s-5); }
+/* The nameplate: one line that fills the column at every width. The name is about 5.1em wide in the display instance,
+   so 19.6cqi (of the copy column) spans it with room for the side bearings; short windows cap it by height instead. */
+.name { margin-bottom: var(--s-5); font-size: clamp(2.75rem, 19.6cqi, max(5rem, 34svh)); line-height: 0.86; white-space: nowrap; }
 .word { display: inline-block; white-space: nowrap; }
 .char { display: inline-block; }
 
@@ -92,6 +94,14 @@
 
 .sub { margin-top: var(--s-4); max-inline-size: 44ch; }
 .cta { margin-top: var(--s-6); }
+
+/* Wide: the name is the plate; what he does sits under its left edge, the next step under its right half. */
+@media (min-width: 1024px) {
+  .deck { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto 1fr; column-gap: var(--s-8); margin-top: var(--s-6); }
+  .deck > .lead { grid-row: 1 / span 2; }
+  .deck > .sub { margin-top: 0; padding-top: 0.35em; }
+  .deck > .cta { margin-top: var(--s-5); }
+}
 
 /* ---------------------------------------------------------------- phones: graph above, copy below */
 @media (max-width: 767px) {

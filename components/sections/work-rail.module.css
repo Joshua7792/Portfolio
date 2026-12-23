@@ -8,7 +8,7 @@
 .intro { display: grid; gap: var(--s-5); }
 .intro > * { max-inline-size: 46rem; }
 
-.rails { display: grid; gap: var(--s-9); margin-block-start: var(--s-8); }
+.rails { display: grid; gap: clamp(4rem, 3rem + 3vw, 6rem); margin-block-start: var(--s-8); }
 
 .rail { display: grid; gap: var(--s-5); }
 
@@ -42,14 +42,16 @@
 }
 .track::-webkit-scrollbar { display: none; }
 
-/* Cards keep their own height: one tall card (four repos) would otherwise stretch a whole rail into empty boxes. */
-.track { align-items: flex-start; }
-.slot { display: flex; flex: none; inline-size: min(21rem, 82vw); scroll-snap-align: start; }
+/* Cards with pictures share one height per rail (the actions sit on a common base line). Compact text cards keep their
+   own: one tall card (four repos) would otherwise stretch the whole rail into empty boxes. */
+.rail[data-size="compact"] .track { align-items: flex-start; }
+.slot { display: flex; flex: none; inline-size: min(var(--card, 20rem), 84vw); scroll-snap-align: start; }
+.rail[data-size="wide"] { --card: 27rem; }
+/* A text card with three or four repos goes wide instead of tall: its links sit in two columns (project-card.module.css). */
+.slot[data-links="many"] { --card: 32rem; }
+.rail[data-size="lead"] .slot { --card: 35rem; }
 .slot > * { flex: 1; }
 
 .progress { position: relative; height: 2px; overflow: hidden; border-radius: var(--r-pill); background: var(--line); }
 .thumb { position: absolute; inset-block: 0; left: 0; width: 33%; border-radius: inherit; background: var(--accent); }
 
-@media (min-width: 1024px) {
-  .slot { inline-size: 22rem; }
-}

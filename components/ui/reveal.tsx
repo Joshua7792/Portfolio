@@ -30,7 +30,7 @@ export function Reveal({ children, className = "", index = 0 }: RevealProps) {
         setVisible(true);
         observer.disconnect();
       }
-    }, { threshold: 0.15, rootMargin: "0px 0px -10% 0px" });
+    }, { threshold: 0.05, rootMargin: "0px 0px -10% 0px" });
     observer.observe(target);
     return () => observer.disconnect();
   }, []);
