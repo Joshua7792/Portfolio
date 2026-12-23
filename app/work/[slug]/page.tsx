@@ -54,12 +54,13 @@ export default async function WorkPage({ params }: WorkPageProps) {
   const cover = coverAsset(slug);
 
   return <>
-    <CaseHeader lead={study.oneLine} study={study} />
-    <MetaRow study={study} />
-    <div className={`container ${styles.cover}`}>
+    <CaseHeader lead={study.oneLine} study={study} media={
       <CaseMedia alt={study.coverAlt} available={cover.available} preload
-        sizes="(min-width: 1440px) 1312px, (min-width: 1024px) calc(100vw - 128px), calc(100vw - 40px)" src={cover.src} />
-    </div>
+        sizes="(min-width: 1296px) 663px, (min-width: 1024px) 53vw, calc(100vw - 32px)" src={cover.src} />
+    } />
+    <MetaRow study={study} />
+    {/* The numbers come before the story: a recruiter who stops here still leaves with the outcome. */}
+    <Results study={study} />
     <CaseSection heading="Problem" id="problem" intro={<p className="t-body">{study.problem}</p>} />
     <CaseSection heading="What I built" id="built" intro={
       <ul className={`t-body ${styles.list}`}>
@@ -68,7 +69,6 @@ export default async function WorkPage({ params }: WorkPageProps) {
     } />
     <Architecture study={study} />
     <EvidenceGallery clip={walkthroughClip(study)} items={evidenceItems(study)} />
-    <Results study={study} />
     <CaseSection heading="What I'd do next" id="next" intro={<p className="t-body">{study.next}</p>} />
     <CasePagination next={next} previous={previous} />
     <CaseCta />

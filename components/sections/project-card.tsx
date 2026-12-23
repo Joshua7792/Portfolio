@@ -4,9 +4,14 @@ import { NewTabHint } from "@/components/ui/new-tab-hint";
 import { StatusBadge } from "@/components/ui/status-badge";
 import type { Card, CardAction } from "@/content/schema";
 import repoStats from "@/content/repo-stats.json";
-import { assetExists } from "@/lib/assets";
+import { CaseMedia } from "@/components/case-study/case-media";
+import { cardMedia } from "@/lib/card-media";
+import { assetExists, requireAsset } from "@/lib/assets";
 import { cardRepos, languageShares, visibleActions } from "@/lib/rails";
+import { cssVars } from "@/lib/css-vars";
 import styles from "./project-card.module.css";
+
+const PICTURE_SIZES = "(min-width: 700px) 560px, 84vw";
 
 /** Interface labels per action kind (exempt from sourcing, build-log R-6 ruling 5). */
 const LABEL: Record<Exclude<CardAction["kind"], "private">, string> = { open: "Open project", demo: "Run demo", code: "View code" };
@@ -38,8 +43,13 @@ export function ProjectCard({ card }: { card: Card }) {
   const headingId = `card-${card.slug}`;
   const languages = languageShares(repoStats.repos, cardRepos(card.actions));
   const actions = visibleActions(card.actions, assetExists);
+  const media = cardMedia(card.slug);
   return (
     <article aria-labelledby={headingId} className={styles.card}>
+      {/* Decorative here: the card's text says the same, and the case page shows the picture with its description. */}
+      {media && <div aria-hidden="true" className={styles.media} style={cssVars({ "--focus": media.focus, "--zoom": String(media.zoom) })}>
+        <CaseMedia alt="" available={requireAsset(media.src)} className={styles.picture} sizes={PICTURE_SIZES} src={media.src} />
+      </div>}
       {card.status && <div className={styles.status}><StatusBadge status={card.status} /></div>}
       <h4 className={styles.name} id={headingId}>{card.name}</h4>
       <p className={`t-small ${styles.summary}`}>{card.summary}</p>
@@ -57,7 +67,7 @@ export function ProjectCard({ card }: { card: Card }) {
       {card.stats.length > 0 && <dl className={styles.stats}>
         {card.stats.map((stat) => (
           <div className={styles.stat} key={stat.label}>
-            <dt className="t-label">{stat.label}</dt>
+            <dt className="t-small">{stat.label}</dt>
             <dd className={styles.value}>{stat.value}</dd>
           </div>
         ))}

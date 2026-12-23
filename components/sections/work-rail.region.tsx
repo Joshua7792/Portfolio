@@ -10,6 +10,8 @@ type RailScrollerProps = {
   headingId: string;
   label: string;
   trackId: string;
+  /** Card width step for this rail (work-rail.module.css). */
+  size: "lead" | "wide" | "compact";
   /** The cards, each an <li>. */
   children: ReactNode;
 };
@@ -25,7 +27,7 @@ const EDGE = 1;
  * keep their space, so nothing shifts. The thumb moves by transform only. data-lenis-prevent-horizontal hands sideways gestures
  * to the browser while Lenis keeps smoothing vertical wheel over the rail.
  */
-export function RailScroller({ header, headingId, label, trackId, children }: RailScrollerProps) {
+export function RailScroller({ header, headingId, label, trackId, size, children }: RailScrollerProps) {
   const track = useRef<HTMLUListElement>(null);
   const bar = useRef<HTMLDivElement>(null);
   const thumb = useRef<HTMLSpanElement>(null);
@@ -78,7 +80,7 @@ export function RailScroller({ header, headingId, label, trackId, children }: Ra
 
   const controlsShown = mounted && overflow;
   return (
-    <div aria-labelledby={headingId} className={styles.rail} role="region">
+    <div aria-labelledby={headingId} className={styles.rail} data-size={size} role="region">
       <div className={`container ${styles.head}`}>
         <div className={styles.headText}>{header}</div>
         <div className={styles.controls} data-shown={controlsShown}>

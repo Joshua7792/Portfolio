@@ -1,5 +1,7 @@
-/* One portfolio card (PLAN.md §2.5). Text-first: no cover image, so the rails stay light; the numbers carry the eye. */
+/* One portfolio card (PLAN.md §2.5): a real screen of the work where one exists, then the text, then the numbers. */
 .card {
+  container-type: inline-size;
+  overflow: clip;
   display: flex;
   flex-direction: column;
   gap: var(--s-4);
@@ -11,16 +13,26 @@
   transition: border-color var(--dur-hover) ease, background-color var(--dur-hover) ease;
 }
 
+/* The picture runs edge to edge on top of the card and settles from a slight zoom as it scrolls into view. */
+.media { margin: calc(-1 * var(--s-5)) calc(-1 * var(--s-5)) var(--s-1); overflow: hidden; border-bottom: 1px solid var(--line); background: var(--raised); }
+.picture { border-radius: 0; background: none; }
+.picture::after { border: 0; }
+.picture img { object-position: var(--focus); transform: scale(var(--zoom)); transform-origin: var(--focus); transition: transform 600ms var(--ease-out); }
+@keyframes settle { from { transform: scale(1.12); } to { transform: none; } }
+@supports (animation-timeline: view()) {
+  :global(html.motion) .picture { animation: settle linear both; animation-timeline: view(block); animation-range: entry 0% cover 45%; }
+}
+
 .status { display: flex; }
 
 .name {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 1.3125rem;
+  font-size: clamp(1.375rem, 1.1rem + 2cqi, 1.75rem);
   font-weight: 650;
   font-stretch: 90%;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
@@ -42,15 +54,18 @@
 .bar > span:nth-child(4), .legend > li:nth-child(4) .dot { background: var(--ink-faint); }
 
 /* Stats: value above its label visually; the label (dt) still reads first. */
-.stats { display: grid; gap: var(--s-3); margin: 0; }
-.stat { display: flex; flex-direction: column-reverse; gap: 2px; padding-top: var(--s-3); border-top: 1px solid var(--line); }
-.stat dt { color: var(--ink-soft); }
+.stats { display: grid; gap: var(--s-3) var(--s-5); margin: 0; }
+@container (min-width: 22rem) { .stats { grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); } }
+.stat { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--s-1); padding-top: var(--s-3); border-top: 1px solid var(--line); }
+.stat dt { color: var(--ink-soft); font-size: 0.875rem; line-height: 1.4; }
 .value {
   margin: 0;
   color: var(--ink);
-  font-family: var(--font-data);
-  font-size: 1.375rem;
-  line-height: 1.15;
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 1.3rem + 3cqi, 2.5rem);
+  font-weight: 650;
+  font-stretch: 85%;
+  line-height: 1;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
@@ -58,6 +73,12 @@
 /* Actions: full-width 44px rows pinned to the bottom, one hairline apart. */
 .actions { display: grid; margin: auto 0 0; padding: var(--s-2) 0 0; list-style: none; }
 .actions > li + li { border-top: 1px solid var(--line); }
+/* Three or more links on a wide card: two columns, an odd last one across both. */
+@container (min-width: 26rem) {
+  .actions:has(> :nth-child(3)) { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-5); }
+  .actions:has(> :nth-child(3)) > li:nth-child(2) { border-top: 0; }
+  .actions:has(> :nth-child(3)) > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
 .action {
   display: flex;
   min-height: 44px;
@@ -74,10 +95,12 @@
 
 @media (hover: hover) and (pointer: fine) {
   .card:hover { border-color: var(--line-strong); background: var(--raised); }
+  .card:hover .picture img { transform: scale(calc(var(--zoom) * 1.035)); }
   .action:hover { color: var(--accent-hover); }
   .action:hover .actionIcon { color: var(--accent); transform: translateX(2px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .picture img, .card:hover .picture img { transition: none; transform: scale(var(--zoom)); }
   .action:hover .actionIcon { transform: none; }
 }

@@ -50,7 +50,7 @@
    !important: the global show rule is `:is(:root[data-sc-acts="on"], :root:not([data-sc-acts]):has(...)) .port`,
    specificity (0,4,1), which no plain module selector outranks. */
 .heading :global(.port) { display: none !important; }
-.body { max-inline-size: 44ch; }
+.body { max-inline-size: 44ch; text-wrap: balance; }
 .port { display: flex; justify-content: center; }
 .magnet { display: inline-block; }
 .links { display: flex; align-self: start; justify-content: center; gap: var(--s-6); margin: 0; padding: var(--s-6) 0 0; list-style: none; }

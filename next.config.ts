@@ -25,7 +25,7 @@ const securityHeaders = [
   ...(process.env.NODE_ENV === "production" ? [{ key: "Content-Security-Policy", value: csp }] : []),
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
   // R-4 also proposed Cross-Origin-Opener-Policy: same-origin. Dropped (R-6 ruling): with it, Lighthouse cannot record
   // a page-load trace (NO_NAVSTART, reproduced locally, gone when only that header is stripped), and a static site with
@@ -33,6 +33,8 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // 85 for the project pictures: small terminal text blurs at the default 75.
+  images: { qualities: [75, 85] },
   poweredByHeader: false,
   cacheComponents: true,
   // Lets `next dev` serve its client chunks when opened as 127.0.0.1 (otherwise React never hydrates there).

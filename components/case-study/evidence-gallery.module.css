@@ -20,3 +20,8 @@
   }
   .full { grid-column: 1 / -1; }
 }
+
+/* The link opens the full-size picture; the slow push-in says it can be looked at closer. */
+.open img { transition: transform 600ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .open:hover img { transform: scale(1.02); } }
+@media (prefers-reduced-motion: reduce) { .open img { transition: none; } .open:hover img { transform: none; } }

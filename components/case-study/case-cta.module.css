@@ -5,7 +5,7 @@
 }
 
 .inner { display: grid; gap: var(--s-6); align-items: center; }
-.copy { display: grid; gap: var(--s-4); max-width: var(--measure); }
+.copy { display: grid; gap: var(--s-4); }
 .heading { color: var(--ink); }
 .body { color: var(--ink-soft); }
 .button { justify-self: start; }

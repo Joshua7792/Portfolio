@@ -4,7 +4,7 @@
 .timeline { --node-y: 1rem; margin: var(--s-8) 0 0; padding: 0; list-style: none; }
 
 .item { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: var(--s-4); }
-.date { grid-column: 2; grid-row: 1; padding-top: 0.5rem; }
+.date { grid-column: 2; grid-row: 1; padding-block: 0.5rem var(--s-2); color: var(--ink); }
 .rail { position: relative; grid-column: 1; grid-row: 1 / span 2; }
 .content { grid-column: 2; grid-row: 2; display: grid; gap: var(--s-3); padding-block-end: var(--s-8); }
 .company { margin: 0; color: var(--ink-soft); }

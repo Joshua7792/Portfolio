@@ -3,16 +3,14 @@
 .section {
   position: relative;
   padding-block: var(--section-pad);
-  background:
-    radial-gradient(60rem 28rem at 50% 8%, var(--glow), transparent 70%),
-    radial-gradient(40rem 24rem at 12% 90%, rgb(94 107 119 / 0.12), transparent 70%),
-    var(--canvas);
+  /* No canvas colour here: it would hide the page grain and draw a seam at the section's edges. */
+  background: radial-gradient(closest-side at 50% 50%, rgb(255 107 26 / 0.1), transparent);
 }
 .inner { display: grid; gap: var(--s-7); justify-items: center; text-align: center; }
 .inner h2 { max-inline-size: 18ch; }
 .boardWrap { inline-size: 100%; }
 
-.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-2); margin: 0 0 var(--s-7); }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-2); margin: 0 0 var(--s-6); }
 .chip {
   min-height: 44px; padding-inline: var(--s-4);
   border: 1px solid var(--line); border-radius: var(--r-pill);
@@ -28,19 +26,17 @@
 }
 
 .pyramid {
-  display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-3);
+  display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-2);
   margin: 0; padding: 0; list-style: none;
 }
 .rowBreak { display: none; }
 
 .tile {
   --tint: var(--accent);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s-3);
-  inline-size: 6.75rem; block-size: 8rem; padding: var(--s-4) var(--s-1);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s-2);
+  inline-size: 6.25rem; block-size: 7.25rem; padding: var(--s-2) var(--s-1);
   border: 1px solid var(--line); border-radius: var(--r-panel);
-  background: rgb(24 32 41 / 0.55);
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-  box-shadow: var(--e1);
+  background: rgb(24 32 41 / 0.7);
   color: var(--ink-soft);
   transition: transform var(--dur-ui) var(--ease-out), opacity var(--dur-ui) ease, border-color var(--dur-hover) ease, color var(--dur-hover) ease;
 }
@@ -69,7 +65,7 @@
 /* Fixed tile height keeps every row level; a long name (Autodesk Construction Cloud) wraps to three lines at most and
    the full text stays in the DOM, so screen readers still get it. */
 .name {
-  text-wrap: balance; overflow-wrap: break-word; font-size: 0.75rem; line-height: 1.25; color: inherit;
+  text-wrap: balance; overflow-wrap: break-word; font-size: 0.8125rem; line-height: 1.2; color: inherit;
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
 }
 
@@ -82,16 +78,22 @@
 /* Inverted pyramid on wide screens: the server-computed row breaks become real line breaks. */
 @media (min-width: 1280px) {
   .pyramid { margin-inline: auto; }
-  .rowBreak { display: block; flex-basis: 100%; block-size: 0; margin: 0; }
+  /* Eleven tiles must fit the narrowest wide layout, so the tile is a share of the row, never wider than its base size. */
+  .tile { inline-size: min(6.25rem, calc((100% - 10 * var(--s-2)) / 11)); }
+  /* A break is a zero-height line of its own, so it would add a second row gap: take that one back. */
+  .rowBreak { display: block; flex-basis: 100%; block-size: 0; margin: 0 0 calc(-1 * var(--s-2)); }
 }
 
-/* Phones: a 3-column grid of smaller tiles. */
+/* Phones: a 4-column grid of smaller tiles (3 on the narrowest), so the stack is two screens at most. */
 @media (max-width: 600px) {
-  .pyramid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); }
-  .tile { inline-size: auto; block-size: 7.5rem; padding: var(--s-3) var(--s-1); }
-  .icon { inline-size: 1.75rem; block-size: 1.75rem; }
+  .pyramid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .tile { inline-size: auto; block-size: 6.25rem; padding: var(--s-2) 2px; gap: var(--s-2); }
+  .icon { inline-size: 1.625rem; block-size: 1.625rem; }
+  .name { font-size: 0.75rem; }
   .chip { padding-inline: var(--s-3); }
 }
+
+@media (max-width: 359px) { .pyramid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* No JS: the chips cannot filter, so they are not shown and every tile stays at full colour. */
 @media (scripting: none) {

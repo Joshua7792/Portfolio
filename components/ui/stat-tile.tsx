@@ -5,5 +5,5 @@ const LONG_VALUE = 8;
 
 export function StatTile({ value, label }: { value: string; label: string }) {
   const valueClass = value.length > LONG_VALUE ? `${styles.value} ${styles.long}` : styles.value;
-  return <div className={`stat-tile ${styles.tile}`}><p className={valueClass}>{value}</p><p className={`t-small ${styles.label}`}>{label}</p></div>;
+  return <div className={styles.tile}><p className={valueClass}>{value}</p><p className={`t-small ${styles.label}`}>{label}</p></div>;
 }
