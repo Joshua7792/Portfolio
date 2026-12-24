@@ -15,10 +15,10 @@ const slugPattern = "[a-z0-9]+(?:-[a-z0-9]+)*";
 const slug = nonempty.regex(new RegExp(`^${slugPattern}$`));
 /**
  * Card and case statuses. StatusBadge (components/ui/status-badge.tsx) maps each one to a glyph, so a new status is a
- * type error there. "Prototype, in team testing" is the job hazard analysis app's own wording (research/ejha-process.md
- * "Status"); "In use" is a tool I run but did not write.
+ * type error there. "Past project, prototype" is the job hazard analysis app (Joshua, 2026-12-23: it stays
+ * on the site as a past project); "In use" is a tool I run but did not write.
  */
-const status = z.enum(["In production", "In progress", "Paper / sandbox", "Shipped", "Prototype, in team testing", "In use"]);
+const status = z.enum(["In production", "In progress", "Paper / sandbox", "Shipped", "Past project, prototype", "In use"]);
 const metric = z.strictObject({ value: nonempty, label: nonempty });
 /** Spec §6.13: up to 3 bullets per role; a fourth fails the build instead of vanishing. */
 const MAX_BULLETS = 3;

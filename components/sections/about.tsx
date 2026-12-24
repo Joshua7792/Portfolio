@@ -6,7 +6,7 @@ import styles from "./about.module.css";
 
 /**
  * Act 2, About (PLAN.md §2.3, D25): the page's signature moment now that the process map is gone. Copy left in four
- * beats (what he builds, where he proves it, how he builds, right now), the avatar stage right. The copy holds still;
+ * beats (what he builds, where he proves it, how he builds, the demo to open), the avatar stage right. The copy holds still;
  * the stage is the one thing that moves: the robot turns toward the visitor and waves once on entry, then idles and
  * follows the pointer. A flow act, not a pin: the wave is time-based, so pinning would hold scroll while nothing tied to
  * scroll changes (dead scroll), and a one-viewport sticky frame would clip four paragraphs on short screens. On desktop

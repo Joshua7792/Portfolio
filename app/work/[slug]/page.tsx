@@ -69,7 +69,7 @@ export default async function WorkPage({ params }: WorkPageProps) {
     } />
     <Architecture study={study} />
     <EvidenceGallery clip={walkthroughClip(study)} items={evidenceItems(study)} />
-    <CaseSection heading="What I'd do next" id="next" intro={<p className="t-body">{study.next}</p>} />
+    <CaseSection heading={study.status === "Past project, prototype" ? "Where it stands" : "What I'd do next"} id="next" intro={<p className="t-body">{study.next}</p>} />
     <CasePagination next={next} previous={previous} />
     <CaseCta />
   </>;

@@ -38,9 +38,3 @@ export function shallowRows(count: number, rows: number): number[] {
   const last = Math.floor(rest / rows);
   return Array.from({ length: rows }, (_, index) => last + 2 * (rows - 1 - index) + (index < rest % rows ? 1 : 0));
 }
-
-/** Splits `items` into the rows `pyramidRows` computes. */
-export function toRows<T>(items: readonly T[], maxPerRow = Number.POSITIVE_INFINITY): T[][] {
-  let start = 0;
-  return pyramidRows(items.length, maxPerRow).map((size) => items.slice(start, (start += size)));
-}

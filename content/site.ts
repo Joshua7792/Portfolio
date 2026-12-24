@@ -68,8 +68,8 @@ export const site = siteSchema.parse(
     "paragraphs": [
       "I build software that takes repetitive work off people's desks: reporting pipelines, safety approval apps and agent workflows. I write the tests as I build, because people rely on these tools to do their jobs.",
       "At Jacobs I work across HSE, admin and IT at the same time, so I see where the manual work hides. I gather what project leadership, project controls and HSE need, map how the work runs today, then build the replacement. The reporting platform I built is in active use.",
-      "I write TypeScript and Python and build with Claude Code every day. Holberton trained me in programming first and then in cybersecurity, so access rules go into the first version: the job hazard analysis app I'm building enforces separation of duties at every review step.",
-      "Right now that app is in testing with the team. On this site you can open a demo of the reporting platform running on synthetic data."
+      "I write TypeScript and Python and build with Claude Code every day. Holberton trained me in programming first and then in cybersecurity, so access rules go into the first version: the job hazard analysis app I built enforces separation of duties at every review step.",
+      "On this site you can open a demo of the reporting platform running on synthetic data."
     ],
     "chips": [
       "Bilingual EN / ES",
@@ -95,7 +95,7 @@ export const site = siteSchema.parse(
             "slug": "ejha-process",
             "name": "Job hazard analysis approval app",
             "summary": "A job hazard analysis form and its review steps, built as a tested standalone web app.",
-            "status": "Prototype, in team testing",
+            "status": "Past project, prototype",
             "tags": [
               "React",
               "TypeScript",
@@ -226,7 +226,7 @@ export const site = siteSchema.parse(
             ],
             "stats": [
               {
-                "value": "190",
+                "value": "191",
                 "label": "commits since Aug 19, 2026"
               },
               {
@@ -270,7 +270,7 @@ export const site = siteSchema.parse(
                 "label": "regime Brier score vs 0.466 for the base rate"
               },
               {
-                "value": "1,275",
+                "value": "1,278",
                 "label": "tests passing, as recorded"
               }
             ],
@@ -672,10 +672,10 @@ export const site = siteSchema.parse(
     {
       "slug": "ejha-process",
       "title": "Job hazard analysis approval app",
-      "status": "Prototype, in team testing",
+      "status": "Past project, prototype",
       "oneLine": "A job hazard analysis form and its review steps, built as a tested standalone web app.",
       "coverAlt": "Typographic cover card for the job hazard analysis app; employer screens stay private",
-      "period": "Oct 2026 to present",
+      "period": "Oct 2026 to Dec 2026",
       "role": "Owner; built with Claude Code and checked by code, TypeScript and security reviewer agents",
       "stack": "React 19; TypeScript; Vite; zod; Vitest; React Testing Library; Playwright; browser localStorage",
       "links": {
@@ -683,7 +683,7 @@ export const site = siteSchema.parse(
         "demo": null
       },
       "demoNote": "",
-      "problem": "Job hazard analyses at the office go through a request and approval process: someone submits the form, then project and safety reviewers act on it before it is archived. I built a standalone web app for that process, so the whole flow runs in one tool and every step can be tested. It saves a draft while you work. It is a working prototype, in testing with the team.",
+      "problem": "Job hazard analyses at the office go through a request and approval process: someone submits the form, then project and safety reviewers act on it before it is archived. I built a standalone web app for that process, so the whole flow runs in one tool and every step can be tested. It saves a draft while you work. It is a working prototype and a past project.",
       "built": [
         "A pure TypeScript core with no React and no storage, so it can move to a real backend unchanged.",
         "The approval process is data: steps, actions and conditions live in one definition, and a pure state machine returns the next state plus routing-history and field-change rows.",
@@ -730,7 +730,7 @@ export const site = siteSchema.parse(
           "label": "review findings, each fixed test-first"
         }
       ],
-      "next": "Finish the team test round and sort the feedback, then plan the production backend. The core was written to move there unchanged."
+      "next": "This is a past project. The core was written to move to a production backend unchanged."
     },
     {
       "slug": "jacobs-reporting-platform",
@@ -861,7 +861,7 @@ export const site = siteSchema.parse(
         "demo": null
       },
       "demoNote": "",
-      "problem": "I run several live projects at once: a job hazard analysis app, a reporting platform and paper-trading labs. Agents without a system produce a pile of prompts, so I needed one place that plans, builds, verifies and remembers. Plans and builds run in separate sessions. Parallel agents each get their own worktree so they never touch the same files. Every finished task is ticked in a todo the moment it is verified. Joshua-OS is that layer, in one git repo.",
+      "problem": "I run several live projects at once: a reporting platform and paper-trading labs. Agents without a system produce a pile of prompts, so I needed one place that plans, builds, verifies and remembers. Plans and builds run in separate sessions. Parallel agents each get their own worktree so they never touch the same files. Every finished task is ticked in a todo the moment it is verified. Joshua-OS is that layer, in one git repo.",
       "built": [
         "Wrote the SOP every project follows: coordinate, plan, build, verify, ship, learn. Every plan names the outcome it serves.",
         "Wrote 9 global rule files: TDD with 80% coverage, pass^k for critical paths, Telegram input treated as untrusted.",
@@ -903,7 +903,7 @@ export const site = siteSchema.parse(
       ],
       "results": [
         {
-          "value": "190",
+          "value": "191",
           "label": "commits since Aug 19, 2026"
         },
         {
@@ -937,7 +937,7 @@ export const site = siteSchema.parse(
         "Honesty harness: last 6 months sealed, one shot per strategy, walk-forward with purge, deflated Sharpe, and an auto-logged attempt notebook.",
         "A replay scorer: 17,517 hourly snapshots anonymised to percentages, answers cached by battery hash, block bootstrap with 10,000 resamples.",
         "AST boundary tests: the lab never imports order code, and the scorer never reads the vault. Look-ahead tests guard both.",
-        "1,275 tests passing; lab and scorer modules at 100% line and branch coverage, as recorded in the project todo.",
+        "1,278 tests passing in the captured run; lab and scorer modules at 100% line and branch coverage, as recorded in the project todo.",
         "Code and security review agents reviewed the scoring build: 0 critical findings. Verdict on 2026-10-12: model closed for strategies."
       ],
       "architecture": "A cached market-data store feeds two packages. The lab runs strategies through walk-forward, purge and the sealed vault. The jevtest package builds anonymised snapshots, asks Jev typed questions, caches the answers, and scores them against baselines with bootstrap confidence intervals. AST-checked walls separate both from the paper-order code. Results land in an append-only notebook.",

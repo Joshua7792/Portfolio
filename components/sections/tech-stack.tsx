@@ -10,7 +10,7 @@ const ID: StageId = "stack";
 const PYRAMID_ROWS = 4;
 
 /**
- * Act 3, Tech stack (PLAN.md §2.4, D17): glass tiles in an inverted pyramid plus group chips. The data is validated in
+ * Act 3, Tech stack (PLAN.md §2.4, D17): tiles in an inverted pyramid plus group chips. The data is validated in
  * content/tech-stack.ts and the row sizes are computed here on the server, so the markup is identical on every visit
  * and the interactive part (TechStackBoard) is the only client code. Takes no props.
  */
