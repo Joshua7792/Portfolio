@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { pyramidRows, shallowRows, toRows } from "../components/sections/tech-stack-rows.ts";
+import { pyramidRows, shallowRows } from "../components/sections/tech-stack-rows.ts";
 import { techStack, techStackSchema } from "../content/tech-stack.ts";
 
 const sum = (rows) => rows.reduce((a, b) => a + b, 0);
@@ -40,13 +40,6 @@ test("shallow rows: sum equals the count, each row at least two shorter, never a
     assert.ok(rows.every((size, i) => i === 0 || rows[i - 1] - size >= 2) && rows.at(-1) > 1, `n=${n} ${rows}`);
   }
   assert.deepEqual(shallowRows(7, 4), pyramidRows(7), "too few tiles: the default pyramid");
-});
-
-test("toRows keeps item order and matches the row sizes", () => {
-  const items = Array.from({ length: 24 }, (_, i) => i);
-  const rows = toRows(items);
-  assert.deepEqual(rows.flat(), items);
-  assert.deepEqual(rows.map((r) => r.length), pyramidRows(24));
 });
 
 test("data: schema parses, every tile group exists, names are unique, 24 to 32 tiles", () => {

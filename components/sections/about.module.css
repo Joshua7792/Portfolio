@@ -19,7 +19,7 @@
   text-wrap: pretty;
 }
 
-/* Beats 2 to 4 hang on a signal path: a spine with one node per beat; the last node, "right now", is lit. */
+/* Beats 2 to 4 hang on a signal path: a spine with one node per beat; the last node is lit. */
 .beats { margin-top: var(--s-7); }
 .beat {
   position: relative;

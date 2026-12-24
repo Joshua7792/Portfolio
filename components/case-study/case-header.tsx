@@ -17,12 +17,12 @@ export function CaseHeader({ study, lead, media }: CaseHeaderProps) {
           <span>All work</span>
         </Link>
         <div className={styles.grid}>
-        <div>
-        <div className={styles.badge}><StatusBadge status={study.status} /></div>
-        <h1 className={`t-h2 ${styles.title}`} id="case-title">{study.title}</h1>
-        <p className={`t-lead ${styles.lead}`}>{lead}</p>
-        </div>
-        <div className={styles.media}>{media}</div>
+          <div>
+            <div><StatusBadge status={study.status} /></div>
+            <h1 className={`t-h2 ${styles.title}`} id="case-title">{study.title}</h1>
+            <p className={`t-lead ${styles.lead}`}>{lead}</p>
+          </div>
+          <div>{media}</div>
         </div>
       </div>
     </section>

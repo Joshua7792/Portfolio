@@ -13,15 +13,11 @@
   transition: border-color var(--dur-hover) ease, background-color var(--dur-hover) ease;
 }
 
-/* The picture runs edge to edge on top of the card and settles from a slight zoom as it scrolls into view. */
+/* The picture runs edge to edge on top of the card. */
 .media { margin: calc(-1 * var(--s-5)) calc(-1 * var(--s-5)) var(--s-1); overflow: hidden; border-bottom: 1px solid var(--line); background: var(--raised); }
 .picture { border-radius: 0; background: none; }
 .picture::after { border: 0; }
 .picture img { object-position: var(--focus); transform: scale(var(--zoom)); transform-origin: var(--focus); transition: transform 600ms var(--ease-out); }
-@keyframes settle { from { transform: scale(1.12); } to { transform: none; } }
-@supports (animation-timeline: view()) {
-  :global(html.motion) .picture { animation: settle linear both; animation-timeline: view(block); animation-range: entry 0% cover 45%; }
-}
 
 .status { display: flex; }
 
